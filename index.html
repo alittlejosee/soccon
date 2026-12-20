@@ -830,9 +830,24 @@ textarea.c-in{resize:vertical;line-height:1.5;display:block;}
 .mo-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-soft);margin-top:7px;}.mo-key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);}
 .mo-say{margin:11px 0;line-height:1.5;font-size:14.5px;}
 @media (max-width:1060px){.mo-top{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:460px){.mo-debt .mo-n{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:760px){.mo-add{grid-template-columns:minmax(0,1fr);}.mo-add .wide{grid-column:auto;}.mo-row{grid-template-columns:minmax(0,1fr) auto;}.mo-row .c-act{grid-column:1/-1;}.mo-top b{font-size:19px;}.mo-top>div{padding:12px 13px;}
 #app #tabbar{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;}#tabbar::-webkit-scrollbar{display:none;}#app #tabbar button{flex:0 0 61px;font-size:12px;letter-spacing:0;}}
 small.late,p.late{color:var(--red)!important;font-weight:700;}
+/* --- Chu kỳ --- */
+.cy-top{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}.cy-top .c-act{justify-content:center!important;}.cy-now h3{margin:0;font-size:22px;line-height:1.25;}.cy-now p{margin:4px 0 0;}
+.cy-ring{width:min(210px,62vw);height:auto;}.cy-ring .s{font-size:15px;fill:var(--ink-soft);font-family:inherit;}.cy-ring .n{font-size:36px;font-weight:800;fill:var(--ink);font-family:'Baloo 2',sans-serif;}
+.cy-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px;}.cy-g>span{text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft);padding:2px 0;}
+.cy-d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:2px solid transparent;border-radius:13px;background:var(--panel-2);color:var(--ink);font:inherit;padding:2px;cursor:pointer;}.cy-d b{font-size:15.5px;line-height:1.2;}.cy-d i{height:15px;display:block;}.cy-d svg{width:15px;height:15px;display:block;}
+.cy-d u{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--rule);}
+.cy-d.per{background:#F9C9D5;color:#8A1F3D;}.cy-d.pre{background:#FFF1F4;border:2px dashed #D9607E;color:#A02C4C;}.cy-d.fer{background:#D6F0DE;color:#1C6238;}.cy-d.ov{background:#FFE7A3;color:#7A5300;}.cy-d.now{outline:3px solid var(--ink);outline-offset:-1px;}
+.cy-lg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;}.cy-lg span{display:flex;gap:7px;align-items:center;}.cy-lg .cy-d,.cy-r>.cy-d{min-height:0;width:30px;height:30px;border-radius:9px;flex:none;cursor:default;}
+.cy-r{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:2px dotted var(--line);}.cy-r>.cy-d{width:42px;height:42px;border-radius:13px;}.cy-r .cy-d svg{width:20px;height:20px;}.cy-r b{display:block;font-size:17px;line-height:1.3;}.cy-r small{display:block;font-size:14px;color:var(--ink-soft);line-height:1.4;}
+.cy-f{margin:16px 0;border-color:#F0C36A;}.cy-f ul{margin:8px 0 0;padding-left:20px;line-height:1.55;}.cy-f li+li{margin-top:5px;}
+.cy-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 4px;}.cy-st b{display:block;font-family:'Baloo 2',sans-serif;font-size:25px;line-height:1.2;}.cy-st small{display:block;font-size:13px;color:var(--ink-soft);line-height:1.35;}
+.cy-b{position:relative;height:24px;background:var(--panel-2);border-radius:8px;margin-top:7px;overflow:hidden;}.cy-b span{display:block;height:100%;background:#F9C9D5;}.cy-b em{position:absolute;left:10px;top:0;line-height:24px;font-style:normal;font-size:13px;font-weight:700;color:#33291c;}
+.cy-sx{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;}.cy-sx legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0;}.cy-sx .check-chip{border-width:2px;border-radius:99px;font-size:14.5px;min-height:42px;margin:0;}
+.cy-t{overflow-x:auto;margin-top:8px;}.cy-t table{width:100%;border-collapse:collapse;font-size:15px;}.cy-t th,.cy-t td{padding:9px 8px;border-bottom:2px dotted var(--line);text-align:center;line-height:1.3;}.cy-t th{font-size:13.5px;color:var(--ink-soft);}.cy-t th:first-child,.cy-t td:first-child{text-align:left;}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
 .cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
@@ -863,7 +878,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
     <div class="landing-section" id="loginSection" style="">
       <div class="auth-card" style="margin:0;">
         <div id="authBody"></div>
-        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 16</div>
+        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 19</div>
       </div>
     </div>
     </div>
@@ -973,16 +988,17 @@ const CLOUD = (()=>{
   try{ const c=JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'null'); if(c&&c.url&&c.key) return c; }catch(e){}
   return null;
 })();
+let cloudExtra={}; // phần do bản web mới hơn ghi: giữ nguyên, không làm mất
 let sbc=null, cloudUid='', cloudRev=0, cloudBase=null, cloudDirty=false, cloudBusy=false, cloudTimer=null, cloudNote='', cloudRole='', cloudInv=null;
 
 const stableStr = v => Array.isArray(v) ? '['+v.map(stableStr).join()+']' : v&&typeof v==='object' ? '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join()+'}' : JSON.stringify(v===undefined?null:v);
 function hashOf(v){ const s=stableStr(v); let a=0xdeadbeef,b=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); } return (a>>>0).toString(36)+(b>>>0).toString(36); }
 /* Không bao giờ đưa tên đăng nhập và mật khẩu cũ lên mạng */
-function cloudPack(s){ const o={schemaVersion:SCHEMA_VERSION,settings:s.settings||{}}; DATA_KEYS.forEach(k=>o[k]=s[k]||[]); return JSON.parse(JSON.stringify(o)); }
+function cloudPack(s){ const o={...(s===state?cloudExtra:{}),schemaVersion:SCHEMA_VERSION,settings:s.settings||{}}; DATA_KEYS.forEach(k=>o[k]=s[k]||[]); return JSON.parse(JSON.stringify(o)); }
 function cloudBaseOf(p){ const s={}, d={}; Object.entries(p.settings||{}).forEach(([k,v])=>s[k]=hashOf(v)); DATA_KEYS.forEach(k=>{ d[k]={}; (p[k]||[]).forEach(x=>d[k][x.id]=hashOf(x)); }); return {s,d}; }
 /* Trộn từng mục: bên nào sửa thì lấy bên đó, cả hai cùng sửa thì giữ bản trên máy đang dùng */
 function cloudMerge(base,L,S){
-  const b=base||{s:{},d:{}}, o={schemaVersion:SCHEMA_VERSION,settings:{...S.settings}};
+  const b=base||{s:{},d:{}}, o={...S,schemaVersion:SCHEMA_VERSION,settings:{...S.settings}};
   Object.entries(L.settings).forEach(([k,v])=>{ if(!(k in (S.settings||{}))||hashOf(v)!==b.s[k]) o.settings[k]=v; });
   DATA_KEYS.forEach(k=>{
     const B=b.d[k]||{}, l=new Map((L[k]||[]).map(x=>[x.id,x])), s=new Map((S[k]||[]).map(x=>[x.id,x]));
@@ -998,13 +1014,15 @@ function cloudMerge(base,L,S){
 /* Ghi vào đúng đối tượng đang mở để hộp thoại đang sửa không bị mất nội dung */
 function cloudApply(p){
   if(!state) state={users:[]};
+  cloudExtra=Object.fromEntries(Object.entries(p).filter(([k])=>!DATA_KEYS.includes(k)&&!['settings','schemaVersion','users'].includes(k)));
   DATA_KEYS.forEach(k=>{ const old=new Map((state[k]||[]).map(x=>[x.id,x])); state[k]=(p[k]||[]).map(y=>{ const x=old.get(y.id); if(!x) return y; Object.keys(x).forEach(q=>{ if(!(q in y)) delete x[q]; }); return Object.assign(x,y); }); });
   state.settings={...(p.settings||{})}; state.users=[]; sanitizeState();
 }
 function cloudCache(){ try{ localStorage.setItem(CLOUD_CACHE,JSON.stringify({uid:cloudUid,rev:cloudRev,base:cloudBase,dirty:cloudDirty,data:cloudPack(state)})); return true; }catch(e){ console.error(e); return false; } }
 function cloudStatus(t){ cloudNote=t; const el=document.getElementById('sbRole'); if(el&&currentUser) el.textContent=t; }
 async function cloudFetch(){ const {data,error}=await withTimeout(sbc.from('so_nhat_ky').select('data,rev').eq('user_id',cloudUid).maybeSingle(),12000,'Tải sổ'); if(error) throw error; return data; }
-function cloudTake(row){ const p=row.data; cloudApply(cloudDirty?cloudMerge(cloudBase,cloudPack(state),p):p); cloudBase=cloudBaseOf(p); cloudRev=row.rev; }
+/* Máy đang mở bản cũ lưu thiếu mục mới: giữ phần đang có trên máy này và lưu lại */
+function cloudTake(row){ const p={...row.data}; DATA_KEYS.forEach(k=>{ if(p[k]===undefined){ p[k]=JSON.parse(JSON.stringify(state[k]||[])); if(p[k].length) cloudDirty=true; } }); cloudApply(cloudDirty?cloudMerge(cloudBase,cloudPack(state),p):p); cloudBase=cloudBaseOf(p); cloudRev=row.rev; }
 function cloudRefreshView(){ const a=document.activeElement; if(!currentUser||document.getElementById('modal-root').classList.contains('open')||(a&&a.closest&&a.closest('#content')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox')) return; renderSidebar(); renderView(); }
 async function cloudPush(){
   clearTimeout(cloudTimer); if(!cloudUid||!cloudDirty) return true; if(cloudBusy){ cloudTimer=setTimeout(cloudPush,800); return false; }
@@ -1110,7 +1128,7 @@ async function cloudInit(){
 }
 async function cloudLogout(){
   flushPending(); if(cloudDirty&&!(await cloudPush())&&!await ask('Có thay đổi chưa lưu lên mạng. Đăng xuất sẽ mất phần đó. Vẫn đăng xuất?')) return;
-  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudRole=''; cloudInv=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
+  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudExtra={}; cloudRole=''; cloudInv=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
   await sbc.auth.signOut({scope:'local'}); nkDrafts={}; nkKeep(); state=seedData(); cloudShowLogin('Đã đăng xuất. Bản sao trên máy này đã được xoá.');
 }
 function cloudPanel(){
@@ -1202,8 +1220,8 @@ function icsDateTime(dateStr, timeStr){
 const GCAL_TOKEN_KEY = 'nk-gcal-token-v2', G_SCOPE='https://www.googleapis.com/auth/calendar.app.created', G_TZ='Asia/Ho_Chi_Minh';
 let googleAccessToken=null, googleTokenExpiry=0, googleTokenClient=null, gBusy=false, gAgain=false, gTimer=null, gNote='', gLast=0;
 try{ const c=JSON.parse(localStorage.getItem(GCAL_TOKEN_KEY)||'null'); if(c&&c.token&&c.expiry>Date.now()){ googleAccessToken=c.token; googleTokenExpiry=c.expiry; } localStorage.removeItem('so-lop-gcal-token-v1'); }catch(e){}
-const G_KINDS={class:'Buổi dạy',life:'Việc sinh hoạt',me:'Việc học và việc làm',prep:'Việc chuẩn bị dạy',med:'Giờ dùng thuốc',visit:'Lịch khám',center:'Hạn mail, tin nhắn, PPT của trung tâm',money:'Hạn trả nợ và hoá đơn, không hiện số tiền',goal:'Mục tiêu năm',birth:'Sinh nhật học sinh',diary:'Nhật ký, chỉ hiện tiêu đề'};
-const gOn=k=>{ const v=(state.settings.gcalKinds||{})[k]; return v===undefined?k!=='diary':v; };
+const G_KINDS={class:'Buổi dạy',life:'Việc sinh hoạt',me:'Việc học và việc làm',prep:'Việc chuẩn bị dạy',med:'Giờ dùng thuốc',visit:'Lịch khám',cycle:'Chu kỳ dự kiến: ngày có kinh, ngày rụng trứng',center:'Hạn mail, tin nhắn, PPT của trung tâm',money:'Hạn trả nợ, hoá đơn, tiết kiệm, không hiện số tiền',goal:'Mục tiêu năm',birth:'Sinh nhật học sinh',diary:'Nhật ký, chỉ hiện tiêu đề'};
+const gOn=k=>{ const v=(state.settings.gcalKinds||{})[k]; return v===undefined?k!=='diary'&&k!=='cycle':v; };
 const gHide=()=>state.settings.gcalShowHealth!==true;
 function isGoogleCalendarConnected(){ return !!googleAccessToken&&googleTokenExpiry>Date.now()+30000; }
 const gId=key=>'nk'+[...new TextEncoder().encode(key)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -1219,12 +1237,14 @@ function gcalItems(){
     add(k,'t:'+t.id,(t.done&&!t.repeat?'✓ ':'')+t.text,{date,time:t.time||'',mins:30,desc:t.note||'',rem:t.time&&!t.done?[10]:[],rule:{day:'FREQ=DAILY',wd:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',week:'FREQ=WEEKLY'}[t.repeat]||'',until:t.until||''}); });
   state.hMeds.forEach(m=>m.times.forEach(h=>add('med',`m:${m.id}:${h}`,gHide()?'Đến giờ dùng thuốc':`Dùng ${m.name}${m.dose?', '+m.dose:''}`,{date:m.from,time:h,mins:10,desc:gHide()?'Mở sổ để xem tên thuốc.':m.note||'',rem:[0],rule:'FREQ=DAILY',until:m.to||''})));
   state.hVisits.forEach(v=>add('visit','v:'+v.id,(v.done?'✓ ':'')+(gHide()?'Lịch khám':['Khám',hName(v.cond),v.doctor].filter(Boolean).join(' ')),{date:v.date,time:v.time||'',mins:60,loc:v.place||'',desc:gHide()?'':v.prep?'Cần hỏi, cần mang: '+v.prep:'',rem:v.done?[]:v.time?[1440,120]:[240]}));
+  if(gOn('cycle')){ const c=cyCalc(), o=c.ov.filter(x=>!x.past&&x.d>=c.t); c.pred.slice(0,3).forEach((p,i)=>add('cycle','y:p'+i,gHide()?'Nhắc sức khoẻ':'Dự kiến có kinh',{date:p.s,desc:'Mở sổ để xem chi tiết.',rem:[1680]})); o.slice(0,3).forEach((x,i)=>add('cycle','y:o'+i,gHide()?'Nhắc sức khoẻ':'Dự kiến rụng trứng',{date:x.d,desc:'Mở sổ để xem chi tiết.',rem:[]})); }
   const due=(k,label,f)=>cOpen(k).forEach(x=>add('center',`c:${k}:${x.id}`,label+f(x),{date:x.due,desc:x.note||'',rem:[240]}));
   due('mail','Hạn trả lời mail: ',x=>x.subject); due('lead','Liên hệ lại: ',x=>x.who+(x.course?', '+x.course:'')); due('ppt','Hạn PPT: ',x=>x.title);
   state.mDebts.forEach(x=>{ if(x.due&&!moDebt(x).done) add('money','d:'+x.id,(x.dir==='lent'?'Hạn thu nợ: ':'Hạn trả nợ: ')+x.name,{date:x.due,rem:[4560,240]}); });
+  state.mGoals.forEach(x=>{ if(x.due&&!moGoal(x).done) add('money','q:'+x.id,'Ngày đích tiết kiệm: '+x.name,{date:x.due,rem:[10080]}); });
   state.mBills.forEach(b=>{ const m=isoDate(new Date()).slice(0,7); for(let k=0;k<12;k++){ const q=moShiftM(m,k); if(moBillOn(b,q)) add('money',`i:${b.id}:${q}`,(moBillTx(b,q)?'✓ ':'Hạn hoá đơn: ')+b.name,{date:moBillDate(b,q),rem:moBillTx(b,q)?[]:[240]}); } });
   state.dGoals.forEach(g=>{ const m=Number(g.due)||0; if(g.done||m) add('goal','g:'+g.id,(g.done?'✓ Đã đạt: ':'Đích đến mục tiêu: ')+g.text,{date:g.done&&g.doneDate?g.doneDate:isoDate(new Date(g.year,m||12,0)),desc:g.why||'',rem:g.done?[]:[10080]}); });
-  state.students.filter(s=>s.dob&&s.status==='active').forEach(s=>{ const [,m,d]=s.dob.split('-').map(Number), y=new Date().getFullYear(); if(m===2&&d===29) return; add('birth','b:'+s.id,'Sinh nhật '+s.name,{date:isoDate(new Date(y,m-1,d)),rule:'FREQ=YEARLY',rem:[240]}); });
+  state.students.filter(s=>s.dob&&stuOn(s)).forEach(s=>{ const [,m,d]=s.dob.split('-').map(Number), y=new Date().getFullYear(); if(m===2&&d===29) return; add('birth','b:'+s.id,'Sinh nhật '+s.name,{date:isoDate(new Date(y,m-1,d)),rule:'FREQ=YEARLY',rem:[240]}); });
   nkAll().forEach(x=>add('diary','n:'+x.date,'Nhật ký: '+(x.title||D_MOOD[x.mood]?.[0]||'đã viết'),{date:x.date,rem:[]}));
   return {items:out,keep};
 }
@@ -1289,7 +1309,7 @@ function renderGcal(){
   return `<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Đồng bộ tự động</div><span class="badge ${on?'badge-good':'badge-flat'}">${on?'Đang kết nối':'Chưa kết nối'}</span></div><p style="line-height:1.55;">Sổ tạo một lịch riêng tên “Sổ tay nhỏ của Sóc” trong Google Calendar của bạn. Web không đọc được các lịch khác.</p><p id="gStatus" role="status" style="font-weight:700;">${escapeHtml(gNote||(cfg?on?'':'Bấm Kết nối để bắt đầu.':'Cần điền Client ID một lần, xem hướng dẫn bên dưới.'))}</p>
    <div class="c-act">${on?'<button class="btn btn-primary" data-action="g-sync">Đồng bộ ngay</button><button class="btn btn-secondary" data-action="g-off">Ngắt kết nối</button>':`<button class="btn btn-primary" data-action="g-on" ${cfg?'':'disabled'}>${state.settings.gcalId?'Kết nối lại':'Kết nối Google Calendar'}</button>`}${on&&state.settings.gcalId?'<button class="btn btn-danger" data-action="g-drop">Xoá lịch này khỏi Google</button>':''}</div>
    <p class="panel-sub" style="line-height:1.5;">Khi đang kết nối, sửa trong sổ thì vài giây sau lịch đổi theo. Mỗi lần kết nối dùng được khoảng 1 giờ, sau đó bấm Kết nối lại. Sửa trên Google sẽ không đổi ngược về sổ.</p></div>
-  <div class="panel panel-pad"><div class="panel-title">Đưa những gì lên lịch</div>${Object.entries(G_KINDS).map(([k,l])=>`<div class="d-t" style="--ac:var(--rule);"><input type="checkbox" id="gk-${k}" data-gkind="${k}" ${gOn(k)?'checked':''}><label for="gk-${k}"><span>${l}</span></label><span class="panel-sub">${gOn(k)?cnt(k)+' mục':''}</span></div>`).join('')}<div class="d-t" style="--ac:var(--a-health);"><input type="checkbox" id="gk-show" data-gshow ${gHide()?'':'checked'}><label for="gk-show"><span>Hiện tên thuốc và tên bệnh trên lịch</span><small>Tắt thì chỉ hiện “Đến giờ dùng thuốc” và “Lịch khám”.</small></label><span></span></div></div></div>
+  <div class="panel panel-pad"><div class="panel-title">Đưa những gì lên lịch</div>${Object.entries(G_KINDS).map(([k,l])=>`<div class="d-t" style="--ac:var(--rule);"><input type="checkbox" id="gk-${k}" data-gkind="${k}" ${gOn(k)?'checked':''}><label for="gk-${k}"><span>${l}</span></label><span class="panel-sub">${gOn(k)?cnt(k)+' mục':''}</span></div>`).join('')}<div class="d-t" style="--ac:var(--a-health);"><input type="checkbox" id="gk-show" data-gshow ${gHide()?'':'checked'}><label for="gk-show"><span>Hiện tên thuốc, tên bệnh và chu kỳ trên lịch</span><small>Tắt thì chỉ hiện “Đến giờ dùng thuốc”, “Lịch khám” và “Nhắc sức khoẻ”.</small></label><span></span></div></div></div>
   <div class="c-two"><div class="panel panel-pad"><div class="panel-title">Dùng ngay bằng file lịch</div><p style="line-height:1.55;">Không cần cài đặt gì. Tải file, rồi trên máy tính mở Google Calendar, vào Cài đặt, chọn Nhập và xuất, chọn file này. File chỉ là bản tại thời điểm tải, sửa sổ xong cần tải lại.</p><button class="btn btn-secondary" data-action="g-ics" ${items.length?'':'disabled'}>Tải file lịch, ${items.length} mục</button></div>
   <div class="panel panel-pad"><div class="panel-title">Cài đặt một lần</div><form id="gcalForm" class="h-form"><label class="c-lb">Google Client ID<input class="c-in" name="clientId" autocomplete="off" value="${escapeHtml(state.settings.googleClientId||'')}" placeholder="xxxx.apps.googleusercontent.com"></label><div><button class="btn btn-primary">Lưu Client ID</button></div></form>
    <details style="margin-top:14px;" ${cfg?'':'open'}><summary style="cursor:pointer;font-weight:700;">Cách lấy Client ID</summary>${web?'':'<p class="late">Bạn đang mở file trực tiếp trên máy. Google chỉ cho kết nối khi trang đã đăng lên một địa chỉ web.</p>'}<ol style="line-height:1.7;padding-left:20px;"><li>Vào <b>console.cloud.google.com</b>, tạo một dự án mới.</li><li>Tìm <b>Google Calendar API</b> và bấm <b>Enable</b>.</li><li>Mở <b>Google Auth Platform</b>, điền tên ứng dụng và email của bạn. Ở <b>Audience</b> chọn <b>External</b>, rồi thêm chính email của bạn vào <b>Test users</b>.</li><li>Ở <b>Data Access</b>, thêm quyền <span style="overflow-wrap:anywhere;">${G_SCOPE}</span></li><li>Ở <b>Clients</b>, tạo client loại <b>Web application</b>. Trong <b>Authorized JavaScript origins</b>, dán đúng địa chỉ này: <b style="overflow-wrap:anywhere;">${web?escapeHtml(location.origin):'địa chỉ web của bạn'}</b> ${web?'<button type="button" class="btn btn-secondary btn-sm" data-action="g-origin">Sao chép</button>':''}</li><li>Sao chép <b>Client ID</b>, dán vào ô trên rồi lưu. Không cần Client secret, và đừng dán nó vào đây.</li></ol><p class="panel-sub">Lần đầu Google có thể báo ứng dụng chưa được xác minh, vì đây là ứng dụng riêng của bạn.</p></details></div></div>`;
@@ -1562,12 +1582,14 @@ const NAV = [
   {key:'diary', label:'Viết và xem lại', group:'Nhật ký'},
   {key:'life', label:'Sinh hoạt', group:'Sinh hoạt'},
   {key:'hday', label:'Theo dõi mỗi ngày', group:'Sức khoẻ'},
+  {key:'hcycle', label:'Chu kỳ (rụng dâu)', group:'Sức khoẻ'},
   {key:'hmeds', label:'Bệnh và thuốc', group:'Sức khoẻ'},
   {key:'hvisits', label:'Lịch khám', group:'Sức khoẻ'},
   {key:'hreport', label:'Tóm tắt cho bác sĩ', group:'Sức khoẻ'},
   {key:'money', label:'Tổng quan tháng', group:'Chi tiêu'},
   {key:'mtx', label:'Thu và chi', group:'Chi tiêu'},
   {key:'mdebt', label:'Nợ và tích góp', group:'Chi tiêu'},
+  {key:'msave', label:'Tiết kiệm', group:'Chi tiêu'},
   {key:'mplan', label:'Hoá đơn, hạn mức', group:'Chi tiêu'},
   {key:'study', label:'Việc học', group:'Việc học'},
   {key:'work', label:'Việc làm của tôi', group:'Việc làm'},
@@ -1655,12 +1677,14 @@ const PAGE_META = {
   diary:['Nhật ký','Ngày, thời tiết, tâm trạng và những điều đáng nhớ'],
   life:['Sinh hoạt','Việc nhà và thói quen mỗi ngày'],
   hday:['Theo dõi sức khoẻ','Thuốc, triệu chứng và chỉ số trong ngày'],
+  hcycle:['Chu kỳ (rụng dâu)','Kỳ kinh, ngày rụng trứng dự kiến và triệu chứng'],
   hmeds:['Bệnh và thuốc','Bệnh đang theo dõi và đơn thuốc'],
   hvisits:['Lịch khám','Hẹn khám, câu hỏi và lời dặn của bác sĩ'],
   hreport:['Tóm tắt cho bác sĩ','Diễn biến và bản ghi để mang đi khám'],
   money:['Chi tiêu','Thu, chi và các khoản sắp đến hạn'],
   mtx:['Thu và chi','Từng khoản trong tháng'],
   mdebt:['Nợ và tích góp','Số còn nợ, quỹ để trả và hạn trả'],
+  msave:['Tiết kiệm','Đang để dành cho việc gì, được bao nhiêu và còn thiếu bao nhiêu'],
   mplan:['Hoá đơn, hạn mức','Khoản phải trả hằng tháng và giới hạn chi'],
   study:['Việc học','Việc cần học và thời gian đã học'],
   work:['Việc làm','Việc ngoài giờ dạy và việc trợ lý trung tâm'],
@@ -1702,7 +1726,7 @@ function renderView(){
     schedule: renderSchedule,
     attendance: renderAttendance,
     center: renderCenter,
-    today: renderToday, review: renderReview, gcal: renderGcal, vision: renderVision, diary: renderDiary, hday: renderHDay, hmeds: renderHMeds, hvisits: renderHVisits, hreport: renderHReport, money: renderMoney, mtx: renderMTx, mdebt: renderMDebt, mplan: renderMPlan, life: renderLife, study: renderStudy, work: renderWork,
+    today: renderToday, review: renderReview, gcal: renderGcal, vision: renderVision, diary: renderDiary, hday: renderHDay, hcycle: renderCycle, hmeds: renderHMeds, hvisits: renderHVisits, hreport: renderHReport, money: renderMoney, mtx: renderMTx, mdebt: renderMDebt, msave: renderMSave, mplan: renderMPlan, life: renderLife, study: renderStudy, work: renderWork,
     rewards: renderRewards,
     classes: renderClasses,
     students: renderStudents,
@@ -1818,7 +1842,23 @@ function vietQrImage(bankName, account, amount, addInfo, accountName){
 /* helpers */
 function classById(id){ return state.classes.find(c=>c.id===id); }
 function studentById(id){ return state.students.find(s=>s.id===id); }
-function studentsOfClass(id){ return state.students.filter(s=>s.classId===id); }
+/* Trạng thái học sinh. on: vẫn đang đi học (có trong điểm danh, sinh nhật, sĩ số). */
+const STU={active:['Đang học','badge-good',1],up:['Lên lớp','badge-good',1],resume:['Học tiếp (sau bảo lưu)','badge-good',1],reserve:['Bảo lưu','badge-warn',0],inactive:['Tạm nghỉ','badge-flat',0],done:['Tốt nghiệp khoá','badge-neutral',0],quit:['Nghỉ học','badge-bad',0]};
+const stuSt=s=>STU[s.status]||STU.active, stuOn=s=>!!stuSt(s)[2];
+/* Ngày d học sinh có đang học không, dựa vào lịch sử trạng thái */
+function stuOnAt(s,d){ const L=(s.statusLog||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)); if(!L.length) return stuOn(s)||d<isoDate(new Date()); const x=L.filter(y=>y.date<=d).pop(); return !!(STU[x?x.to:L[0].from]||STU.active)[2]; }
+function stuInfo(s){ const t=isoDate(new Date()); if(s.status==='reserve'&&s.statusUntil) return s.statusUntil<=t?`Đã đến ngày học lại ${fmtDateFull(s.statusUntil)}`:`Dự kiến học lại ${fmtDateFull(s.statusUntil)}`; const x=(s.statusLog||[]).slice(-1)[0]; return x&&s.status!=='active'?'Từ '+fmtDateFull(x.date):''; }
+/* Lưu form học sinh, tự ghi lịch sử khi đổi trạng thái hoặc đổi lớp */
+function stuSave(st,d){
+  const old=st?{status:STU[st.status]?st.status:'active',classId:st.classId||''}:null, o=st||{id:uid()}, to=STU[d.status]?d.status:'active', date=d.statusDate||isoDate(new Date());
+  Object.assign(o,{name:d.name,classId:d.classId||'',dob:d.dob||'',parentName:d.parentName||'',parentPhone:d.parentPhone||'',address:d.address||'',note:d.note||'',status:to,statusUntil:to==='reserve'?d.statusUntil||'':''});
+  const cn=id=>classById(id)?classById(id).name:'';
+  if(old&&(old.status!==to||(old.classId&&old.classId!==o.classId))){ o.statusLog=[...(o.statusLog||[]),{id:uid(),date,from:old.status,to,...(old.classId!==o.classId?{fc:cn(old.classId),tc:cn(o.classId)}:{})}].sort((a,b)=>a.date.localeCompare(b.date)); }
+  if(!old&&to!=='active') o.statusLog=[{id:uid(),date,from:'active',to}];
+  if(!st) state.students.push(o); return o;
+}
+function studentsOfClass(id){ return state.students.filter(s=>s.classId===id&&stuOn(s)); }
+const classSizeOn=(id,d)=>state.students.filter(s=>s.classId===id&&stuOnAt(s,d)).length;
 function classOptionsHtml(selectedId){
   return state.classes.map(c=>`<option value="${c.id}" ${c.id===selectedId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
 }
@@ -1908,7 +1948,7 @@ function setAtt(sessionId,studentId,status){
   if(a) a.status=status; else state.attendance.push({id:uid(),sessionId,studentId,status});
 }
 /* Học sinh đang học, cộng với người đã có điểm danh ở buổi đó (kể cả khi sau này chuyển lớp) */
-function attStudents(s){ return state.students.filter(x=>(x.classId===s.classId&&x.status==='active')||attOf(s.id,x.id)); }
+function attStudents(s){ return state.students.filter(x=>(x.classId===s.classId&&stuOnAt(x,s.date))||attOf(s.id,x.id)); }
 function attendedCount(studentId,month){
   return state.attendance.filter(a=>{ if(a.studentId!==studentId||a.status==='absent') return false; const s=state.sessions.find(x=>x.id===a.sessionId); return s && monthKey(s.date)===month; }).length;
 }
@@ -1930,7 +1970,7 @@ function rewardsOf(id){ return state.rewards.filter(r=>r.studentId===id); }
 function levelOf(n){ let i=0; LEVELS.forEach((l,k)=>{ if(n>=l[0]) i=k; }); const next=LEVELS[i+1]; return {name:LEVELS[i][1], next, pct: next? (n-LEVELS[i][0])/(next[0]-LEVELS[i][0])*100 : 100}; }
 function stickerHtml(k,size){ const s=STICKERS[k]||STICKERS.star; return `<span style="background:${s[1]}" title="${s[0]}">${feeIcon(STICKERS[k]?k:'star',size||18)}</span>`; }
 function renderRewards(){
-  const sts = state.students.filter(s=>s.status==='active'&&(rewardClass==='all'||s.classId===rewardClass)).map(s=>({s,r:rewardsOf(s.id)})).sort((a,b)=>b.r.length-a.r.length||a.s.name.localeCompare(b.s.name,'vi'));
+  const sts = state.students.filter(s=>stuOn(s)&&(rewardClass==='all'||s.classId===rewardClass)).map(s=>({s,r:rewardsOf(s.id)})).sort((a,b)=>b.r.length-a.r.length||a.s.name.localeCompare(b.s.name,'vi'));
   const recent = state.rewards.slice(-8).reverse();
   return `<div class="stu-tools"><select id="rewardClassSelect" aria-label="Lọc theo lớp"><option value="all">Tất cả các lớp</option>${classOptionsHtml(rewardClass)}</select><button class="btn btn-primary" data-action="open-reward">Tặng sticker</button></div>
   ${sts.length?`<div class="stu-grid">${sts.map(({s,r})=>{const l=levelOf(r.length);return `<div class="stu-card"><div class="stu-head">${faceHtml(s)}<div><button class="stu-name" data-action="view-profile" data-id="${s.id}">${escapeHtml(s.name)}</button><div class="panel-sub">${l.name}</div></div></div><div class="grow"><i style="width:${l.pct}%"></i></div><div class="panel-sub">${l.next?`Còn ${l.next[0]-r.length} sticker nữa là lên ${l.next[1]}`:'Đã lên bậc cao nhất'}</div><div class="stk">${r.slice(-7).reverse().map(x=>stickerHtml(x.sticker)).join('')}</div><div class="stu-foot"><span class="star-count">${feeIcon('star',20)}${r.length}</span><button class="btn btn-secondary btn-sm" data-action="open-reward" data-id="${s.id}">Tặng sticker</button></div></div>`;}).join('')}</div>`:`<div class="panel panel-pad">${cuteEmpty('Chưa có học sinh nào để tặng sticker.')}</div>`}
@@ -1958,11 +1998,12 @@ function studentSummary(st){
 const num1 = n => n.toLocaleString('vi-VN',{maximumFractionDigits:1});
 function profileHtml(st){
   const cl=classById(st.classId), p=studentSummary(st);
-  return `<div class="pf"><div class="stu-head">${faceHtml(st)}<div><div class="stu-name" style="cursor:default;text-decoration:none;font-size:23px;">${escapeHtml(st.name)}</div><div class="panel-sub">${cl?escapeHtml(cl.name):'Chưa xếp lớp'}${st.dob?', sinh '+fmtDateFull(st.dob):''}</div></div></div>
+  return `<div class="pf"><div class="stu-head">${faceHtml(st)}<div><div class="stu-name" style="cursor:default;text-decoration:none;font-size:23px;">${escapeHtml(st.name)}</div><div class="panel-sub">${cl?escapeHtml(cl.name):'Chưa xếp lớp'}${st.dob?', sinh '+fmtDateFull(st.dob):''}</div><span class="badge ${stuSt(st)[1]}" style="margin-top:6px;">${stuSt(st)[0]}</span>${stuInfo(st)?` <small>${stuInfo(st)}</small>`:''}</div></div>
   <div class="pf-stats"><div><b>${p.att.length?p.came+'/'+p.att.length:'–'}</b>buổi có mặt</div><div><b>${p.score===null?'–':num1(p.score)}</b>điểm trung bình</div><div><b>${p.hw===null?'–':Math.round(p.hw)+'%'}</b>bài tập về nhà</div><div><b>${p.stars.length}</b>sticker</div></div>
   <div class="stk">${p.stars.slice(-14).reverse().map(r=>stickerHtml(r.sticker)).join('')}</div>
   ${p.gr.length?`<h4>Điểm gần đây</h4>${p.gr.slice(0,5).map(g=>`<div class="bar-row"><div class="b-label" style="width:40%;font-size:14px;">${escapeHtml(g.testName)}, ${fmtDate(g.date)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.max(0,Number(g.score)*10))}%;background:var(--rule);"></div></div><div class="b-val" style="width:36px;font-size:14px;">${num1(Number(g.score))}</div></div>`).join('')}`:''}
   ${p.lg.length?`<h4>Nhận xét gần đây</h4>${p.lg.slice(0,3).map(l=>`<div class="list-card"><div class="top"><span class="who">${escapeHtml(l.sessionNo||'Buổi học')}</span><span class="when">${fmtDateFull(l.date)}</span></div><div class="body">${escapeHtml(l.nhanxet||l.content||'Không có nhận xét')}</div></div>`).join('')}`:''}
+  ${(st.statusLog||[]).length?`<h4>Quá trình học</h4>${st.statusLog.slice().reverse().map(x=>`<div class="hm"><div><b>${(STU[x.to]||STU.active)[0]}</b><small>${[fmtDateFull(x.date),x.from!==x.to&&'trước đó: '+(STU[x.from]||STU.active)[0].toLowerCase(),(x.fc||x.tc)&&escapeHtml(`${x.fc||'Chưa xếp lớp'} sang ${x.tc||'chưa xếp lớp'}`)].filter(Boolean).join(', ')}</small></div></div>`).join('')}`:''}
   <div class="modal-foot" style="padding:10px 0 0;flex-wrap:wrap;"><button class="btn btn-secondary" data-action="pf-edit" data-id="${st.id}">Sửa thông tin</button>${hasPermission('tuition')?`<button class="btn btn-secondary" data-action="pf-fee" data-id="${st.id}">Phiếu học phí</button>`:''}<button class="btn btn-primary" data-action="pf-copy" data-id="${st.id}">Sao chép báo cáo cho phụ huynh</button></div>
   <textarea id="pfText" readonly hidden rows="9" aria-label="Báo cáo cho phụ huynh" style="width:100%;margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;"></textarea></div>`;
 }
@@ -1981,7 +2022,7 @@ async function copyParentReport(id){
 /* ---- Sinh nhật, lời nhắc, giấy nhớ ---- */
 function upcomingBirthdays(days){
   const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  return state.students.filter(s=>s.dob&&s.status==='active').map(s=>{ const [,m,d]=s.dob.split('-').map(Number); let b=new Date(t0.getFullYear(),m-1,d); if(b<t0) b=new Date(t0.getFullYear()+1,m-1,d); return {s,inDays:Math.round((b-t0)/86400000),b}; }).filter(x=>x.inDays<=days).sort((a,b)=>a.inDays-b.inDays);
+  return state.students.filter(s=>s.dob&&stuOn(s)).map(s=>{ const [,m,d]=s.dob.split('-').map(Number); let b=new Date(t0.getFullYear(),m-1,d); if(b<t0) b=new Date(t0.getFullYear()+1,m-1,d); return {s,inDays:Math.round((b-t0)/86400000),b}; }).filter(x=>x.inDays<=days).sort((a,b)=>a.inDays-b.inDays);
 }
 function remindersHtml(){
   const t=isoDate(new Date()), out=[], item=(ic,txt,view,extra)=>out.push(view&&hasPermission(view)?`<button class="remind" data-action="nav" data-view="${view}"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></button>`:view?'':`<div class="remind"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></div>`);
@@ -2000,7 +2041,7 @@ function notesHtml(){
 }
 
 /* ---- Sao lưu (không kèm tài khoản và mật khẩu) ---- */
-const DATA_KEYS=['classes','students','assistants','sessions','studyLogs','grades','invoices','payments','requests','feedback','attendance','rewards','notes','cDaily','cMails','cLeads','cChecks','cPpts','cReplies','dTasks','dDays','dHabits','dStudy','dGoals','dYears','hConds','hLogs','hMeas','hMeds','hVisits','mTx','mDebts','mMoves','mGoals','mBills'];
+const DATA_KEYS=['classes','students','assistants','sessions','studyLogs','grades','invoices','payments','requests','feedback','attendance','rewards','notes','cDaily','cMails','cLeads','cChecks','cPpts','cReplies','dTasks','dDays','dHabits','dStudy','dGoals','dYears','hConds','hLogs','hMeas','hMeds','hVisits','hPeriods','hCyc','mTx','mDebts','mMoves','mGoals','mBills'];
 function exportBackup(){
   const o={app:'study-diary',schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),settings:state.settings}; DATA_KEYS.forEach(k=>o[k]=state[k]);
   downloadTextFile(`nhat-ky-sao-luu-${isoDate(new Date())}.json`, JSON.stringify(o,null,1), 'application/json'); toast('Đã tải file sao lưu');
@@ -2217,9 +2258,9 @@ const D_REP={'':'Không lặp',day:'Hằng ngày',wd:'Thứ 2 đến thứ 6',we
 const D_IC=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const D_ICONS={today:D_IC('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.400M5.6 18.4 7 17M17 7l1.4-1.4"/>'),life:D_IC('<path d="m4 11 8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 19Z"/><path d="M9.5 20.500V14h5v6.5"/>'),money:D_IC('<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/>'),health:D_IC('<path d="M12 20.5C5.5 16 3 12.5 3 9a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 3.5-2.5 7-9 11.5Z"/><path d="M6.5 11.5h3l1.5-3 2.5 5.5 1.5-2.5h2.5"/>'),diary:D_IC('<path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14a1.5 1.5 0 0 1-1.5 1.5H6Z"/><path d="M6 3.5v17M3.800 8h3M3.800 12h3M3.800 16h3M10 8.5h5.5M10 12h5.5"/>'),me:D_IC('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>'),teach:D_IC('<path d="M2.5 9 12 4.5 21.5 9 12 13.500Z"/><path d="M6.5 11.200V16c0 1.3 2.6 2.5 5.5 2.500s5.5-1.2 5.5-2.500v-4.8"/>')};
 const AREA_NAV=[['today','Hôm nay','today','var(--rule)'],['diary','Nhật ký','diary','var(--a-diary)'],['life','Sinh hoạt','life','var(--a-life)'],['health','Sức khoẻ','hday','var(--a-health)'],['money','Chi tiêu','money','var(--a-money)'],['me','Cá nhân','study','var(--a-me)'],['teach','Dạy','overview','var(--a-teach)']];
-const AREA_OF={today:'today',review:'today',gcal:'today',vision:'today',diary:'diary',hday:'health',hmeds:'health',hvisits:'health',hreport:'health',money:'money',mtx:'money',mdebt:'money',mplan:'money',life:'life',study:'me',work:'me',center:'me'};
+const AREA_OF={today:'today',review:'today',gcal:'today',vision:'today',diary:'diary',hday:'health',hcycle:'health',hmeds:'health',hvisits:'health',hreport:'health',money:'money',mtx:'money',mdebt:'money',msave:'money',mplan:'money',life:'life',study:'me',work:'me',center:'me'};
 let currentArea='teach';
-Object.assign(NAV_ICONS,{today:D_ICONS.today,diary:D_ICONS.diary,hday:D_ICONS.health,hmeds:feeIcon('heart',24),hvisits:feeIcon('calendar',24),hreport:NAV_ICONS.reports,money:D_ICONS.money,mtx:feeIcon('coins',24),mdebt:feeIcon('wallet',24),mplan:feeIcon('calendar',24),life:D_ICONS.life,review:feeIcon('book',24),vision:feeIcon('target',24),gcal:feeIcon('calendar',24),study:feeIcon('book',24),work:feeIcon('wallet',24)});
+Object.assign(NAV_ICONS,{today:D_ICONS.today,diary:D_ICONS.diary,hday:D_ICONS.health,hcycle:D_IC('<path d="M12 3.5c3.6 4.500 5.800 7.200 5.800 10.600a5.800 5.800 0 0 1-11.600 0C6.200 10.700 8.400 8 12 3.500z"/>'.replace(/(\.\d)00/g,'$1')),hmeds:feeIcon('heart',24),hvisits:feeIcon('calendar',24),hreport:NAV_ICONS.reports,money:D_ICONS.money,mtx:feeIcon('coins',24),mdebt:feeIcon('wallet',24),msave:feeIcon('target',24),mplan:feeIcon('calendar',24),life:D_ICONS.life,review:feeIcon('book',24),vision:feeIcon('target',24),gcal:feeIcon('calendar',24),study:feeIcon('book',24),work:feeIcon('wallet',24)});
 let dDate=isoDate(new Date()), dQuery='';
 const dShift=(s,n)=>{ const [y,m,d]=s.split('-').map(Number); return isoDate(new Date(y,m-1,d+n)); };
 const dObj=s=>{ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
@@ -2569,6 +2610,7 @@ function hReport(){
   add('Bệnh đang theo dõi',C.map(c=>`${c.name} (${c.status.toLowerCase()}${c.since?', từ '+fmtDateFull(c.since):''})${c.allergy?'. Cần tránh: '+c.allergy:''}${c.note?'. '+c.note:''}`));
   add('Thuốc trong thời gian này',state.hMeds.filter(m=>m.from<=b&&(!m.to||m.to>=a)&&byC(m)).map(m=>{ let need=0,got=0; if(m.times.length) for(let d=m.from>a?m.from:a;d<=b&&d<=t&&(!m.to||d<=m.to);d=dShift(d,1)) m.times.forEach(h=>{ if(d<t||h<=now){ need++; if(m.on[d+'|'+h]) got++; } }); else got=Object.keys(m.on).filter(k=>inR(k.slice(0,10))).length; return `${m.name}${m.dose?', '+m.dose:''}: ${m.times.length?`dùng lúc ${m.times.join(', ')}, đã tích ${got}/${need} lần`:`khi cần, đã dùng ${got} lần`}`; }));
   const by=new Map(); G.forEach(x=>{ const k=x.sym.trim().toLowerCase(); by.has(k)?by.get(k).push(x):by.set(k,[x]); });
+  if(!hCond){ const [cl,cd]=cyReport(a,b); add('Chu kỳ kinh nguyệt',cl); add('Ghi theo ngày trong chu kỳ',cd); }
   add('Triệu chứng, tóm tắt',[...by.values()].sort((x,y)=>y.length-x.length).map(L=>`${L[0].sym}: ${L.length} lần, mức trung bình ${num1(L.reduce((n,x)=>n+x.level,0)/L.length)}/10, nặng nhất ${Math.max(...L.map(x=>x.level))}/10 ngày ${fmtDate(L.reduce((m,x)=>x.level>m.level?x:m).date)}`));
   add('Triệu chứng, từng lần',G.map(x=>`${fmtDate(x.date)}${x.time?' '+x.time:''}: ${x.sym} ${x.level}/10${x.note?'. '+x.note:''}`));
   add('Chỉ số đo',E.map(x=>`${fmtDate(x.date)}${x.time?' '+x.time:''}: ${hMeasText(x)}${x.note?' ('+x.note+')':''}`));
@@ -2612,8 +2654,143 @@ function healthSubmit(e){
   scheduleSave(); renderView(); toast('Đã lưu');
 }
 function healthStrip(){
-  const t=isoDate(new Date()), left=hMedsOf(t).reduce((n,m)=>n+m.times.filter(h=>!m.on[t+'|'+h]).length,0), v=hNext()[0], L=[left&&`Còn <b>${left} lần dùng thuốc</b> hôm nay`,v&&v.date<=dShift(t,7)&&`Lịch khám: <b>${dName(v.date).toLowerCase()}${v.time?' lúc '+v.time:''}</b>`].filter(Boolean);
-  return L.length?`<button class="h-strip" data-action="nav" data-view="hday">${D_ICONS.health}<span>${L.join('<br>')}</span>Mở</button>`:'';
+  const t=isoDate(new Date()), left=hMedsOf(t).reduce((n,m)=>n+m.times.filter(h=>!m.on[t+'|'+h]).length,0), v=hNext()[0], L=[left&&`Còn <b>${left} lần dùng thuốc</b> hôm nay`,v&&v.date<=dShift(t,7)&&`Lịch khám: <b>${dName(v.date).toLowerCase()}${v.time?' lúc '+v.time:''}</b>`].filter(Boolean), cy=cyStrip();
+  const b=(v,h)=>`<button class="h-strip" data-action="nav" data-view="${v}">${D_ICONS.health}<span>${h}</span>Mở</button>`; return (L.length?b('hday',L.join('<br>')):'')+(cy?b('hcycle',cy):'');
+}
+
+/* =========================================================
+   CHU KỲ: kỳ kinh ("rụng dâu"), ngày rụng trứng và ngày dễ thụ thai dự kiến.
+   Ngày rụng trứng dự kiến = ngày đầu kỳ sau trừ 14. Ngày dễ thụ thai = 5 ngày trước đến 1 ngày sau.
+   Chỉ là ước tính theo lịch, không dùng để tránh thai và không chẩn đoán.
+   ========================================================= */
+let cyMonth=isoDate(new Date()).slice(0,7);
+const CY_FLOW=['Không ra máu','Ra ít','Vừa','Nhiều','Rất nhiều'], CY_SX=['Đau bụng','Đau lưng','Căng ngực','Đau đầu','Nổi mụn','Đầy hơi','Mệt mỏi','Cáu gắt','Buồn','Thèm ăn','Khó ngủ','Dịch trong, dai'];
+const CY_OFF=['Đang mang thai','Sau sinh hoặc đang cho con bú','Đang dùng thuốc hoặc dụng cụ tránh thai có nội tiết','Tiền mãn kinh hoặc mãn kinh','Lý do khác'];
+const cyGap=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5), cyLog=d=>state.hCyc.find(x=>x.date===d), cyP=()=>state.hPeriods.slice().sort((a,b)=>a.start.localeCompare(b.start));
+const cyAvg=L=>Math.round(L.reduce((n,x)=>n+x,0)/L.length);
+function cyCalc(){
+  const t=isoDate(new Date()), S=state.settings, P=cyP(), C=P.map((p,i)=>({...p,len:P[i+1]?cyGap(p.start,P[i+1].start):null,days:p.end?cyGap(p.start,p.end)+1:null}));
+  const use=C.map(c=>c.len).filter(n=>n>=15&&n<=60).slice(-6), dur=C.map(c=>c.days).filter(Boolean).slice(-6);
+  const len=use.length?cyAvg(use):Number(S.cycLen)||28, per=dur.length?cyAvg(dur):Number(S.cycPer)||5, last=C[C.length-1]||null;
+  const r={t,C,use,dur,len,per,last,off:S.cycOff||'',next:'',late:0,ov:[],pred:[],day:0,open:null,lh:false,lo:'',hi:''};
+  C.slice(0,-1).forEach(c=>{ if(c.len>=15&&c.len<=60) r.ov.push({d:dShift(c.start,c.len-14),past:true}); });
+  if(!last) return r;
+  r.day=cyGap(last.start,t)+1; if(!last.end) r.open=last;
+  if(r.off) return r;
+  const lh=state.hCyc.filter(x=>x.lh==='+'&&x.date>dShift(last.start,5)&&x.date<=t).map(x=>x.date).sort()[0]; let o;
+  if(lh){ r.lh=true; o=dShift(lh,1); r.next=dShift(o,14); } else { r.next=dShift(last.start,len); o=dShift(r.next,-14); }
+  if(use.length>=3&&!lh){ r.lo=dShift(last.start,Math.min(...use)); r.hi=dShift(last.start,Math.max(...use)); if(r.lo===r.hi) r.lo=r.hi=''; }
+  r.ov.push({d:o}); r.late=Math.max(0,cyGap(r.next,t));
+  if(!r.late) for(let k=0;k<6;k++){ const s=dShift(r.next,k*len); r.pred.push({s,e:dShift(s,per-1)}); r.ov.push({d:dShift(s,len-14)}); }
+  return r;
+}
+/* Một ngày thuộc loại nào */
+function cyKind(r,d){
+  const c=r.C.find(p=>d>=p.start&&d<=(p.end||(dShift(p.start,9)<r.t?dShift(p.start,r.per-1):r.t))&&(p.end||d<=r.t));
+  if(c) return 'per'; if(r.open&&!r.off&&d>r.t&&d<=dShift(r.open.start,r.per-1)) return 'pre';
+  if(r.pred.some(p=>d>=p.s&&d<=p.e)) return 'pre'; const g=r.ov.map(o=>cyGap(o.d,d)); if(g.includes(0)) return 'ov'; return g.some(n=>n>=-5&&n<=1)?'fer':'';
+}
+const CY_N={per:'kỳ kinh',pre:'dự kiến có kinh',ov:'dự kiến rụng trứng',fer:'dễ thụ thai'};
+const CY_I={per:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z" fill="currentColor"/></svg>'.replace(/\.500/g,'.5'),pre:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>'.replace(/\.(\d)00/g,'.$1'),ov:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="9" fill="currentColor"/></svg>',fer:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z" fill="currentColor"/></svg>'};
+function cyCal(r){
+  const [y,m]=cyMonth.split('-').map(Number), n=new Date(y,m,0).getDate(), pad=(new Date(y,m-1,1).getDay()+6)%7, c=[];
+  for(let i=1;i<=n;i++){ const d=`${cyMonth}-${String(i).padStart(2,'0')}`, k=cyKind(r,d), g=cyLog(d); c.push(`<button type="button" class="cy-d ${k}${d===r.t?' now':''}" data-action="y-day" data-d="${d}" aria-label="Ngày ${i} tháng ${m}${k?', '+CY_N[k]:''}${g?', đã ghi':''}"><b>${i}</b><i>${k?CY_I[k]:''}</i>${g?'<u></u>':''}</button>`); }
+  return `<div class="row between gap10"><button class="btn btn-secondary btn-sm" data-action="y-mon" data-step="-1">Trước</button><div class="panel-title" style="margin:0;">Tháng ${m}/${y}</div><button class="btn btn-secondary btn-sm" data-action="y-mon" data-step="1">Sau</button></div>
+  <div class="cy-g"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>${'<em></em>'.repeat(pad)}${c.join('')}</div>
+  <div class="cy-lg">${[['per','Kỳ kinh'],['pre','Dự kiến có kinh'],['fer','Dễ thụ thai'],['ov','Dự kiến rụng trứng']].map(([k,l])=>`<span><i class="cy-d ${k}">${CY_I[k]}</i>${l}</span>`).join('')}<span><i class="cy-d"><u></u></i>Có ghi chú</span></div>`;
+}
+/* Vòng tròn: hôm nay đang ở đâu trong chu kỳ */
+function cyRing(r){
+  const N=r.lh?cyGap(r.last.start,r.next):r.len, R=74, at=k=>{ const a=(k/N)*2*Math.PI-Math.PI/2; return [100+R*Math.cos(a),100+R*Math.sin(a)]; }, arc=(a,b,c)=>{ a=Math.max(0,a); b=Math.min(N-.01,b); if(b<=a) return ''; const p=at(a),q=at(b); return `<path d="M${p.map(v=>v.toFixed(1))}A${R} ${R} 0 ${b-a>N/2?1:0} 1 ${q.map(v=>v.toFixed(1))}" fill="none" stroke="${c}" stroke-width="17"/>`; };
+  const o=N-14, per=r.last.days||r.per, me=at(Math.min(r.day,N)-.5), e=at(o+.5);
+  return `<svg class="cy-ring" viewBox="0 0 200 200" role="img" aria-label="Ngày ${r.day} của chu kỳ dự kiến ${N} ngày"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--line)" stroke-width="17"/>${arc(0,per,'#D9607E')}${arc(Math.max(per,o-5),o+2,'#7FC79A')}<circle cx="${e[0]}" cy="${e[1]}" r="8" fill="#E0A100"/><circle cx="${me[0]}" cy="${me[1]}" r="12" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/><text x="100" y="95" text-anchor="middle" class="s">Ngày thứ</text><text x="100" y="126" text-anchor="middle" class="n">${r.day}</text></svg>`;
+}
+function cyPhase(r){
+  const k=cyKind(r,r.t); if(r.off) return 'Đang tạm dừng dự đoán'; if(k==='per') return 'Đang trong kỳ kinh'; if(r.late) return `Trễ ${r.late} ngày so với dự kiến`; if(k==='pre') return 'Dự kiến hôm nay có kinh';
+  if(k==='ov') return 'Có thể rụng trứng hôm nay'; if(k==='fer') return 'Đang trong những ngày dễ thụ thai'; const o=r.ov.find(x=>!x.past); return o&&r.t<o.d?'Sau kỳ kinh, trước rụng trứng':'Sau rụng trứng, chờ kỳ tiếp theo';
+}
+function cyFlags(r){
+  const F=[], odd=r.use.filter(n=>n<21||n>35), L=r.C.filter(c=>c.days>7).slice(-3), skip=r.C.filter(c=>c.len&&(c.len<15||c.len>60)).length;
+  if(r.late>=7&&r.late<90) F.push('Kỳ này đã trễ từ một tuần trở lên. Nếu có khả năng mang thai, bạn nên thử thai.');
+  if(r.late>=20) F.push('Đã lâu chưa có kỳ mới được ghi. Nếu thật sự mất kinh, hãy hỏi bác sĩ. Nếu quên ghi, hãy thêm kỳ còn thiếu.');
+  if(odd.length) F.push(`Có ${odd.length} chu kỳ ngắn hơn 21 hoặc dài hơn 35 ngày trong các lần gần đây. Nếu lặp lại, hãy hỏi bác sĩ.`);
+  if(L.length) F.push('Có kỳ kinh kéo dài hơn 7 ngày. Hãy kể với bác sĩ.');
+  if(r.open&&r.day>10) F.push('Kỳ gần nhất chưa ghi ngày kết thúc. Bấm Sửa trong lịch sử để điền.');
+  if(skip) F.push(`Có ${skip} khoảng cách dưới 15 hoặc trên 60 ngày, có thể do quên ghi, nên không dùng để tính trung bình.`);
+  if(state.hCyc.filter(x=>x.date>dShift(r.t,-60)&&x.pain>=8).length) F.push('Gần đây có ngày đau từ 8/10. Đau nhiều không phải điều phải chịu đựng, hãy hỏi bác sĩ.');
+  return F;
+}
+function renderCycle(){
+  const r=cyCalc(), o=r.ov.find(x=>!x.past&&dShift(x.d,1)>=r.t), day=d=>`${dObj(d).toLocaleDateString('vi-VN',{weekday:'long'})}, ${fmtDateFull(d)}`.replace(/^./,c=>c.toUpperCase()), left=d=>{ const n=cyGap(r.t,d); return n===0?'hôm nay':n>0?`còn ${n} ngày`:`${-n} ngày trước`; };
+  const canEnd=r.open&&r.day<=20, btn=canEnd?`<button class="btn btn-primary" data-action="y-end" data-d="${r.t}">Hôm nay là ngày cuối kỳ</button>`:`<button class="btn btn-primary" data-action="y-start" data-d="${r.t}" ${r.last&&r.last.end>=r.t?'disabled':''}>Hôm nay bắt đầu kỳ</button>`;
+  const row=(k,l,d,s)=>`<div class="cy-r"><i class="cy-d ${k}">${CY_I[k]}</i><div><small>${l}</small><b>${d}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+  const H=r.C.slice().reverse(), mx=Math.max(35,...r.use), F=cyFlags(r);
+  return `<div class="h-note">Ngày dự kiến chỉ là ước tính theo lịch, có thể lệch vài ngày hoặc nhiều hơn nếu chu kỳ không đều. <b>Không dùng để tránh thai.</b></div>
+  <div class="c-two"><div class="panel panel-pad cy-top">${r.last?`${!r.off&&r.day<=r.len+60?cyRing(r):''}<div class="cy-now"><h3>${cyPhase(r)}</h3><p class="panel-sub">Kỳ gần nhất bắt đầu ${fmtDateFull(r.last.start)}${r.off?'. '+escapeHtml(r.off):''}</p></div>`:'<div class="cy-now"><h3>Bắt đầu theo dõi</h3><p class="panel-sub">Ghi ngày đầu của kỳ gần nhất. Nhớ được vài kỳ trước thì thêm luôn, ngày dự kiến sẽ sát hơn.</p></div>'}<div class="c-act" style="justify-content:flex-start;flex-wrap:wrap;">${btn}<button class="btn btn-secondary" data-action="y-add">Thêm kỳ đã qua</button><button class="btn btn-secondary" data-action="y-day" data-d="${r.t}">Ghi hôm nay</button></div></div>
+  <div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Dự kiến</div><button class="btn btn-secondary btn-sm" data-action="y-set">Cài đặt</button></div>${!r.last?'<div class="d-none">Có ngày đầu kỳ là tính được ngay.</div>':r.off?'<p style="line-height:1.55;">Đã tạm dừng vì cách tính theo lịch không đúng trong trường hợp này. Bạn vẫn ghi được mỗi ngày.</p>':
+    (r.late?row('pre','Kỳ tiếp theo',`Trễ ${r.late} ngày`,`Dự kiến là ${fmtDateFull(r.next)}. Ghi kỳ mới để tính tiếp.`):row('pre','Kỳ tiếp theo',day(r.next),`${left(r.next)}${r.lo?`, có thể từ ${fmtDate(r.lo)} đến ${fmtDate(r.hi)}`:''}`))
+    +(o&&(!r.late||r.lh)?row('ov','Rụng trứng',day(o.d),left(o.d)+(r.lh&&o===r.ov.find(x=>!x.past)?', theo que thử dương tính':`, có thể từ ${fmtDate(dShift(o.d,-2))} đến ${fmtDate(dShift(o.d,4))}`))+row('fer','Những ngày dễ thụ thai',`${fmtDate(dShift(o.d,-5))} đến ${fmtDate(dShift(o.d,1))}`,''):'')
+    +`<p class="panel-sub" style="margin:10px 0 0;line-height:1.5;">${r.use.length?`Tính từ trung bình ${r.use.length} chu kỳ gần nhất.`:`Đang dùng chu kỳ ${r.len} ngày trong Cài đặt. Sau khi ghi kỳ thứ hai, sổ tự tính theo cơ thể bạn.`}</p>`}</div></div>
+  ${F.length?`<div class="panel panel-pad cy-f"><div class="panel-title">Nên để ý</div><ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+  <div class="c-two"><div class="panel panel-pad">${cyCal(r)}<p class="panel-sub" style="margin:10px 0 0;">Bấm vào một ngày để ghi lượng kinh, mức đau và triệu chứng.</p></div>
+  <div class="panel panel-pad"><div class="panel-title">Lịch sử</div>${r.C.length?`<div class="cy-st"><div><b>${r.use.length?r.len:'–'}</b><small>ngày, chu kỳ trung bình</small></div><div><b>${r.dur.length?r.per:'–'}</b><small>ngày có kinh trung bình</small></div><div><b>${r.use.length?Math.min(...r.use)+'–'+Math.max(...r.use):'–'}</b><small>ngày, ngắn nhất và dài nhất</small></div></div>`:''}${H.slice(0,12).map(c=>`<div class="hm"><div><b>${fmtDateFull(c.start)}${c.end?' đến '+fmtDate(c.end):''}</b><small>${[c.days?c.days+' ngày có kinh':'Chưa ghi ngày kết thúc',c.note&&escapeHtml(c.note)].filter(Boolean).join('. ')}</small>${c.len?`<div class="cy-b"><span style="width:${Math.min(100,c.len/mx*100)}%"></span><em>Chu kỳ ${c.len} ngày</em></div>`:''}</div><button class="btn btn-secondary btn-sm" data-action="y-edit" data-id="${c.id}">Sửa</button></div>`).join('')||cuteEmpty('Chưa ghi kỳ nào.')}${H.length>12?`<p class="panel-sub">Đang hiện 12 kỳ gần nhất trong ${H.length} kỳ.</p>`:''}</div></div>${cySx(r)}`;
+}
+/* Triệu chứng hay gặp ở phần nào của chu kỳ */
+function cySx(r){
+  const T={}; state.hCyc.forEach(x=>{ const c=r.C.filter(p=>p.start<=x.date).pop(); if(!c) return; const n=cyGap(c.start,x.date)+1; const nx=c.len&&c.len<=60?c.len-n+1:null; const k=n<=(c.days||r.per)?0:nx!==null&&nx<=7?2:1; (x.sx||[]).forEach(s=>{ (T[s]=T[s]||[0,0,0])[k]++; }); });
+  const L=Object.entries(T).map(([s,a])=>[s,a,a[0]+a[1]+a[2]]).sort((a,b)=>b[2]-a[2]).slice(0,8); if(!L.length) return '';
+  return `<div class="panel panel-pad"><div class="panel-title">Triệu chứng hay gặp</div><div class="cy-t"><table><thead><tr><th>Triệu chứng</th><th>Trong kỳ</th><th>Giữa chu kỳ</th><th>7 ngày trước kỳ</th></tr></thead><tbody>${L.map(([s,a])=>`<tr><td>${escapeHtml(s)}</td>${a.map(n=>`<td>${n||'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="panel-sub" style="margin:8px 0 0;">Số ngày đã ghi.</p></div>`;
+}
+const cyFoot=del=>`<div class="modal-foot" style="padding:0;">${del||''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div>`;
+function cyBad(s,e,id){
+  const t=isoDate(new Date()); if(!s) return 'Hãy chọn ngày bắt đầu'; if(s>t||(e&&e>t)) return 'Chưa tới ngày này'; if(e&&e<s) return 'Ngày kết thúc phải sau ngày bắt đầu'; if(e&&cyGap(s,e)>29) return 'Một kỳ dài hơn 30 ngày, hãy kiểm tra lại ngày';
+  const P=cyP().filter(p=>p.id!==id); if(P.some(p=>s<=(p.end||p.start)&&(e||s)>=p.start)) return 'Trùng ngày với một kỳ đã ghi'; if(P.some(p=>!e&&p.start>s)) return 'Kỳ đã qua cần có ngày kết thúc'; return '';
+}
+function cyForm(x){
+  const v=x||{start:'',end:'',note:''}, t=isoDate(new Date());
+  openModal(x?'Sửa kỳ kinh':'Thêm kỳ kinh',`<form id="modalForm"><div class="field-row"><div class="field"><label>Ngày bắt đầu<input type="date" name="start" required max="${t}" value="${v.start}"></label></div><div class="field"><label>Ngày kết thúc<input type="date" name="end" max="${t}" value="${v.end||''}"></label></div></div><p class="panel-sub" style="margin-top:0;">Để trống ngày kết thúc nếu kỳ này chưa hết.</p><div class="field"><label>Ghi chú<input name="note" maxlength="200" value="${escapeHtml(v.note||'')}"></label></div>${cyFoot(x?`<button type="button" class="btn btn-danger" data-action="y-del" data-id="${x.id}">Xoá</button>`:'')}</form>`,d=>{
+    const b=cyBad(d.start,d.end,x&&x.id); if(b){ toast(b); return false; } const o=x||{id:uid()}; Object.assign(o,{start:d.start,end:d.end,note:d.note.trim()}); if(!x) state.hPeriods.push(o); scheduleSave(); renderView(); toast('Đã lưu');
+  });
+}
+function cyDayForm(d){
+  if(d>isoDate(new Date())){ toast('Chưa tới ngày này nên chưa ghi được'); return; }
+  const g=cyLog(d)||{flow:'',pain:0,sx:[],lh:'',note:''}, r=cyCalc(), c=r.C.find(p=>d>=p.start&&d<=(p.end||r.t)), open=r.open&&d>=r.open.start, opts=[...new Set([...CY_SX,...(g.sx||[])])];
+  openModal(dName(d).replace(/^./,q=>q.toUpperCase())+(/^Hôm/.test(dName(d))?', '+fmtDateFull(d):''),`<form id="modalForm"><div class="c-act" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:14px;">${c?'':`<button type="button" class="btn btn-secondary btn-sm" data-action="y-start" data-d="${d}">Kỳ bắt đầu ngày này</button>`}${open?`<button type="button" class="btn btn-secondary btn-sm" data-action="y-end" data-d="${d}">Kỳ kết thúc ngày này</button>`:''}</div>
+  <div class="field"><label>Lượng kinh<select name="flow"><option value="">Không ghi</option>${CY_FLOW.map((l,i)=>`<option value="${i}"${String(g.flow)===String(i)?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <div class="field"><label>Mức đau, 0 là không đau<span class="h-range"><input type="range" name="pain" min="0" max="10" value="${g.pain||0}" data-out="cyPainO"><output id="cyPainO">${g.pain||0}/10</output></span></label></div>
+  <fieldset class="cy-sx"><legend>Triệu chứng</legend>${opts.map(s=>`<label class="check-chip"><input type="checkbox" name="sx" value="${escapeHtml(s)}" ${(g.sx||[]).includes(s)?'checked':''}> ${escapeHtml(s)}</label>`).join('')}</fieldset>
+  <div class="field"><label>Que thử rụng trứng<select name="lh"><option value="">Không thử</option><option value="+"${g.lh==='+'?' selected':''}>Dương tính</option><option value="-"${g.lh==='-'?' selected':''}>Âm tính</option></select></label></div>
+  <div class="field"><label>Ghi chú<textarea name="note" rows="2" maxlength="500">${escapeHtml(g.note||'')}</textarea></label></div>${cyFoot(cyLog(d)?`<button type="button" class="btn btn-danger" data-action="y-dellog" data-id="${cyLog(d).id}">Xoá</button>`:'')}</form>`,v=>{
+    const sx=[].concat(v.sx||[]), o={id:'cy'+d,date:d,flow:v.flow,pain:Number(v.pain)||0,sx,lh:v.lh,note:v.note.trim()}; state.hCyc=state.hCyc.filter(x=>x.date!==d); if(o.flow!==''||o.pain||sx.length||o.lh||o.note) state.hCyc.push(o); scheduleSave(); renderView(); toast('Đã lưu');
+  });
+}
+function cySetForm(){
+  const S=state.settings; openModal('Cài đặt chu kỳ',`<form id="modalForm"><div class="field-row"><div class="field"><label>Chu kỳ thường dài, ngày<input type="number" name="len" min="15" max="60" required value="${Number(S.cycLen)||28}"></label></div><div class="field"><label>Kỳ kinh thường kéo dài, ngày<input type="number" name="per" min="1" max="15" required value="${Number(S.cycPer)||5}"></label></div></div><p class="panel-sub" style="margin-top:0;">Chu kỳ tính từ ngày đầu kỳ này đến ngày đầu kỳ sau. Hai số này chỉ dùng khi chưa đủ dữ liệu.</p>
+  <div class="field"><label>Tạm dừng dự đoán<select name="off"><option value="">Không, vẫn dự đoán</option>${CY_OFF.map(x=>`<option${x===S.cycOff?' selected':''}>${x}</option>`).join('')}</select></label></div>
+  <label class="check-chip" style="display:inline-flex;margin-bottom:14px;"><input type="checkbox" name="today" value="1" ${S.cycNoToday?'':'checked'}> Nhắc ở trang Hôm nay</label>${cyFoot()}</form>`,d=>{ Object.assign(S,{cycLen:Number(d.len),cycPer:Number(d.per),cycOff:d.off,cycNoToday:!d.today}); scheduleSave(); renderView(); toast('Đã lưu'); });
+}
+async function cycleAction(a,id,t){
+  const d=t.getAttribute('data-d');
+  if(a==='y-mon'){ cyMonth=isoDate(new Date(+cyMonth.slice(0,4),+cyMonth.slice(5)-1+Number(t.getAttribute('data-step')),1)).slice(0,7); renderView(); }
+  if(a==='y-add') cyForm(null); if(a==='y-edit'){ const x=state.hPeriods.find(p=>p.id===id); if(x) cyForm(x); } if(a==='y-day') cyDayForm(d); if(a==='y-set') cySetForm();
+  if(a==='y-start'){
+    const P=cyP(), op=P.find(p=>!p.end); if(op&&op.start<d){ toast('Kỳ trước chưa có ngày kết thúc. Hãy điền ngày kết thúc trước.'); closeModal(); cyForm(op); return; }
+    const pv=P.filter(p=>p.start<d).pop(), nx=P.find(p=>p.start>d); if(nx){ closeModal(); cyForm(null); document.querySelector('#modalForm [name=start]').value=d; return; } const b=cyBad(d,'',null); if(b){ toast(b); return; }
+    if(pv&&cyGap(pv.start,d)<15&&!await ask(`Kỳ trước mới bắt đầu ${cyGap(pv.start,d)} ngày trước. Vẫn ghi là một kỳ mới?`,{yes:'Ghi kỳ mới'})) return;
+    state.hPeriods.push({id:uid(),start:d,end:'',note:''}); closeModal(); scheduleSave(); renderView(); toast('Đã ghi ngày bắt đầu kỳ');
+  }
+  if(a==='y-end'){ const p=cyP().find(x=>!x.end); if(!p) return; const b=cyBad(p.start,d,p.id); if(b){ toast(b); return; } p.end=d; closeModal(); scheduleSave(); renderView(); toast('Đã ghi ngày cuối kỳ'); }
+  if(a==='y-del'&&await ask('Xoá kỳ kinh này?')){ state.hPeriods=state.hPeriods.filter(p=>p.id!==id); closeModal(); scheduleSave(); renderView(); toast('Đã xoá'); }
+  if(a==='y-dellog'&&await ask('Xoá phần ghi của ngày này?')){ state.hCyc=state.hCyc.filter(p=>p.id!==id); closeModal(); scheduleSave(); renderView(); toast('Đã xoá'); }
+}
+function cyStrip(){
+  if(state.settings.cycNoToday||!state.hPeriods.length) return ''; const r=cyCalc(); if(r.off) return ''; if(cyKind(r,r.t)==='per') return `Chu kỳ: <b>ngày thứ ${r.day}</b> của kỳ này`;
+  if(r.late) return r.late<=30?`Chu kỳ: <b>trễ ${r.late} ngày</b> so với dự kiến`:''; return cyGap(r.t,r.next)<=3?`Chu kỳ: dự kiến bắt đầu <b>${dName(r.next).toLowerCase()}</b>`:'';
+}
+/* Cho phần tóm tắt gửi bác sĩ */
+function cyReport(a,b){
+  const r=cyCalc(), L=r.C.filter(c=>c.start<=b&&(c.end||c.start)>=a).map(c=>`${fmtDateFull(c.start)}${c.end?' đến '+fmtDateFull(c.end)+`, ${c.days} ngày`:', chưa ghi ngày hết'}${c.len?`, chu kỳ ${c.len} ngày`:''}${c.note?'. '+c.note:''}`), D=state.hCyc.filter(x=>x.date>=a&&x.date<=b).sort((x,y)=>x.date.localeCompare(y.date)).map(x=>`${fmtDate(x.date)}: ${[x.flow!==''&&'lượng kinh '+CY_FLOW[x.flow].toLowerCase(),x.pain&&`đau ${x.pain}/10`,(x.sx||[]).join(', ').toLowerCase(),x.lh&&'que thử rụng trứng '+(x.lh==='+'?'dương tính':'âm tính'),x.note].filter(Boolean).join('. ')}`);
+  if(L.length&&r.use.length) L.unshift(`Trung bình ${r.len} ngày một chu kỳ, từ ${Math.min(...r.use)} đến ${Math.max(...r.use)} ngày (${r.use.length} chu kỳ gần nhất)`); return [L,D];
 }
 
 /* =========================================================
@@ -2657,11 +2834,12 @@ function renderMoney(){
   const sh=n=>n>=1e6?num1(n/1e6)+'tr':n?Math.round(n/1e3)+'k':'';
   return `${moNav()}<div class="mo-top"><div>Thu vào<b class="mo-in">${fmtMoney(i)}</b></div><div>Chi ra<b class="mo-out">${fmtMoney(o)}</b></div><div>${i-o>=0?'Còn lại':'Chi vượt thu'}<b class="${i-o<0?'mo-out':''}">${fmtMoney(Math.abs(i-o))}</b></div><div>Còn nợ<b>${fmtMoney(owe.reduce((n,x)=>n+x.left,0))}</b></div></div>
   ${moQuick()}
+  <div class="panel panel-pad mb16" id="moRecent"><div class="row between gap10"><div class="panel-title">Đã ghi trong ${moMName(moMonth).toLowerCase()}</div>${L.length>8?'<button class="btn btn-secondary btn-sm" data-action="nav" data-view="mtx">Xem cả '+L.length+' khoản</button>':''}</div>${L.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(moTxRow).join('')||'<div class="d-none">Chưa ghi khoản nào trong tháng này.</div>'}</div>
   <div class="c-two"><div class="panel panel-pad"><div class="panel-title">Tiền đi đâu trong ${moMName(moMonth).toLowerCase()}</div>${by.map(([c,v])=>{const b=Number(B[c])||0,k=MO_OUT.indexOf(c),over=b&&v>b;return `<div class="mo-cat"><div><b>${escapeHtml(c)}</b><span>${fmtMoney(v)}${b?` / ${fmtMoney(b)}`:o?`, ${Math.round(v/o*100)}%`:''}</span></div><div class="mo-bar"><i style="width:${Math.min(100,v/(b||top)*100)}%;background:${over?'#B3262B':MO_C[k<0?10:k]}"></i></div>${over?`<small class="late">Vượt hạn mức ${fmtMoney(v-b)}</small>`:''}</div>`;}).join('')||cuteEmpty('Tháng này chưa ghi khoản chi nào.')}</div>
   <div class="panel panel-pad"><div class="panel-title">Sắp đến hạn</div>${due.slice(0,8).map(x=>`<div class="mo-row"><div><b>${escapeHtml(x.name)}</b><small class="${x.date<t?'late':''}">${fmtDateFull(x.date)}, ${moDays(Math.round((dObj(x.date)-dObj(t))/864e5)).toLowerCase()}</small></div><span class="amt">${fmtMoney(x.amount)}</span><div class="c-act"><button class="btn btn-secondary btn-sm" data-action="nav" data-view="${x.view}">Mở</button></div></div>`).join('')||'<div class="d-none">30 ngày tới không có khoản nào đến hạn.</div>'}</div></div>
   <div class="panel panel-pad"><div class="panel-title">Thu chi 6 tháng</div><div class="cols mo-6" style="height:190px;">${M.map(([m,a,b])=>`<div title="${moMName(m)}: thu ${fmtMoney(a)}, chi ${fmtMoney(b)}"><b style="font-size:12.5px;line-height:1.35;"><span class="mo-in">${sh(a)||'0'}</span><br><span class="mo-out">${sh(b)||'0'}</span></b><div class="mo-two"><i style="height:${a/mx*100}%;background:var(--mo-in)"></i><i style="height:${b/mx*100}%;background:var(--mo-out)"></i></div>T${Number(m.slice(5))}</div>`).join('')}</div><div class="mo-key"><span style="--c:var(--mo-in)">Thu vào</span><span style="--c:var(--mo-out)">Chi ra</span></div></div>`;
 }
-function moListHtml(){ const q=plainText(moQ).trim(), L=moOf(moMonth).filter(t=>(moType==='all'||t.type===moType)&&(!q||plainText(t.note+' '+t.cat).includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))); return L.length?`<p class="panel-sub">${L.length} khoản, thu ${fmtMoney(moSum(L,'in'))}, chi ${fmtMoney(moSum(L,'out'))}</p>${L.map(moTxRow).join('')}`:cuteEmpty('Không có khoản nào.'); }
+function moListHtml(){ const q=plainText(moQ).trim(), L=moOf(moMonth).filter(t=>(moType==='all'||t.type===moType)&&(!q||plainText(t.note+' '+t.cat).includes(q))).reverse().sort((a,b)=>b.date.localeCompare(a.date)); return L.length?`<p class="panel-sub">${L.length} khoản, thu ${fmtMoney(moSum(L,'in'))}, chi ${fmtMoney(moSum(L,'out'))}</p>${L.map(moTxRow).join('')}`:cuteEmpty('Không có khoản nào.'); }
 function renderMTx(){ return `${moNav()}${moQuick()}<div class="panel panel-pad"><div class="stu-tools"><input type="search" id="moQ" value="${escapeHtml(moQ)}" placeholder="Tìm ghi chú, nhóm" aria-label="Tìm"><select id="moTypeSel" aria-label="Lọc"><option value="all">Cả thu và chi</option><option value="in"${moType==='in'?' selected':''}>Chỉ thu</option><option value="out"${moType==='out'?' selected':''}>Chỉ chi</option></select><button class="btn btn-secondary" data-action="m-csv">Xuất Excel (.csv)</button></div><div id="moList">${moListHtml()}</div><label class="check-chip" style="display:inline-flex;margin-top:14px;"><input type="checkbox" id="moTui" ${state.settings.moNoTuition?'':'checked'}> Tự tính học phí đã ghi ở Dạy, mục Thanh toán, vào khoản thu</label></div>`; }
 
 function moHist(ref){ const L=state.mMoves.filter(x=>x.ref===ref&&!x.by).sort((a,b)=>b.date.localeCompare(a.date)); return L.length?`<details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;font-size:14.5px;">Lịch sử ${L.length} lần</summary>${L.map(x=>`<div class="mo-row"><div><b>${x.kind==='pay'?'Đã trả':x.amount<0?'Rút quỹ':'Để dành'}</b><small>${fmtDateFull(x.date)}</small></div><span class="amt">${fmtMoney(Math.abs(x.amount))}</span><div class="c-act"><button class="btn btn-danger btn-sm" data-action="m-del" data-kind="move" data-id="${x.id}">Xoá</button></div></div>`).join('')}</details>`:''; }
@@ -2674,15 +2852,30 @@ function moDebtCard(d){
   ${x.done?'':`<p class="mo-say">${lent?`Còn <b>${fmtMoney(x.left)}</b> chưa thu lại.`:x.need?`Còn phải trả <b>${fmtMoney(x.left)}</b>. Quỹ còn thiếu <b>${fmtMoney(x.need)}</b>${moPace(x.need,x.days)?`, cần để dành ${moPace(x.need,x.days)} để kịp hạn`:''}.`:`Còn phải trả <b>${fmtMoney(x.left)}</b>. Quỹ tích góp đã đủ để trả hết.`}</p>`}${d.note?`<p class="mo-say" style="white-space:pre-wrap;color:var(--ink-soft);">${escapeHtml(d.note)}</p>`:''}
   <div class="c-act">${x.done?'':`${lent?'':`<button class="btn btn-primary btn-sm" data-action="m-save" data-id="${d.id}">Thêm tích góp</button>`}<button class="btn ${lent?'btn-primary':'btn-secondary'} btn-sm" data-action="m-pay" data-id="${d.id}">${lent?'Ghi đã thu':'Ghi đã trả'}</button>`}${moBtns('debt',d.id)}</div>${moHist(d.id)}</article>`;
 }
+/* ---- Tiết kiệm ---- */
+function moGoal(g){ const saved=Math.max(0,moSum(moMoves(g.id,'save'))), need=g.total?Math.max(0,g.total-saved):0, t=isoDate(new Date()); return {saved,need,done:!!g.total&&!need,days:g.due?Math.round((dObj(g.due)-dObj(t))/864e5):null}; }
 function moGoalCard(g){
-  const saved=Math.max(0,moSum(moMoves(g.id,'save'))), need=Math.max(0,g.total-saved), days=g.due?Math.round((dObj(g.due)-dObj(isoDate(new Date())))/864e5):null;
-  return `<article class="mo-debt"><div class="row between gap10" style="align-items:flex-start;"><h3>${escapeHtml(g.name)}</h3><span class="badge ${need?'badge-neutral':'badge-good'}">${need?moDays(days):'Đã đủ'}</span></div><div class="mo-n" style="grid-template-columns:1fr 1fr;"><div>Cần có<b>${fmtMoney(g.total)}</b></div><div>Đã để dành<b>${fmtMoney(saved)}</b></div></div><div class="mo-bar" style="height:18px;"><i style="width:${Math.min(100,saved/g.total*100)}%;background:#F0B429"></i></div>${need?`<p class="mo-say">Còn thiếu <b>${fmtMoney(need)}</b>${moPace(need,days)?`, cần để dành ${moPace(need,days)}`:''}.</p>`:'<p class="mo-say">Đã để dành đủ số tiền này.</p>'}<div class="c-act"><button class="btn btn-primary btn-sm" data-action="m-save" data-id="${g.id}">Thêm tích góp</button>${moBtns('goal',g.id)}</div>${moHist(g.id)}</article>`;
+  const x=moGoal(g), p=g.total?Math.min(100,x.saved/g.total*100):0, pace=moPace(x.need,x.days);
+  return `<article class="mo-debt"><div class="row between gap10" style="align-items:flex-start;"><h3>${escapeHtml(g.name)}</h3><span class="badge ${x.done?'badge-good':x.days!==null&&x.days<0?'badge-warn':'badge-neutral'}">${x.done?'Đã đủ':x.days!==null&&x.days<0?`Qua ngày đích ${-x.days} ngày`:x.days===0?'Ngày đích hôm nay':x.days===null?g.total?Math.floor(p)+'%':'Để dành dần':moDays(x.days)}</span></div><div class="panel-sub">${[g.due?'Muốn có trước '+fmtDateFull(g.due):'Chưa đặt ngày',g.place&&'để ở '+escapeHtml(g.place)].filter(Boolean).join(', ')}</div>
+  <div class="mo-n"><div>Mục tiêu<b>${g.total?fmtMoney(g.total):'Không đặt'}</b></div><div>Đã để dành<b>${fmtMoney(x.saved)}</b></div><div>Còn thiếu<b>${g.total?fmtMoney(x.need):'–'}</b></div></div>
+  ${g.total?`<div class="mo-bar" style="height:18px;" role="img" aria-label="Đã để dành ${Math.floor(p)}%"><i style="width:${p}%;background:${x.done?'var(--mo-in)':'#F0B429'}"></i></div><div class="mo-key"><span style="--c:${x.done?'var(--mo-in)':'#F0B429'}">Đã để dành ${Math.floor(p)}%</span><span style="--c:var(--line)">Còn lại</span></div>`:''}
+  ${x.done?'<p class="mo-say">Đã để dành đủ số tiền này.</p>':g.total?`<p class="mo-say">Còn thiếu <b>${fmtMoney(x.need)}</b>${pace?`, cần để dành ${pace} để kịp ngày đích`:''}.</p>`:''}${g.note?`<p class="mo-say" style="white-space:pre-wrap;color:var(--ink-soft);">${escapeHtml(g.note)}</p>`:''}
+  <div class="c-act"><button class="btn btn-primary btn-sm" data-action="m-save" data-id="${g.id}" data-w="1">Thêm tiền</button>${x.saved?`<button class="btn btn-secondary btn-sm" data-action="m-save" data-id="${g.id}" data-w="-1">Rút ra</button>`:''}${moBtns('goal',g.id)}</div>${moHist(g.id)}</article>`;
+}
+function renderMSave(){
+  const G=state.mGoals.slice().sort((a,b)=>moGoal(a).done-moGoal(b).done||(a.due||'9').localeCompare(b.due||'9')), X=G.map(moGoal), ids=new Set(G.map(g=>g.id)), m0=isoDate(new Date()).slice(0,7), net=m=>state.mMoves.filter(x=>x.kind==='save'&&ids.has(x.ref)&&x.date.slice(0,7)===m).reduce((n,x)=>n+x.amount,0), sum=k=>X.reduce((n,x)=>n+x[k],0), now=net(m0);
+  const M=Array.from({length:6},(_,k)=>moShiftM(m0,k-5)).map(m=>[m,net(m)]), mx=Math.max(1,...M.map(x=>Math.abs(x[1]))), fund=state.mDebts.filter(d=>d.dir!=='lent').reduce((n,d)=>n+moDebt(d).saved,0), sh=n=>Math.abs(n)>=1e6?num1(n/1e6)+'tr':n?Math.round(n/1e3)+'k':'0';
+  return `<div class="mo-top"><div>Đã để dành<b class="mo-in">${fmtMoney(sum('saved'))}</b></div><div>Tổng mục tiêu<b>${fmtMoney(G.reduce((n,g)=>n+(g.total||0),0))}</b></div><div>Còn thiếu<b>${fmtMoney(sum('need'))}</b></div><div>${now<0?'Tháng này rút ra':'Tháng này để dành'}<b class="${now<0?'mo-out':''}">${fmtMoney(Math.abs(now))}</b></div></div>
+  <div class="c-act mb16"><button class="btn btn-primary" data-action="m-add" data-kind="goal">Thêm khoản tiết kiệm</button></div>
+  ${G.length?`<div class="mo-grid">${G.map(moGoalCard).join('')}</div>`:`<div class="panel panel-pad mb16">${cuteEmpty('Chưa có khoản tiết kiệm nào. Ví dụ: quỹ dự phòng, đi du lịch, mua máy tính.')}</div>`}
+  ${M.some(x=>x[1])?`<div class="panel panel-pad mb16"><div class="panel-title">Để dành 6 tháng</div><div class="cols mo-6" style="height:180px;">${M.map(([m,v])=>`<div title="${moMName(m)}: ${v<0?'rút ra':'để dành'} ${fmtMoney(Math.abs(v))}"><b style="font-size:13px;">${sh(v)}</b><div class="mo-two"><i style="height:${Math.abs(v)/mx*100}%;background:${v<0?'var(--mo-out)':'var(--mo-in)'}"></i></div>T${Number(m.slice(5))}</div>`).join('')}</div>${M.some(x=>x[1]<0)?'<div class="mo-key"><span style="--c:var(--mo-in)">Để dành</span><span style="--c:var(--mo-out)">Rút ra nhiều hơn để vào</span></div>':''}</div>`:''}
+  ${fund?`<div class="panel panel-pad row between gap10" style="flex-wrap:wrap;"><span>Ngoài ra, bạn đang tích góp <b>${fmtMoney(fund)}</b> để trả nợ. Số này không tính ở trên.</span><button class="btn btn-secondary btn-sm" data-action="nav" data-view="mdebt">Mở Nợ và tích góp</button></div>`:''}`;
 }
 function renderMDebt(){
   const all=state.mDebts.slice().sort((a,b)=>moDebt(a).done-moDebt(b).done||(a.due||'9').localeCompare(b.due||'9')), O=all.filter(d=>d.dir!=='lent'), N=all.filter(d=>d.dir==='lent'), s=O.map(moDebt), T=k=>fmtMoney(s.reduce((n,x)=>n+x[k],0));
-  return `<div class="mo-top"><div>Còn nợ<b class="mo-out">${T('left')}</b></div><div>Đã trả<b class="mo-in">${T('paid')}</b></div><div>Đang tích góp để trả<b>${T('saved')}</b></div><div>Còn thiếu<b>${T('need')}</b></div></div><div class="c-act mb16"><button class="btn btn-primary" data-action="m-add" data-kind="debt">Thêm khoản nợ</button><button class="btn btn-secondary" data-action="m-add" data-kind="goal">Thêm mục tiêu tiết kiệm</button></div>
+  return `<div class="mo-top"><div>Còn nợ<b class="mo-out">${T('left')}</b></div><div>Đã trả<b class="mo-in">${T('paid')}</b></div><div>Đang tích góp để trả<b>${T('saved')}</b></div><div>Còn thiếu<b>${T('need')}</b></div></div><div class="c-act mb16"><button class="btn btn-primary" data-action="m-add" data-kind="debt">Thêm khoản nợ</button></div>
   ${O.length?`<div class="mo-grid">${O.map(moDebtCard).join('')}</div>`:`<div class="panel panel-pad mb16">${cuteEmpty('Chưa có khoản nợ nào. Nếu có, hãy thêm để theo dõi hạn trả và số đang tích góp.')}</div>`}
-  ${N.length?`<div class="panel-title" style="margin-bottom:10px;">Người khác nợ bạn</div><div class="mo-grid">${N.map(moDebtCard).join('')}</div>`:''}${state.mGoals.length?`<div class="panel-title" style="margin-bottom:10px;">Mục tiêu tiết kiệm</div><div class="mo-grid">${state.mGoals.map(moGoalCard).join('')}</div>`:''}`;
+  ${N.length?`<div class="panel-title" style="margin-bottom:10px;">Người khác nợ bạn</div><div class="mo-grid">${N.map(moDebtCard).join('')}</div>`:''}`;
 }
 function renderMPlan(){
   const B=state.settings.moBudget||{}, t=isoDate(new Date()), L=moOf(moMonth).filter(x=>x.type==='out'), sum=state.mBills.filter(b=>moBillOn(b,moMonth)).reduce((n,b)=>n+b.amount,0);
@@ -2690,25 +2883,32 @@ function renderMPlan(){
   <div class="panel panel-pad"><div class="panel-title">Hạn mức mỗi tháng</div><p class="panel-sub">Để trống nhóm bạn không muốn giới hạn.</p><form id="moBud" class="h-form">${MO_OUT.map((c,i)=>{const v=L.filter(x=>x.cat===c).reduce((n,x)=>n+x.amount,0);return `<label class="c-lb" style="display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;"><span>${c}<small style="display:block;font-weight:400;">Đã chi ${fmtMoney(v)}</small></span><input class="c-in" name="b${i}" autocomplete="off" placeholder="3tr" value="${B[c]?Number(B[c]).toLocaleString('vi-VN'):''}"></label>`;}).join('')}<div><button class="btn btn-primary">Lưu hạn mức</button></div></form></div></div>`;
 }
 
-const MO_K={tx:['mTx','khoản thu chi'],debt:['mDebts','khoản nợ'],goal:['mGoals','mục tiêu tiết kiệm'],bill:['mBills','hoá đơn'],move:['mMoves','lần ghi']};
+const MO_K={tx:['mTx','khoản thu chi'],debt:['mDebts','khoản nợ'],goal:['mGoals','khoản tiết kiệm'],bill:['mBills','hoá đơn'],move:['mMoves','lần ghi']};
 const moFoot=(k,x,l)=>`<div class="modal-foot" style="padding:0;margin-top:14px;">${x&&k?`<button type="button" class="btn btn-danger" data-action="m-del" data-kind="${k}" data-id="${x.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">${l||'Lưu'}</button></div>`;
 function moOpen(k,x){
   const v=x||{}, inp=(n,l,t,r,w)=>`<label class="c-lb">${l}<input class="c-in" name="${n}" type="${t||'text'}" autocomplete="off" ${r?'required':''} value="${escapeHtml(w!==undefined?w:v[n]||'')}"></label>`, note=`<label class="c-lb">Ghi chú<textarea class="c-in" name="note" rows="2">${escapeHtml(v.note||'')}</textarea></label>`;
   const body={tx:()=>moField('amount','Số tiền',v.amount)+`<label class="c-lb">Nhóm<select class="c-in" name="cat">${moOpts(v.type,v.cat)}</select></label>`+inp('date','Ngày','date',1)+note,
    debt:()=>`<label class="c-lb">Loại<select class="c-in" name="dir"><option value="owe">Tôi đang nợ</option><option value="lent"${v.dir==='lent'?' selected':''}>Người khác nợ tôi</option></select></label>`+inp('name','Nợ ai, nợ gì','text',1)+moField('total','Tổng số tiền',v.total)+(x?'':moField('paid0','Đã trả trước đó, nếu có','',false)+moField('saved0','Đang tích góp được, nếu có','',false))+inp('due','Hạn trả','date')+inp('rate','Lãi suất, nếu có')+note,
-   goal:()=>inp('name','Để dành cho việc gì','text',1)+moField('total','Cần bao nhiêu',v.total)+(x?'':moField('saved0','Đã để dành được, nếu có','',false))+inp('due','Muốn có trước ngày','date'),
+   goal:()=>inp('name','Để dành cho việc gì','text',1)+moField('total','Mục tiêu bao nhiêu, để trống nếu chỉ để dành dần',v.total||'',false)+(x?'':moField('saved0','Đã để dành được, nếu có','',false))+inp('due','Muốn có trước ngày, nếu có','date')+inp('place','Để ở đâu, ví dụ: ngân hàng, heo đất')+note,
    bill:()=>inp('name','Tên hoá đơn','text',1)+moField('amount','Số tiền mỗi tháng',v.amount)+`<label class="c-lb">Nhóm<select class="c-in" name="cat">${moOpts('out',v.cat||'Hoá đơn')}</select></label><label class="c-lb">Hạn trả vào ngày mấy trong tháng<input class="c-in" type="number" name="day" min="1" max="31" required value="${v.day||''}"></label><div class="field-row">${inp('from','Từ tháng','month',1,v.from||moMonth)}${inp('to','Đến tháng, nếu có','month')}</div>`}[k]();
   openModal((x?'Sửa ':'Thêm ')+MO_K[k][1],`<form id="modalForm" class="c-stack">${body}${moFoot(k,x)}</form>`,d=>{
-    const money=k==='tx'||k==='bill'?'amount':'total', a=moAmount(d[money]); if(a===null) return false; const pre={}; for(const f of ['paid0','saved0']) if(d[f]&&d[f].trim()){ pre[f]=moAmount(d[f]); if(pre[f]===null) return false; } if((pre.paid0||0)>a){ toast('Số đã trả lớn hơn tổng nợ'); return false; } if(d.to&&d.from&&d.to<d.from){ toast('Tháng kết thúc phải sau tháng bắt đầu'); return false; }
-    delete d.paid0; delete d.saved0; d[money]=a; if(k==='bill') d.day=Number(d.day); ['name','rate','note'].forEach(f=>{ if(f in d) d[f]=d[f].trim(); }); if('name' in d&&!d.name) return false;
-    const o=x||{id:uid()}; if(k==='tx'&&o.move){ const mv=state.mMoves.find(m=>m.id===o.move); if(mv){ mv.amount=a; mv.date=d.date; } } Object.assign(o,d); if(!x) state[MO_K[k][0]].push(o);
+    const money=k==='tx'||k==='bill'?'amount':'total', a=k==='goal'&&!d.total.trim()?0:moAmount(d[money]); if(a===null) return false; const pre={}; for(const f of ['paid0','saved0']) if(d[f]&&d[f].trim()){ pre[f]=moAmount(d[f]); if(pre[f]===null) return false; } if((pre.paid0||0)>a){ toast('Số đã trả lớn hơn tổng nợ'); return false; } if(d.to&&d.from&&d.to<d.from){ toast('Tháng kết thúc phải sau tháng bắt đầu'); return false; }
+    delete d.paid0; delete d.saved0; d[money]=a; if(k==='bill') d.day=Number(d.day); ['name','rate','note','place'].forEach(f=>{ if(f in d) d[f]=d[f].trim(); }); if('name' in d&&!d.name) return false;
+    const o=x||{id:uid()}; if(k==='tx'&&o.move){ const mv=state.mMoves.find(m=>m.id===o.move); if(mv){ mv.amount=mv.kind==='save'&&mv.amount<0?-a:a; mv.date=d.date; } } Object.assign(o,d); if(!x) state[MO_K[k][0]].push(o);
     const t=isoDate(new Date()); if(pre.paid0) state.mMoves.push({id:uid(),ref:o.id,kind:'pay',date:t,amount:pre.paid0}); if(pre.saved0&&d.dir!=='lent') state.mMoves.push({id:uid(),ref:o.id,kind:'save',date:t,amount:pre.saved0}); scheduleSave(); renderView(); toast('Đã lưu');
   });
 }
-function moSaveForm(id){ const d=state.mDebts.find(x=>x.id===id)||state.mGoals.find(x=>x.id===id), saved=Math.max(0,moSum(moMoves(id,'save'))); openModal('Tích góp: '+d.name,`<form id="modalForm" class="c-stack"><p class="panel-sub" style="margin:0;">Đang có ${fmtMoney(saved)} trong quỹ này. Tiền để dành không bị tính là khoản chi.</p><label class="c-lb">Việc cần ghi<select class="c-in" name="w"><option value="1">Thêm vào quỹ</option><option value="-1">Rút bớt khỏi quỹ</option></select></label>${moField('amount','Số tiền')}<label class="c-lb">Ngày<input class="c-in" type="date" name="date" required value="${isoDate(new Date())}"></label>${moFoot()}</form>`,v=>{ const a=moAmount(v.amount); if(a===null) return false; if(v.w==='-1'&&a>saved){ toast('Quỹ chỉ có '+fmtMoney(saved)); return false; } state.mMoves.push({id:uid(),ref:id,kind:'save',date:v.date,amount:a*Number(v.w)}); scheduleSave(); renderView(); toast(v.w==='1'?'Đã thêm vào quỹ tích góp':'Đã rút khỏi quỹ'); if(v.w==='1'&&state.mGoals.includes(d)&&saved<d.total&&saved+a>=d.total) celebrate('star'); }); }
+function moSaveForm(id,w){
+  const d=state.mDebts.find(x=>x.id===id)||state.mGoals.find(x=>x.id===id), goal=state.mGoals.includes(d), saved=Math.max(0,moSum(moMoves(id,'save')));
+  openModal((!goal?'Tích góp: ':w==='-1'?'Rút ra: ':'Thêm tiền: ')+d.name,`<form id="modalForm" class="c-stack"><p class="panel-sub" style="margin:0;">Đang có ${fmtMoney(saved)} trong quỹ này.${w==='-1'?'':' Tiền để dành không bị tính là khoản chi.'}</p>${goal?`<input type="hidden" name="w" value="${w||'1'}">`:'<label class="c-lb">Việc cần ghi<select class="c-in" name="w"><option value="1">Thêm vào quỹ</option><option value="-1">Rút bớt khỏi quỹ</option></select></label>'}${moField('amount','Số tiền')}<label class="c-lb">Ngày<input class="c-in" type="date" name="date" required max="${isoDate(new Date())}" value="${isoDate(new Date())}"></label>${goal&&w==='-1'?`<label class="c-lb">Ghi vào khoản chi<select class="c-in" name="cat"><option value="">Không, chỉ rút ra</option>${MO_OUT.map(c=>`<option value="${escapeHtml(c)}">Đã tiêu cho: ${escapeHtml(c)}</option>`).join('')}</select></label>`:''}${moFoot()}</form>`,v=>{
+    const a=moAmount(v.amount); if(a===null) return false; if(v.w==='-1'&&a>saved){ toast('Quỹ chỉ có '+fmtMoney(saved)); return false; }
+    const m={id:uid(),ref:id,kind:'save',date:v.date,amount:a*Number(v.w)}; state.mMoves.push(m); if(v.cat) state.mTx.push({id:uid(),date:v.date,type:'out',amount:a,cat:v.cat,note:d.name,move:m.id});
+    scheduleSave(); renderView(); if(v.w==='1'&&goal&&d.total&&saved<d.total&&saved+a>=d.total){ celebrate('star'); toast('Chúc mừng, bạn đã để dành đủ!'); } else toast(v.w==='1'?goal?'Đã thêm vào khoản tiết kiệm':'Đã thêm vào quỹ tích góp':'Đã rút khỏi quỹ');
+  });
+}
 function moPayForm(id){
   const d=state.mDebts.find(x=>x.id===id), x=moDebt(d), lent=d.dir==='lent';
-  openModal((lent?'Ghi đã thu: ':'Ghi đã trả: ')+d.name,`<form id="modalForm" class="c-stack"><p class="panel-sub" style="margin:0;">Còn ${fmtMoney(x.left)}.</p>${moField('amount','Số tiền',x.left)}<label class="c-lb">Ngày<input class="c-in" type="date" name="date" required value="${isoDate(new Date())}"></label>${!lent&&x.saved?`<label class="check-chip"><input type="checkbox" name="fund" value="1" checked> Lấy từ quỹ tích góp, đang có ${fmtMoney(x.saved)}</label>`:''}<label class="check-chip"><input type="checkbox" name="tx" value="1" checked> Ghi luôn vào ${lent?'khoản thu':'khoản chi'}</label>${moFoot()}</form>`,v=>{
+  openModal((lent?'Ghi đã thu: ':'Ghi đã trả: ')+d.name,`<form id="modalForm" class="c-stack"><p class="panel-sub" style="margin:0;">Còn ${fmtMoney(x.left)}.</p>${moField('amount','Số tiền',x.left)}<label class="c-lb">Ngày<input class="c-in" type="date" name="date" required max="${isoDate(new Date())}" value="${isoDate(new Date())}"></label>${!lent&&x.saved?`<label class="check-chip"><input type="checkbox" name="fund" value="1" checked> Lấy từ quỹ tích góp, đang có ${fmtMoney(x.saved)}</label>`:''}<label class="check-chip"><input type="checkbox" name="tx" value="1" checked> Ghi luôn vào ${lent?'khoản thu':'khoản chi'}</label>${moFoot()}</form>`,v=>{
     const a=moAmount(v.amount); if(a===null) return false; if(a>x.left){ toast('Số này lớn hơn phần còn lại '+fmtMoney(x.left)); return false; } const m={id:uid(),ref:id,kind:'pay',date:v.date,amount:a}; state.mMoves.push(m);
     if(v.fund) state.mMoves.push({id:uid(),ref:id,kind:'save',date:v.date,amount:-Math.min(a,x.saved),by:m.id}); if(v.tx) state.mTx.push({id:uid(),date:v.date,type:lent?'in':'out',amount:a,cat:lent?'Được trả nợ':'Trả nợ',note:d.name,move:m.id}); scheduleSave(); renderView(); if(a===x.left){ celebrate('star'); toast(lent?'Đã thu đủ khoản này!':'Chúc mừng, bạn đã trả xong khoản nợ này!'); } else toast('Đã lưu');
   });
@@ -2717,12 +2917,12 @@ async function moneyAction(a,id,t){
   const k=t.getAttribute('data-kind'), done=()=>{ scheduleSave(); closeModal(); renderView(); toast('Đã xoá'); };
   if(a==='m-month'){ moMonth=moShiftM(moMonth,Number(t.getAttribute('data-step'))); renderView(); }
   if(a==='m-add') moOpen(k,null); if(a==='m-edit'){ const x=state[MO_K[k][0]].find(y=>y.id===id); if(x) moOpen(k,x); }
-  if(a==='m-save') moSaveForm(id); if(a==='m-pay') moPayForm(id);
+  if(a==='m-save') moSaveForm(id,t.getAttribute('data-w')); if(a==='m-pay') moPayForm(id);
   if(a==='m-csv') exportCSV(`nhat-ky-chi-tieu-${moMonth}.csv`,['Ngày','Loại','Nhóm','Ghi chú','Số tiền'],moOf(moMonth).sort((x,y)=>x.date.localeCompare(y.date)).map(x=>[fmtDateFull(x.date),x.type==='in'?'Thu':'Chi',x.cat,/^[=+\-@]/.test(x.note||'')?"'"+x.note:x.note||'',x.type==='in'?x.amount:-x.amount]));
   if(a==='m-del'){
     const drop=m=>{ state.mMoves=state.mMoves.filter(x=>x.id!==m&&x.by!==m); state.mTx=state.mTx.filter(x=>x.move!==m); };
-    if(k==='tx'){ const x=state.mTx.find(y=>y.id===id); if(x&&await ask(x.move?'Xoá khoản này? Lần trả nợ đi kèm cũng bị xoá.':'Xoá khoản này?')){ if(x.move) drop(x.move); state.mTx=state.mTx.filter(y=>y.id!==id); done(); } }
-    else if(k==='move'){ const x=state.mMoves.find(y=>y.id===id); if(x&&await ask(x.kind==='pay'?'Xoá lần trả này? Khoản thu chi và phần lấy từ quỹ đi kèm cũng được hoàn lại.':'Xoá lần tích góp này?')){ drop(id); done(); } }
+    if(k==='tx'){ const x=state.mTx.find(y=>y.id===id); if(x&&await ask(x.move?'Xoá khoản này? Lần trả nợ hoặc rút tiết kiệm đi kèm cũng bị xoá.':'Xoá khoản này?')){ if(x.move) drop(x.move); state.mTx=state.mTx.filter(y=>y.id!==id); done(); } }
+    else if(k==='move'){ const x=state.mMoves.find(y=>y.id===id); if(x&&await ask(x.kind==='pay'?'Xoá lần trả này? Khoản thu chi và phần lấy từ quỹ đi kèm cũng được hoàn lại.':state.mTx.some(y=>y.move===id)?'Xoá lần rút này? Khoản chi đi kèm cũng bị xoá.':'Xoá lần ghi này?')){ drop(id); done(); } }
     else if(await ask(`Xoá ${MO_K[k][1]} này${k==='bill'?'? Các khoản đã trả vẫn được giữ.':' và lịch sử của nó? Các khoản thu chi đã ghi vẫn được giữ.'}`)){ state[MO_K[k][0]]=state[MO_K[k][0]].filter(x=>x.id!==id); if(k!=='bill'){ const ms=new Set(moMoves(id).map(x=>x.id)); state.mTx.forEach(x=>{ if(ms.has(x.move)) delete x.move; }); state.mMoves=state.mMoves.filter(x=>x.ref!==id); } done(); }
   }
 }
@@ -2734,8 +2934,8 @@ function moneyChange(e){
   if(b){ const x=state.mBills.find(y=>y.id===b), tx=moBillTx(x,moMonth), td=isoDate(new Date()); if(tx) state.mTx=state.mTx.filter(y=>y!==tx); else state.mTx.push({id:uid(),date:td.slice(0,7)===moMonth?td:moBillDate(x,moMonth),type:'out',amount:x.amount,cat:x.cat,note:x.name,bill:x.id,billMonth:moMonth}); scheduleSave(); renderView(); document.getElementById('mb-'+b)?.focus({preventScroll:true}); toast(tx?'Đã bỏ khoản chi của hoá đơn này':'Đã ghi vào khoản chi'); }
 }
 function moneyInput(e){ const t=e.target; if(t.id==='moQ'){ moQ=t.value; document.getElementById('moList').innerHTML=moListHtml(); } if(t.hasAttribute&&t.hasAttribute('data-money')){ const v=moParse(t.value), p=t.parentNode.querySelector('.mo-prev'); p.textContent=!t.value.trim()?'':isNaN(v)?'Chưa đọc được số này':v<1000?`${fmtMoney(v)}. Gõ ${v}k nếu là ${fmtMoney(v*1000)}`:fmtMoney(v); } }
-function moneySubmit(e){
-  const f=e.target; if(f.getAttribute('id')==='moAdd'){ e.preventDefault(); const d=Object.fromEntries(new FormData(f)), a=moAmount(d.amount); if(a===null) return; state.mTx.push({id:uid(),date:d.date,type:d.type,amount:a,cat:d.cat,note:d.note.trim()}); if(d.date.slice(0,7)!==moMonth) moMonth=d.date.slice(0,7); scheduleSave(); renderView(); document.querySelector('#moAdd [name=amount]').focus({preventScroll:true}); toast(`Đã ghi ${d.type==='in'?'thu':'chi'} ${fmtMoney(a)}`); }
+async function moneySubmit(e){
+  const f=e.target; if(f.getAttribute('id')==='moAdd'){ e.preventDefault(); const d=Object.fromEntries(new FormData(f)), a=moAmount(d.amount); if(a===null) return; if(d.date>isoDate(new Date())&&!await ask(`Ngày ${fmtDateFull(d.date)} chưa tới. Vẫn ghi khoản này vào ngày đó?`,{yes:'Vẫn ghi'})) return; state.mTx.push({id:uid(),date:d.date,type:d.type,amount:a,cat:d.cat,note:d.note.trim()}); if(d.date.slice(0,7)!==moMonth) moMonth=d.date.slice(0,7); scheduleSave(); renderView(); document.querySelector('#moAdd [name=amount]').focus({preventScroll:true}); toast(`Đã ghi ${d.type==='in'?'thu':'chi'} ${fmtMoney(a)}`); }
   if(f.getAttribute('id')==='moBud'){ e.preventDefault(); const d=new FormData(f), o={}; for(let i=0;i<MO_OUT.length;i++){ const s=String(d.get('b'+i)||'').trim(); if(!s) continue; const a=moAmount(s); if(a===null) return; o[MO_OUT[i]]=a; } state.settings.moBudget=o; scheduleSave(); renderView(); toast('Đã lưu hạn mức'); }
 }
 function moneyStrip(){ const L=moDue(7); if(!L.length) return ''; const t=isoDate(new Date()); return `<button class="h-strip" style="background:#FFE9BF;color:#573900;" data-action="nav" data-view="${L.length===1?L[0].view:'money'}">${D_ICONS.money}<span>${L.slice(0,3).map(x=>`<b>${escapeHtml(x.name)}</b>, ${fmtMoney(x.amount)}, ${x.date<t?'quá hạn':dName(x.date).toLowerCase()}`).join('<br>')}${L.length>3?`<br>và ${L.length-3} khoản khác`:''}</span>Mở</button>`; }
@@ -2748,8 +2948,8 @@ function renderOverview(){
   const sessionsThisMonth = state.sessions.filter(s=>monthKey(s.date)===mKey);
   const mins = t=>{ const [h,m]=t.split(':').map(Number); return h*60+m; };
   const totalHours = sessionsThisMonth.reduce((sum,s)=>sum+(mins(s.endTime)-mins(s.startTime))/60,0);
-  const revOf = L => L.reduce((sum,s)=>{ const cl=classById(s.classId); return sum+(cl? cl.fee*studentsOfClass(cl.id).length : 0); },0);
-  const activeStudents = state.students.filter(s=>s.status==='active').length;
+  const revOf = L => L.reduce((sum,s)=>{ const cl=classById(s.classId); return sum+(cl? cl.fee*classSizeOn(cl.id,s.date) : 0); },0);
+  const activeStudents = state.students.filter(stuOn).length;
   const nowMin = now.getHours()*60+now.getMinutes();
   const todays = state.sessions.filter(s=>s.date===todayIso).sort((a,b)=>a.startTime.localeCompare(b.startTime));
   const next = todays.find(s=>mins(s.endTime)>nowMin);
@@ -2894,7 +3094,7 @@ function scheduleSummaryHtml(){
   },0);
   const totalRevenue = rangeSessions.reduce((sum,s)=>{
     const cl = classById(s.classId);
-    return sum + (cl? cl.fee*studentsOfClass(cl.id).length : 0);
+    return sum + (cl? cl.fee*classSizeOn(cl.id,s.date) : 0);
   },0);
   return `
     <div class="stat-grid mb16">
@@ -3073,25 +3273,30 @@ function classFormHtml(existing){
 /* =========================================================
    STUDENTS
    ========================================================= */
-let studentClassFilter='all', studentQuery='';
+let studentClassFilter='all', studentQuery='', studentStatusFilter='all';
+function stuStatusChange(e){
+  if(e.target.id==='stuStatusSel'){ studentStatusFilter=e.target.value; filterStudentCards(); return; } if(e.target.id!=='stuStatus') return;
+  const v=e.target.value, hint={up:'Nhớ chọn lớp mới ở ô Lớp theo học.',resume:'Nếu học lớp khác trước, hãy chọn lại ở ô Lớp theo học.',reserve:'Học sinh sẽ không hiện trong điểm danh cho tới khi bạn chọn Học tiếp.',inactive:'Học sinh sẽ không hiện trong điểm danh.',done:'Điểm, nhận xét và học phí cũ vẫn được giữ.',quit:'Điểm, nhận xét và học phí cũ vẫn được giữ.'}[v]||'', ch=v!==e.target.dataset.old;
+  document.getElementById('stuFrom').hidden=!ch; document.getElementById('stuUntil').hidden=v!=='reserve'; const h=document.getElementById('stuHint'); h.hidden=!ch||!hint; h.textContent=hint;
+}
 const plainText = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function filterStudentCards(){
   const q=plainText(studentQuery).trim(); let n=0;
-  document.querySelectorAll('[data-stu-search]').forEach(c=>{ const ok=(!q||c.getAttribute('data-stu-search').includes(q))&&(studentClassFilter==='all'||c.getAttribute('data-class')===studentClassFilter); c.style.display=ok?'':'none'; if(ok) n++; });
+  document.querySelectorAll('[data-stu-search]').forEach(c=>{ const ok=(!q||c.getAttribute('data-stu-search').includes(q))&&(studentClassFilter==='all'||c.getAttribute('data-class')===studentClassFilter)&&(studentStatusFilter==='all'||(studentStatusFilter==='on'?c.getAttribute('data-on')==='1':c.getAttribute('data-st')===studentStatusFilter)); c.style.display=ok?'':'none'; if(ok) n++; });
   const el=document.getElementById('stuCount'); if(el) el.textContent = n+' học sinh';
 }
 function renderStudents(){
   setTimeout(filterStudentCards,0);
-  const cards = state.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'vi')).map(s=>{
+  const cards = state.students.slice().sort((a,b)=>stuOn(b)-stuOn(a)||a.name.localeCompare(b.name,'vi')).map(s=>{
     const cl = classById(s.classId);
-    return `<div class="stu-card" data-class="${s.classId||''}" data-stu-search="${escapeHtml(plainText([s.name,s.parentName,s.parentPhone,cl?cl.name:''].join(' ')))}">
+    return `<div class="stu-card" data-class="${s.classId||''}" data-st="${STU[s.status]?s.status:'active'}" data-on="${stuOn(s)?1:0}" data-stu-search="${escapeHtml(plainText([s.name,s.parentName,s.parentPhone,cl?cl.name:''].join(' ')))}">
       <div class="stu-head">${faceHtml(s)}<div><button class="stu-name" data-action="view-profile" data-id="${s.id}">${escapeHtml(s.name)}</button><div class="panel-sub">${cl?`<span class="dot" style="background:${cl.color}"></span>${escapeHtml(cl.name)}`:'Chưa xếp lớp'}</div></div></div>
       <div class="stu-info">${s.parentName||s.parentPhone?`Phụ huynh: ${escapeHtml([s.parentName,s.parentPhone].filter(Boolean).join(', '))}<br>`:''}${s.dob?`Sinh ngày ${fmtDateFull(s.dob)}`:''}</div>
-      <div class="row between"><span class="badge ${s.status==='active'?'badge-good':'badge-flat'}">${s.status==='active'?'Đang học':'Tạm nghỉ'}</span><span class="star-count">${feeIcon('star',18)}${rewardsOf(s.id).length}</span></div>
+      <div class="row between"><span><span class="badge ${stuSt(s)[1]}">${stuSt(s)[0]}</span>${stuInfo(s)?`<small style="display:block;margin-top:5px;font-size:13px;color:var(--ink-soft);">${stuInfo(s)}</small>`:''}</span><span class="star-count">${feeIcon('star',18)}${rewardsOf(s.id).length}</span></div>
       <div class="stu-foot"><button class="btn btn-secondary btn-sm" data-action="view-profile" data-id="${s.id}">Hồ sơ</button>${hasPermission('tuition')?`<button class="btn btn-secondary btn-sm" data-action="view-student-fee" data-id="${s.id}">Học phí</button>`:''}<button class="btn btn-secondary btn-sm" data-action="edit-student" data-id="${s.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="delete-student" data-id="${s.id}">Xoá</button></div>
     </div>`;
   }).join('');
-  return `<div class="stu-tools"><input type="search" id="stuSearch" value="${escapeHtml(studentQuery)}" placeholder="Tìm tên, phụ huynh, số điện thoại" aria-label="Tìm học sinh"><select id="stuClassSelect" aria-label="Lọc theo lớp"><option value="all">Tất cả các lớp</option>${classOptionsHtml(studentClassFilter)}</select><button class="btn btn-secondary" data-action="export-csv-students">Xuất Excel (.csv)</button><button class="btn btn-primary" data-action="open-add-student">Thêm học sinh</button></div>
+  return `<div class="stu-tools"><input type="search" id="stuSearch" value="${escapeHtml(studentQuery)}" placeholder="Tìm tên, phụ huynh, số điện thoại" aria-label="Tìm học sinh"><select id="stuClassSelect" aria-label="Lọc theo lớp"><option value="all">Tất cả các lớp</option>${classOptionsHtml(studentClassFilter)}</select><select id="stuStatusSel" aria-label="Lọc theo trạng thái"><option value="all">Mọi trạng thái</option><option value="on"${studentStatusFilter==='on'?' selected':''}>Đang đi học, ${state.students.filter(stuOn).length}</option>${Object.entries(STU).map(([k,v])=>[k,v,state.students.filter(s=>(STU[s.status]?s.status:'active')===k).length]).filter(x=>x[2]||x[0]===studentStatusFilter).map(([k,v,n])=>`<option value="${k}"${studentStatusFilter===k?' selected':''}>${v[0]}, ${n}</option>`).join('')}</select><button class="btn btn-secondary" data-action="export-csv-students">Xuất Excel (.csv)</button><button class="btn btn-primary" data-action="open-add-student">Thêm học sinh</button></div>
   <div class="panel-sub mb16" id="stuCount">${state.students.length} học sinh</div>
   ${cards?`<div class="stu-grid">${cards}</div>`:`<div class="panel panel-pad">${cuteEmpty('Chưa có học sinh nào. Bấm Thêm học sinh để bắt đầu.')}</div>`}`;
 }
@@ -3100,7 +3305,7 @@ function studentFormHtml(existing){
   return `<form id="modalForm">
     <div class="field"><label>Họ và tên học sinh</label><input name="name" value="${existing?escapeHtml(existing.name):''}" required></div>
     <div class="field-row">
-      <div class="field"><label>Lớp theo học</label><select name="classId">${classOptionsHtml(existing?existing.classId:'')}</select></div>
+      <div class="field"><label>Lớp theo học</label><select name="classId"><option value="">Chưa xếp lớp</option>${classOptionsHtml(existing?existing.classId:(state.classes[0]||{}).id)}</select></div>
       <div class="field"><label>Ngày sinh</label><input type="date" name="dob" value="${existing?existing.dob||'':''}"></div>
     </div>
     <div class="field-row">
@@ -3109,11 +3314,10 @@ function studentFormHtml(existing){
     </div>
     <div class="field-row">
       <div class="field"><label>Địa chỉ</label><input name="address" value="${existing?escapeHtml(existing.address||''):''}"></div>
-      <div class="field"><label>Trạng thái</label><select name="status">
-        <option value="active" ${existing&&existing.status==='active'?'selected':''}>Đang học</option>
-        <option value="inactive" ${existing&&existing.status==='inactive'?'selected':''}>Tạm nghỉ</option>
-      </select></div>
+      <div class="field"><label>Trạng thái</label><select name="status" id="stuStatus" data-old="${existing?existing.status||'active':'active'}">${Object.entries(STU).map(([k,v])=>`<option value="${k}"${existing&&existing.status===k?' selected':''}>${v[0]}</option>`).join('')}</select></div>
     </div>
+    <div class="field-row" id="stuMore"><div class="field" id="stuFrom" hidden><label>Đổi trạng thái từ ngày</label><input type="date" name="statusDate" value="${isoDate(new Date())}"></div><div class="field" id="stuUntil" ${existing&&existing.status==='reserve'?'':'hidden'}><label>Dự kiến học lại, nếu biết</label><input type="date" name="statusUntil" value="${existing&&existing.statusUntil||''}"></div></div>
+    <p class="panel-sub" id="stuHint" hidden style="margin:-4px 0 14px;"></p>
     <div class="field"><label>Ghi chú</label><textarea name="note" placeholder="Ghi chú về học sinh...">${existing?escapeHtml(existing.note||''):''}</textarea></div>
     <div class="modal-foot" style="padding:0;margin-top:6px;">
       ${existing?`<button type="button" class="btn btn-danger" data-action="delete-student" data-id="${existing.id}">Xoá học sinh</button>`:''}
@@ -3837,6 +4041,8 @@ function attachDelegation(){
   document.getElementById('landingScene').innerHTML = squirrelScene();
   document.getElementById('themeDots').addEventListener('click', e=>{ const b=e.target.closest('[data-theme-pick]'); if(b) setTheme(b.getAttribute('data-theme-pick')); });
   document.getElementById('modal-root').addEventListener('input', moneyInput);
+  document.getElementById('modal-root').addEventListener('change', stuStatusChange);
+  document.getElementById('modal-root').addEventListener('input', e=>{ const o=e.target.dataset&&e.target.dataset.out; if(o) document.getElementById(o).textContent=e.target.value+'/10'; });
   document.getElementById('modal-root').addEventListener('change', e=>{ if(e.target.id==='vFile' && e.target.files[0]) vPick(e.target.files[0]); });
   document.getElementById('subnav').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) navigate(b.getAttribute('data-view')); });
   document.getElementById('tabbar').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; if(b.hasAttribute('data-menu')) toggleSidebarMobile(); else navigate(b.getAttribute('data-view')); });
@@ -3903,6 +4109,7 @@ async function handleModalClick(e){
   if(action==='c-del'){ centerAction(action,id,t); return; }
   if(action==='m-del'){ moneyAction(action,id,t); return; }
   if(action==='h-del'){ healthAction(action,id,t); return; }
+  if(action.startsWith('y-')){ cycleAction(action,id,t); return; }
   if(action==='v-del'||action==='v-noimg'){ visionAction(action,id,t); return; }
   if(action==='d-del'||action==='d-stop'){ dailyAction(action,id,t); return; }
   if(action==='pf-copy'){ copyParentReport(id); return; }
@@ -3941,6 +4148,7 @@ async function handleContentClick(e){
   if(action.startsWith('m-')){ moneyAction(action,id,t); return; }
   if(action.startsWith('g-')){ gcalAction(action); return; }
   if(action.startsWith('h-')){ healthAction(action,id,t); return; }
+  if(action.startsWith('y-')){ cycleAction(action,id,t); return; }
   if(action.startsWith('j-')){ diaryAction(action,t); return; }
   if(action.startsWith('v-')){ visionAction(action,id,t); return; }
   if(action.startsWith('d-')){ dailyAction(action,id,t); return; }
@@ -4005,19 +4213,19 @@ async function handleContentClick(e){
       const headers = ['Họ và tên','Lớp','Ngày sinh','Phụ huynh','SĐT phụ huynh','Địa chỉ','Trạng thái','Ghi chú'];
       const rows = state.students.map(s=>{
         const cl = classById(s.classId);
-        return [s.name, cl?cl.name:'', s.dob?fmtDateFull(s.dob):'', s.parentName||'', s.parentPhone||'', s.address||'', s.status==='active'?'Đang học':'Tạm nghỉ', s.note||''];
+        return [s.name, cl?cl.name:'', s.dob?fmtDateFull(s.dob):'', s.parentName||'', s.parentPhone||'', s.address||'', stuSt(s)[0]+(stuInfo(s)?'. '+stuInfo(s):''), s.note||''];
       });
       exportCSV('nhat-ky-hoc-sinh.csv', headers, rows);
       break;
     }
     case 'open-add-student': openModal('Thêm học sinh', studentFormHtml(null), (data)=>{
-        state.students.push({id:uid(), name:data.name, classId:data.classId||'', dob:data.dob||'', parentName:data.parentName||'', parentPhone:data.parentPhone||'', address:data.address||'', note:data.note||'', status:data.status||'active'});
+        stuSave(null,data);
         scheduleSave(); renderView(); toast('Đã thêm học sinh');
       }); break;
     case 'edit-student': {
       const st = studentById(id); if(!st) return;
       openModal('Sửa thông tin học sinh', studentFormHtml(st), (data)=>{
-        Object.assign(st, {name:data.name, classId:data.classId||'', dob:data.dob||'', parentName:data.parentName||'', parentPhone:data.parentPhone||'', address:data.address||'', note:data.note||'', status:data.status||'active'});
+        stuSave(st,data);
         scheduleSave(); renderView(); toast('Đã lưu thay đổi');
       });
       break;
@@ -4210,6 +4418,7 @@ function handleContentChange(e){
   centerChange(e); dailyChange(e); visionChange(e); diaryChange(e); healthChange(e); gcalChange(e); moneyChange(e);
   if(e.target.id==='attDate' && e.target.value){ attDate = e.target.value; renderView(); }
   if(e.target.id==='rewardClassSelect'){ rewardClass = e.target.value; renderView(); }
+  stuStatusChange(e);
   if(e.target.id==='stuClassSelect'){ studentClassFilter = e.target.value; filterStudentCards(); }
   if(e.target.id==='backupFile' && e.target.files[0]){ importBackup(e.target.files[0]); e.target.value=''; }
   if(e.target.id==='studyLogFilterSelect'){ studyLogFilter = e.target.value; renderView(); }
