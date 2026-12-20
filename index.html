@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nhật ký phát triển bản thân</title>
+<title>Sổ tay nhỏ của Sóc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -848,7 +848,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
 
     <div class="hero-grid">
     <div class="landing-hero">
-            <h1>Nhật ký phát triển bản thân</h1>
+            <h1>Sổ tay nhỏ của Sóc</h1>
       <p>Nhật ký, sinh hoạt, sức khoẻ, chi tiêu, cá nhân và dạy học, mỗi mục một trang riêng. Ghi mỗi ngày rồi nhìn lại cả tuần mình đã làm được gì.</p>
       <div class="landing-cta-row">
         <button class="btn btn-primary" data-action="scroll-to-login" style="padding:12px 26px;font-size:14.5px;">Đăng nhập</button>
@@ -859,7 +859,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
     <div class="landing-section" id="loginSection" style="">
       <div class="auth-card" style="margin:0;">
         <div id="authBody"></div>
-        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 11</div>
+        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 14</div>
       </div>
     </div>
     </div>
@@ -873,7 +873,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
     <div class="brand">
       <div class="brand-mark js-logo"></div>
       <div class="brand-text">
-        <div class="name">Nhật ký phát triển bản thân</div>
+        <div class="name">Sổ tay nhỏ của Sóc</div>
       </div>
     </div>
     <div id="areaNav" role="group" aria-label="Các mục"></div>
@@ -958,19 +958,18 @@ const SCHEMA_VERSION = 2; // tăng số này để tự động bỏ qua dữ li
 
 /* =========================================================
    SỔ TRỰC TUYẾN (Supabase)
-   Đăng nhập bằng link gửi về email đã được mời. Mỗi người chỉ đọc được sổ của mình,
+   Đăng nhập bằng Google. Lần đầu phải nhập mật mã do chủ sổ gửi. Mỗi người chỉ đọc được sổ của mình,
    máy chủ tự chặn (xem file cai-dat-supabase.sql). Để trống 2 dòng dưới: sổ chỉ lưu trên máy.
    ========================================================= */
 const CLOUD_URL = '';
 const CLOUD_KEY = '';
-const CLOUD_GOOGLE = false; // đổi thành true sau khi đã bật đăng nhập Google trong Supabase
 const CLOUD_CFG_KEY = 'nk-cloud-config-v1', CLOUD_CACHE = 'nk-cloud-cache-v1';
 const CLOUD = (()=>{
-  if(CLOUD_URL && CLOUD_KEY) return {url:CLOUD_URL, key:CLOUD_KEY, google:CLOUD_GOOGLE, fixed:true};
+  if(CLOUD_URL && CLOUD_KEY) return {url:CLOUD_URL, key:CLOUD_KEY, fixed:true};
   try{ const c=JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'null'); if(c&&c.url&&c.key) return c; }catch(e){}
   return null;
 })();
-let sbc=null, cloudUid='', cloudRev=0, cloudBase=null, cloudDirty=false, cloudBusy=false, cloudTimer=null, cloudNote='';
+let sbc=null, cloudUid='', cloudRev=0, cloudBase=null, cloudDirty=false, cloudBusy=false, cloudTimer=null, cloudNote='', cloudRole='', cloudInv=null, cloudCode=null;
 
 const stableStr = v => Array.isArray(v) ? '['+v.map(stableStr).join()+']' : v&&typeof v==='object' ? '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join()+'}' : JSON.stringify(v===undefined?null:v);
 function hashOf(v){ const s=stableStr(v); let a=0xdeadbeef,b=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); } return (a>>>0).toString(36)+(b>>>0).toString(36); }
@@ -1023,21 +1022,40 @@ function flushPending(){ if(saveTimer){ clearTimeout(saveTimer); saveTimer=null;
 async function cloudPull(){ flushPending(); if(!cloudUid||cloudBusy||!currentUser) return; cloudBusy=true; try{ const row=await cloudFetch(); if(row&&row.rev!==cloudRev){ cloudTake(row); cloudCache(); cloudRefreshView(); } if(!cloudDirty) cloudStatus('Đã lưu trực tuyến'); }catch(e){ console.error(e); cloudStatus('Đang dùng bản trên máy'); } cloudBusy=false; if(cloudDirty) cloudPush(); }
 function cloudPersist(){ if(!cloudUid) return; cloudDirty=true; const ok=cloudCache(); cloudStatus('Đang lưu…'); clearTimeout(cloudTimer); cloudTimer=setTimeout(cloudPush,ok?1200:100); }
 
-function cloudLoginHtml(msg,bad){
-  return `<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Mở sổ của bạn</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;">Chỉ email đã được mời mới vào được. Bạn nhận link đăng nhập trong hộp thư, không cần mật khẩu.</p>
-  <form id="cloudForm"><div class="field"><label>Email<input type="email" name="email" autocomplete="email" required></label></div><div id="cloudMsg" role="status" class="${bad?'auth-error':''}" style="font-size:14px;line-height:1.5;margin-bottom:12px;${msg?'':'display:none;'}">${escapeHtml(msg||'')}</div><button class="btn btn-primary" style="width:100%;justify-content:center;">Gửi link đăng nhập</button></form>${CLOUD.google?'<button type="button" id="cloudGoogle" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px;">Đăng nhập bằng Google</button>':''}`;
-}
+const cloudMsgHtml=(msg,bad)=>`<div id="cloudMsg" role="status" class="${bad?'auth-error':''}" style="font-size:14px;line-height:1.5;margin-bottom:12px;${msg?'':'display:none;'}">${escapeHtml(msg||'')}</div>`;
+function cloudSay(t,b){ const m=document.getElementById('cloudMsg'); if(!m) return; m.textContent=t; m.className=b?'auth-error':''; m.style.display='block'; }
+function cloudScreen(html){ currentUser=null; document.getElementById('app').style.display='none'; document.getElementById('authScreen').style.display='block'; const b=document.getElementById('authBody'); b.innerHTML=html; return b; }
 function cloudShowLogin(msg,bad){
-  currentUser=null; document.getElementById('app').style.display='none'; document.getElementById('authScreen').style.display='block';
-  const body=document.getElementById('authBody'); body.innerHTML=cloudLoginHtml(msg,bad); if(!sbc) return body.querySelectorAll('button,input').forEach(x=>x.disabled=true);
-  const say=(t,b)=>{ const m=document.getElementById('cloudMsg'); m.textContent=t; m.className=b?'auth-error':''; m.style.display='block'; }, back=location.origin+location.pathname;
-  body.querySelector('#cloudForm').addEventListener('submit',async e=>{
-    e.preventDefault(); const btn=e.target.querySelector('button'), email=new FormData(e.target).get('email').trim().toLowerCase(); btn.disabled=true; say('Đang gửi…');
-    let err=null; try{ ({error:err}=await withTimeout(sbc.auth.signInWithOtp({email,options:{emailRedirectTo:back}}),20000,'Gửi link')); }catch(x){ err=x; }
-    if(err){ const t=String(err.message||''); say(/database error|signups? not allowed|duoc moi/i.test(t)?'Email này chưa được mời vào sổ.':/not authorized/i.test(t)?'Supabase chưa được phép gửi thư tới email này. Dịch vụ thư có sẵn chỉ gửi cho thành viên dự án.':err.status===429||/rate limit|security purposes/i.test(t)?'Đã gửi quá nhiều lần. Hãy đợi một lúc, tối đa 1 giờ, rồi thử lại.':'Chưa gửi được link. Kiểm tra mạng rồi thử lại.',true); btn.disabled=false; return; }
-    say(`Đã gửi link tới ${email}. Mở hộp thư, xem cả mục Spam, và bấm vào link trên chính máy này.`); setTimeout(()=>btn.disabled=false,60000);
+  const body=cloudScreen(`<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Mở sổ của bạn</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;">Đăng nhập bằng Google. Lần đầu tạo tài khoản, bạn cần mật mã do chủ sổ gửi qua email.</p>${cloudMsgHtml(msg,bad)}<button type="button" id="cloudGoogle" class="btn btn-primary" style="width:100%;justify-content:center;">Đăng nhập bằng Google</button>`), btn=body.querySelector('#cloudGoogle');
+  if(!sbc){ btn.disabled=true; return; }
+  btn.addEventListener('click',async()=>{ btn.disabled=true; let err=null; try{ ({error:err}=await sbc.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})); }catch(x){ err=x; } if(err){ cloudSay('Chưa mở được đăng nhập Google. Kiểm tra mạng rồi thử lại.',true); btn.disabled=false; } });
+}
+function cloudShowCode(mail){
+  const body=cloudScreen(`<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Nhập mật mã</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;overflow-wrap:anywhere;">Bạn đang dùng <b>${escapeHtml(mail)}</b>. Nhập mật mã chủ sổ đã gửi vào hộp thư này để tạo tài khoản.</p><form id="cloudCodeForm"><div class="field"><label>Mật mã<input name="code" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" style="text-transform:uppercase;letter-spacing:.12em;"></label></div>${cloudMsgHtml()}<button class="btn btn-primary" style="width:100%;justify-content:center;">Tạo tài khoản</button></form><button type="button" id="cloudOther" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px;">Dùng tài khoản Google khác</button>`);
+  body.querySelector('#cloudOther').addEventListener('click',async()=>{ await sbc.auth.signOut({scope:'local'}); cloudUid=''; cloudShowLogin(); });
+  body.querySelector('form').addEventListener('submit',async e=>{
+    e.preventDefault(); const btn=e.target.querySelector('button'), code=new FormData(e.target).get('code'); btn.disabled=true; let v='';
+    try{ const {data,error}=await withTimeout(sbc.rpc('nhan_ma',{p_ma:code}),15000,'Kiểm tra mật mã'); if(error) throw error; v=data; }catch(x){ console.error(x); }
+    if(v==='ok') return location.reload();
+    btn.disabled=false; cloudSay({sai:'Mật mã chưa đúng. Nhập sai 5 lần sẽ bị khoá.',khoa:'Đã nhập sai 5 lần nên mật mã bị khoá. Hãy xin chủ sổ mật mã mới.',het_han:'Mật mã đã hết hạn. Hãy xin chủ sổ mật mã mới.',la:'Email này không còn trong danh sách mời.'}[v]||'Chưa kiểm tra được. Xem lại mạng rồi thử lại.',true);
   });
-  body.querySelector('#cloudGoogle')?.addEventListener('click',async()=>{ const {error}=await sbc.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}}); if(error) say('Chưa mở được đăng nhập Google.',true); });
+}
+/* Chủ sổ: mời người mới */
+async function cloudInvLoad(){ if(cloudRole!=='chu') return; try{ const {data,error}=await withTimeout(sbc.rpc('ds_moi'),12000,'Tải danh sách'); if(error) throw error; cloudInv=data; }catch(e){ console.error(e); cloudInv=cloudInv||false; } if(currentView==='settings') renderView(); }
+async function cloudInvNew(email){
+  email=String(email||'').trim().toLowerCase();
+  try{ const {data,error}=await withTimeout(sbc.rpc('tao_ma',{p_email:email}),15000,'Tạo mật mã'); if(error) throw error; cloudCode={email,code:data}; toast('Đã tạo mật mã'); await cloudInvLoad(); }
+  catch(e){ console.error(e); const t=String(e.message||''); toast(/da co tai khoan/.test(t)?'Email này đã có tài khoản rồi':/chua dung/.test(t)?'Email chưa đúng':'Chưa tạo được mật mã. Kiểm tra mạng rồi thử lại.'); }
+}
+function cloudMailText(){ return `Chào bạn,\n\nMình mời bạn dùng Sổ tay nhỏ của Sóc.\n\n1. Mở ${location.origin+location.pathname}\n2. Bấm Đăng nhập bằng Google, chọn đúng tài khoản ${cloudCode.email}\n3. Nhập mật mã: ${cloudCode.code}\n\nMật mã dùng được một lần, trong 7 ngày. Bạn đừng chuyển cho người khác nhé.`; }
+function cloudInvPanel(){
+  if(cloudRole!=='chu') return '';
+  const T={duoc:'Đã tạo tài khoản',cho:'Chờ nhập mật mã',het_han:'Mật mã hết hạn',khoa:'Bị khoá vì nhập sai 5 lần'}, c=cloudCode;
+  const url=c?'https://mail.google.com/mail/?'+new URLSearchParams({authuser:currentUser.username,view:'cm',fs:'1',to:c.email,su:'Mật mã mở Sổ tay nhỏ của Sóc',body:cloudMailText()}):'';
+  return `<div class="panel panel-pad mb24" id="cloudInvBox" style="max-width:560px;margin-top:16px;"><div class="panel-title">Mời người mới</div><p class="panel-sub">Người mới cần mật mã của bạn mới tạo được tài khoản. Mỗi người có một cuốn sổ riêng, không xem được sổ của bạn.</p>
+  <form id="cloudInvForm" class="c-stack"><label class="c-lb">Gmail của người được mời<input class="c-in" type="email" name="email" required autocomplete="off"></label><div><button class="btn btn-primary">Tạo mật mã</button></div></form>
+  ${c?`<div style="margin:16px 0;padding:16px;border-radius:16px;background:var(--a-life-bg,rgba(60,120,210,.08));"><p style="margin:0;overflow-wrap:anywhere;">Mật mã cho <b>${escapeHtml(c.email)}</b></p><p id="cloudCodeTxt" style="margin:6px 0 12px;font-size:26px;font-weight:800;letter-spacing:.1em;">${escapeHtml(c.code)}</p><div class="c-act" style="justify-content:flex-start;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${escapeHtml(url)}">Soạn thư trong Gmail</a><button class="btn btn-secondary btn-sm" data-action="n-copy">Chép lời mời</button></div><p class="panel-sub" style="margin:10px 0 0;">Mật mã chỉ hiện lúc này. Thư chưa gửi cho tới khi bạn bấm Gửi trong Gmail.</p></div>`:''}
+  ${cloudInv===null?'<p class="panel-sub">Đang tải danh sách…</p>':cloudInv===false?'<p class="panel-sub">Chưa tải được danh sách mời. Hãy tải lại trang.</p>':cloudInv.map(x=>`<div class="c-item"><div style="min-width:0;"><b style="overflow-wrap:anywhere;">${escapeHtml(x.email)}</b><p>${x.chu?'Chủ sổ':T[x.tt]}</p></div>${x.chu?'':`<div class="c-act">${x.tt==='duoc'?'':`<button class="btn btn-secondary btn-sm" data-action="n-recode" data-id="${escapeHtml(x.email)}">Mật mã mới</button>`}<button class="btn btn-danger btn-sm" data-action="n-uninv" data-id="${escapeHtml(x.email)}">Thu lại</button></div>`}</div>`).join('')}</div>`;
 }
 const cloudHasData = s => !!s&&DATA_KEYS.some(k=>Array.isArray(s[k])&&s[k].length);
 async function cloudInit(){
@@ -1047,14 +1065,15 @@ async function cloudInit(){
   const bad=/[#&?]error(_code|_description)?=/.test(location.hash+location.search);
   sbc=window.supabase.createClient(CLOUD.url,CLOUD.key);
   const {data}=await sbc.auth.getSession(), ses=data&&data.session;
-  if(/access_token|error/.test(location.hash)) history.replaceState(null,'',location.pathname);
-  if(!ses) return cloudShowLogin(bad?'Link đăng nhập đã hết hạn, đã dùng rồi hoặc email chưa được mời. Hãy gửi link mới.':'',bad);
+  if(/access_token|error/.test(location.hash+location.search)) history.replaceState(null,'',location.pathname);
+  if(!ses) return cloudShowLogin(bad?'Chưa vào được. Tài khoản Google này chưa được mời, hoặc bạn đã huỷ đăng nhập. Hãy xin chủ sổ mời đúng địa chỉ Gmail của bạn.':'',bad);
   const mail=ses.user.email; cloudUid=ses.user.id; let cache=null; try{ cache=JSON.parse(localStorage.getItem(CLOUD_CACHE)||'null'); }catch(e){} if(cache&&cache.uid!==cloudUid) cache=null;
   const enter=()=>{ currentUser={id:cloudUid,name:state.settings.displayName||state.settings.teacherName||mail.split('@')[0],username:mail}; enterApp(); cloudStatus(cloudNote||'Đã lưu trực tuyến'); };
   if(cache){ cloudRev=cache.rev; cloudBase=cache.base; cloudDirty=cache.dirty; cloudApply(cache.data); cloudNote='Đang tải bản mới…'; enter(); }
   try{
-    const {data:ok,error}=await withTimeout(sbc.rpc('duoc_moi'),12000,'Kiểm tra quyền'); if(error) throw error;
-    if(ok!==true){ await sbc.auth.signOut({scope:'local'}); cloudUid=''; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} return cloudShowLogin(`Email ${mail} chưa được mời vào sổ.`,true); }
+    const {data:ok,error}=await withTimeout(sbc.rpc('trang_thai'),12000,'Kiểm tra quyền'); if(error) throw error;
+    if(ok==='can_ma'){ try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} cloudUid=''; return cloudShowCode(mail); }
+    cloudRole=ok; if(ok!=='chu'&&ok!=='duoc'){ await sbc.auth.signOut({scope:'local'}); cloudUid=''; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} return cloudShowLogin(`Email ${mail} chưa được mời vào sổ.`,true); }
     const row=await cloudFetch(); flushPending();
     if(row){ if(row.rev!==cloudRev) cloudTake(row); }
     else if(!cache){
@@ -1062,9 +1081,9 @@ async function cloudInit(){
       if(cloudHasData(old)&&await ask(`Đưa cuốn sổ đang có trên máy này vào tài khoản ${mail}?\nBản trên máy vẫn được giữ lại.`)){ const u=(old.users||[]).find(x=>{ try{ return x.id===localStorage.getItem(SESSION_KEY); }catch(e){ return false; } })||(old.users||[])[0]; cloudApply(cloudPack(old)); if(u&&u.name) state.settings.displayName=u.name; }
       cloudRev=0; cloudDirty=true;
     } else { cloudRev=0; cloudDirty=true; }
-    cloudCache(); if(cache){ cloudRefreshView(); cloudStatus('Đã lưu trực tuyến'); } else { cloudNote=''; enter(); } if(cloudDirty) cloudPush();
+    cloudCache(); if(cache){ cloudRefreshView(); cloudStatus('Đã lưu trực tuyến'); } else { cloudNote=''; enter(); } if(cloudDirty) cloudPush(); cloudInvLoad();
   }catch(e){
-    console.error(e); if(!cache){ cloudUid=''; return cloudShowLogin(/duoc_moi|so_nhat_ky|schema cache/i.test(e.message||'')?'Supabase chưa được cài đặt xong. Hãy chạy file cai-dat-supabase.sql trong SQL Editor.':'Không kết nối được sổ trực tuyến. Kiểm tra mạng rồi tải lại trang.',true); }
+    console.error(e); if(!cache){ cloudUid=''; return cloudShowLogin(/trang_thai|so_nhat_ky|schema cache/i.test(e.message||'')?'Supabase chưa được cài đặt xong. Hãy chạy file cai-dat-supabase.sql trong SQL Editor.':'Không kết nối được sổ trực tuyến. Kiểm tra mạng rồi tải lại trang.',true); }
     cloudStatus('Đang dùng bản trên máy'); if(cloudDirty) cloudTimer=setTimeout(cloudPush,15000);
   }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ flushPending(); if(cloudDirty) cloudPush(); } else cloudPull(); });
@@ -1072,22 +1091,26 @@ async function cloudInit(){
 }
 async function cloudLogout(){
   flushPending(); if(cloudDirty&&!(await cloudPush())&&!await ask('Có thay đổi chưa lưu lên mạng. Đăng xuất sẽ mất phần đó. Vẫn đăng xuất?')) return;
-  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
+  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudRole=''; cloudInv=null; cloudCode=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
   await sbc.auth.signOut({scope:'local'}); nkDrafts={}; nkKeep(); state=seedData(); cloudShowLogin('Đã đăng xuất. Bản sao trên máy này đã được xoá.');
 }
 function cloudPanel(){
   const box=x=>`<div class="panel panel-pad mb24" style="max-width:560px;margin-top:16px;"><div class="panel-title">Sổ trực tuyến</div>${x}</div>`, p=t=>`<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);">${t}</p>`;
   if(CLOUD){ let old=false; try{ old=!!localStorage.getItem(STORAGE_KEY); }catch(e){}
-    return box(p(`Đang đăng nhập bằng <b>${escapeHtml(currentUser.username)}</b>. Mọi máy đăng nhập email này thấy chung một cuốn sổ.`)+`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-name">Đổi tên hiển thị</button>${old?'<button class="btn btn-danger btn-sm" data-action="n-old">Xoá bản cũ trên máy này</button>':''}${CLOUD.fixed?'':'<button class="btn btn-danger btn-sm" data-action="n-off">Ngắt kết nối</button>'}</div>`); }
-  return box(p('Sổ đang chỉ lưu trên máy này. Kết nối Supabase để đăng nhập bằng email đã được mời và thấy chung một cuốn sổ trên điện thoại và máy tính. Làm theo file hướng dẫn và chạy file cai-dat-supabase.sql trước.')+`<form id="cloudCfg" class="c-stack"><label class="c-lb">Project URL<input class="c-in" name="url" required placeholder="https://abcd.supabase.co" autocomplete="off"></label><label class="c-lb">Publishable key<input class="c-in" name="key" required placeholder="sb_publishable_..." autocomplete="off"></label><div><button class="btn btn-primary">Kết nối</button></div></form>`);
+    return box(p(`Đang đăng nhập bằng <b>${escapeHtml(currentUser.username)}</b>. Mọi máy đăng nhập tài khoản Google này thấy chung một cuốn sổ.`)+`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-name">Đổi tên hiển thị</button>${old?'<button class="btn btn-danger btn-sm" data-action="n-old">Xoá bản cũ trên máy này</button>':''}${CLOUD.fixed?'':'<button class="btn btn-danger btn-sm" data-action="n-off">Ngắt kết nối</button>'}</div>`)+cloudInvPanel(); }
+  return box(p('Sổ đang chỉ lưu trên máy này. Kết nối Supabase để đăng nhập bằng Google và thấy chung một cuốn sổ trên điện thoại và máy tính. Cần chạy file cai-dat-supabase.sql trước.')+`<form id="cloudCfg" class="c-stack"><label class="c-lb">Project URL<input class="c-in" name="url" required placeholder="https://abcd.supabase.co" autocomplete="off"></label><label class="c-lb">Publishable key<input class="c-in" name="key" required placeholder="sb_publishable_..." autocomplete="off"></label><div><button class="btn btn-primary">Kết nối</button></div></form>`);
 }
 function cloudKeyBad(k){ if(/^sb_publishable_\w+/.test(k)) return ''; if(/^sb_secret_/.test(k)) return 'Đây là khoá bí mật, tuyệt đối không dán vào web. Hãy dùng khoá bắt đầu bằng sb_publishable_.'; try{ const r=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role; return r==='anon'?'':'Đây là khoá bí mật, tuyệt đối không dán vào web.'; }catch(e){ return 'Khoá chưa đúng. Khoá cần bắt đầu bằng sb_publishable_.'; } }
 async function cloudSubmit(e){
+  if(e.target.id==='cloudInvForm'){ e.preventDefault(); const b=e.target.querySelector('button'); b.disabled=true; await cloudInvNew(new FormData(e.target).get('email')); b.disabled=false; return; }
   if(e.target.id!=='cloudCfg') return; e.preventDefault(); const d=new FormData(e.target), url=d.get('url').trim().replace(/\/+$/,''), key=d.get('key').trim();
   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) return toast('Project URL cần có dạng https://abcd.supabase.co'); const b=cloudKeyBad(key); if(b) return toast(b);
   clearTimeout(saveTimer); await persist(); localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,key})); location.reload();
 }
-async function cloudAction(a){
+async function cloudAction(a,id){
+  if(a==='n-copy'&&cloudCode){ try{ await navigator.clipboard.writeText(cloudMailText()); toast('Đã chép lời mời'); }catch(e){ toast('Máy không cho chép. Hãy bôi đen mật mã rồi chép tay.'); } }
+  if(a==='n-recode'&&await ask('Tạo mật mã mới cho '+id+'?\nMật mã cũ sẽ không dùng được nữa.',{yes:'Tạo mới'})) await cloudInvNew(id);
+  if(a==='n-uninv'&&await ask('Thu lại quyền của '+id+'?\nNgười này sẽ không mở được sổ trực tuyến nữa. Dữ liệu của họ chưa bị xoá.')){ const {error}=await sbc.rpc('xoa_moi',{p_email:id}); if(cloudCode&&cloudCode.email===id) cloudCode=null; toast(error?'Chưa thu lại được. Thử lại sau.':'Đã thu lại quyền'); await cloudInvLoad(); }
   if(a==='n-name') openModal('Tên hiển thị',`<form id="modalForm"><div class="field"><label>Tên<input name="name" required maxlength="60" value="${escapeHtml(currentUser.name)}"></label></div><div class="modal-foot" style="padding:0;"><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ if(!d.name.trim()) return false; state.settings.displayName=currentUser.name=d.name.trim(); scheduleSave(); renderSidebar(); });
   if(a==='n-old'){ if(cloudDirty||!cloudRev) return toast('Hãy đợi sổ lưu lên mạng xong đã'); if(await ask('Xoá bản cũ trên máy này, gồm cả mật khẩu cũ? Sổ trực tuyến không bị ảnh hưởng.')){ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(SESSION_KEY); renderView(); toast('Đã xoá bản cũ trên máy'); } }
   if(a==='n-off'&&await ask('Ngắt kết nối trên máy này? Sổ trực tuyến vẫn còn, máy này quay về bản lưu riêng.')) (async()=>{ flushPending(); if(!(await cloudPush())) return toast('Chưa lưu được lên mạng nên chưa ngắt kết nối'); localStorage.removeItem(CLOUD_CFG_KEY); localStorage.removeItem(CLOUD_CACHE); await sbc.auth.signOut({scope:'local'}); location.reload(); })();
@@ -1152,7 +1175,7 @@ function icsDateTime(dateStr, timeStr){
   return dateStr.replace(/-/g,'') + 'T' + (timeStr||'00:00').replace(':','') + '00';
 }
 /* =========================================================
-   GOOGLE CALENDAR: đưa cả sổ lên một lịch riêng tên "Nhật ký phát triển bản thân".
+   GOOGLE CALENDAR: đưa cả sổ lên một lịch riêng tên "Sổ tay nhỏ của Sóc".
    Quyền calendar.app.created chỉ cho web tạo và sửa lịch do chính nó tạo ra.
    Đồng bộ một chiều: sửa trong sổ thì Google đổi theo.
    ========================================================= */
@@ -1204,7 +1227,7 @@ async function gcalRequest(method,path,body){
 }
 function gForget(){ googleAccessToken=null; googleTokenExpiry=0; try{ localStorage.removeItem(GCAL_TOKEN_KEY); }catch(e){} }
 function gSay(t){ gNote=t; const el=document.getElementById('gStatus'); if(el) el.textContent=t; }
-async function gMakeCal(){ const c=await gcalRequest('POST','calendars',{summary:'Nhật ký phát triển bản thân',timeZone:G_TZ}); state.settings.gcalId=c.id; scheduleSave(); return c.id; }
+async function gMakeCal(){ const c=await gcalRequest('POST','calendars',{summary:'Sổ tay nhỏ của Sóc',timeZone:G_TZ}); state.settings.gcalId=c.id; scheduleSave(); return c.id; }
 async function gcalSync(manual){
   if(!isGoogleCalendarConnected()){ if(manual) connectGoogleCalendar(); return; }
   if(gBusy){ gAgain=true; return; } gBusy=true; clearTimeout(gTimer); gSay('Đang đồng bộ…');
@@ -1236,14 +1259,14 @@ function disconnectGoogleCalendar(quiet){ const t=googleAccessToken; gForget(); 
 /* ---- File .ics: dùng được ngay, không cần Client ID ---- */
 function icsFold(s){ const enc=new TextEncoder(); let out='', line='', n=0; for(const c of s){ const b=enc.encode(c).length; if(n+b>73){ out+=line+'\r\n '; line=''; n=1; } line+=c; n+=b; } return out+line; }
 function gcalICS(){
-  const {items}=gcalItems(), st=new Date().toISOString().replace(/[-:]|\.\d+/g,''), L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nhat ky phat trien ban than//VI','CALSCALE:GREGORIAN','X-WR-CALNAME:Nhật ký phát triển bản thân','BEGIN:VTIMEZONE','TZID:'+G_TZ,'BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0700','TZOFFSETTO:+0700','TZNAME:+07','END:STANDARD','END:VTIMEZONE'];
+  const {items}=gcalItems(), st=new Date().toISOString().replace(/[-:]|\.\d+/g,''), L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//So tay nho cua Soc//VI','CALSCALE:GREGORIAN','X-WR-CALNAME:Sổ tay nhỏ của Sóc','BEGIN:VTIMEZONE','TZID:'+G_TZ,'BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0700','TZOFFSETTO:+0700','TZNAME:+07','END:STANDARD','END:VTIMEZONE'];
   items.forEach(i=>{ const e=gSpan(i), dt=(d,t)=>`;TZID=${G_TZ}:${gCompact(d)}T${t.replace(':','')}00`; L.push('BEGIN:VEVENT',`UID:${gId(i.key)}@nhat-ky`,'DTSTAMP:'+st,'DTSTART'+(i.time?dt(i.date,i.time):';VALUE=DATE:'+gCompact(i.date)),'DTEND'+(i.time?dt(e.d,e.t):';VALUE=DATE:'+gCompact(dShift(i.date,1))),'SUMMARY:'+icsEscape(i.title)); if(i.rule) L.push(gRule(i)); if(i.desc) L.push('DESCRIPTION:'+icsEscape(i.desc)); if(i.loc) L.push('LOCATION:'+icsEscape(i.loc)); (i.rem||[]).forEach(m=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEscape(i.title),`TRIGGER:-PT${m}M`,'END:VALARM')); L.push('END:VEVENT'); });
   L.push('END:VCALENDAR'); return {n:items.length,text:L.map(icsFold).join('\r\n')+'\r\n'};
 }
 
 function renderGcal(){
   const on=isGoogleCalendarConnected(), cfg=isGoogleConfigured(), {items}=gcalItems(), cnt=k=>items.filter(i=>i.kind===k).length, web=/^https?:$/.test(location.protocol);
-  return `<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Đồng bộ tự động</div><span class="badge ${on?'badge-good':'badge-flat'}">${on?'Đang kết nối':'Chưa kết nối'}</span></div><p style="line-height:1.55;">Sổ tạo một lịch riêng tên “Nhật ký phát triển bản thân” trong Google Calendar của bạn. Web không đọc được các lịch khác.</p><p id="gStatus" role="status" style="font-weight:700;">${escapeHtml(gNote||(cfg?on?'':'Bấm Kết nối để bắt đầu.':'Cần điền Client ID một lần, xem hướng dẫn bên dưới.'))}</p>
+  return `<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Đồng bộ tự động</div><span class="badge ${on?'badge-good':'badge-flat'}">${on?'Đang kết nối':'Chưa kết nối'}</span></div><p style="line-height:1.55;">Sổ tạo một lịch riêng tên “Sổ tay nhỏ của Sóc” trong Google Calendar của bạn. Web không đọc được các lịch khác.</p><p id="gStatus" role="status" style="font-weight:700;">${escapeHtml(gNote||(cfg?on?'':'Bấm Kết nối để bắt đầu.':'Cần điền Client ID một lần, xem hướng dẫn bên dưới.'))}</p>
    <div class="c-act">${on?'<button class="btn btn-primary" data-action="g-sync">Đồng bộ ngay</button><button class="btn btn-secondary" data-action="g-off">Ngắt kết nối</button>':`<button class="btn btn-primary" data-action="g-on" ${cfg?'':'disabled'}>${state.settings.gcalId?'Kết nối lại':'Kết nối Google Calendar'}</button>`}${on&&state.settings.gcalId?'<button class="btn btn-danger" data-action="g-drop">Xoá lịch này khỏi Google</button>':''}</div>
    <p class="panel-sub" style="line-height:1.5;">Khi đang kết nối, sửa trong sổ thì vài giây sau lịch đổi theo. Mỗi lần kết nối dùng được khoảng 1 giờ, sau đó bấm Kết nối lại. Sửa trên Google sẽ không đổi ngược về sổ.</p></div>
   <div class="panel panel-pad"><div class="panel-title">Đưa những gì lên lịch</div>${Object.entries(G_KINDS).map(([k,l])=>`<div class="d-t" style="--ac:var(--rule);"><input type="checkbox" id="gk-${k}" data-gkind="${k}" ${gOn(k)?'checked':''}><label for="gk-${k}"><span>${l}</span></label><span class="panel-sub">${gOn(k)?cnt(k)+' mục':''}</span></div>`).join('')}<div class="d-t" style="--ac:var(--a-health);"><input type="checkbox" id="gk-show" data-gshow ${gHide()?'':'checked'}><label for="gk-show"><span>Hiện tên thuốc và tên bệnh trên lịch</span><small>Tắt thì chỉ hiện “Đến giờ dùng thuốc” và “Lịch khám”.</small></label><span></span></div></div></div>
@@ -1255,7 +1278,7 @@ async function gcalAction(a){
   if(a==='g-on') connectGoogleCalendar(); if(a==='g-sync') gcalSync(true); if(a==='g-off') disconnectGoogleCalendar();
   if(a==='g-origin') cCopy(location.origin,'Đã sao chép địa chỉ web');
   if(a==='g-ics'){ const x=gcalICS(); downloadTextFile('nhat-ky-lich.ics',x.text,'text/calendar'); toast(`Đã tải file lịch, ${x.n} mục`); }
-  if(a==='g-drop'&&await ask('Xoá lịch “Nhật ký phát triển bản thân” khỏi Google Calendar? Dữ liệu trong sổ vẫn còn nguyên.')){ try{ await gcalRequest('DELETE','calendars/'+encodeURIComponent(state.settings.gcalId)); }catch(e){ if(e.status!==404&&e.status!==410){ toast('Chưa xoá được lịch'); return; } } state.settings.gcalId=''; disconnectGoogleCalendar(true); gNote='Đã xoá lịch khỏi Google.'; scheduleSave(); renderView(); }
+  if(a==='g-drop'&&await ask('Xoá lịch “Sổ tay nhỏ của Sóc” khỏi Google Calendar? Dữ liệu trong sổ vẫn còn nguyên.')){ try{ await gcalRequest('DELETE','calendars/'+encodeURIComponent(state.settings.gcalId)); }catch(e){ if(e.status!==404&&e.status!==410){ toast('Chưa xoá được lịch'); return; } } state.settings.gcalId=''; disconnectGoogleCalendar(true); gNote='Đã xoá lịch khỏi Google.'; scheduleSave(); renderView(); }
 }
 function gcalChange(e){ const t=e.target, k=t.getAttribute&&t.getAttribute('data-gkind'); if(k) state.settings.gcalKinds={...(state.settings.gcalKinds||{}),[k]:t.checked}; else if(t.id==='gk-show') state.settings.gcalShowHealth=t.checked; else return; scheduleSave(); renderView(); document.getElementById(t.id)?.focus({preventScroll:true}); }
 function gcalSubmit(e){ if(e.target.id!=='gcalForm') return; e.preventDefault(); const v=String(new FormData(e.target).get("clientId")||'').trim(); if(/^GOCSPX-/.test(v)){ toast('Đây là Client secret, đừng dán vào đây. Hãy dùng Client ID.'); return; } if(v&&!/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)){ toast('Client ID phải kết thúc bằng .apps.googleusercontent.com'); return; } if(v!==(state.settings.googleClientId||'')){ googleTokenClient=null; gForget(); } state.settings.googleClientId=v; scheduleSave(); renderView(); toast(v?'Đã lưu, giờ bấm Kết nối Google Calendar':'Đã xoá Client ID'); }
@@ -1280,7 +1303,7 @@ function requestNotificationPermission(){
       startNotificationWatcher();
       renderView();
       toast('Đã bật thông báo lịch dạy trên máy này');
-      new Notification('Nhật ký phát triển bản thân', { body: 'Thông báo lịch dạy đã được bật.' });
+      new Notification('Sổ tay nhỏ của Sóc', { body: 'Thông báo lịch dạy đã được bật.' });
     } else {
       toast('Bạn chưa cho phép thông báo trong trình duyệt');
     }
@@ -3678,7 +3701,7 @@ function renderSettings(){
    QUẢN LÝ TÀI KHOẢN
    ========================================================= */
 function accountsHtml(){
-  return `<div class="panel panel-pad mb24" style="max-width:560px;margin-top:16px;"><div class="panel-title">Đăng nhập</div><p class="panel-sub">Mọi tài khoản bên dưới đều mở cùng một cuốn sổ. Hãy xoá tài khoản không còn dùng.</p>${state.users.map(u=>`<div class="c-item"><div><b>${escapeHtml(u.name)}</b><p>@${escapeHtml(u.username)}${u.id===currentUser.id?', đang đăng nhập':''}</p></div><div class="c-act"><button class="btn btn-secondary btn-sm" data-action="reset-user-password" data-id="${u.id}">Đổi mật khẩu</button>${u.id===currentUser.id?'':`<button class="btn btn-danger btn-sm" data-action="delete-user" data-id="${u.id}">Xoá</button>`}</div></div>`).join('')}</div>`;
+  return `<div class="panel panel-pad mb24" style="max-width:560px;margin-top:16px;"><div class="panel-title">Đăng nhập</div><p class="panel-sub">Mọi tài khoản bên dưới đều mở cùng một cuốn sổ. Hãy xoá tài khoản không còn dùng.</p>${state.users.map(u=>`<div class="c-item"><div><b>${escapeHtml(u.name)}</b><p>@${escapeHtml(u.username)}${u.id===currentUser.id?', đang đăng nhập':''}</p></div><div class="c-act"><button class="btn btn-secondary btn-sm" data-action="reset-user-password" data-id="${u.id}">Đổi mật khẩu</button>${u.id===currentUser.id?'':`<button class="btn btn-danger btn-sm" data-action="delete-user" data-id="${u.id}">Xoá</button>`}</div></div>`).join('')}<div style="margin-top:14px;"><button class="btn btn-secondary" data-action="reset-accounts">Tạo lại tài khoản từ đầu</button><p class="panel-sub" style="margin:8px 0 0;">Bỏ mọi tài khoản ở trên rồi tạo tài khoản mới. Nội dung sổ giữ nguyên.</p></div></div>`;
 }
 function resetPasswordFormHtml(u){
   return `<form id="modalForm">
@@ -3704,7 +3727,7 @@ function loginFormHtml(){
   <div class="auth-switch" style="margin-top:6px;"><a href="#" data-action="reset-app-data" style="color:var(--ink-faint);">Gặp lỗi khi tải trang? Đặt lại dữ liệu</a></div>`;
 }
 function setupFormHtml(){
-  return `<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Tạo sổ của bạn</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;">Đặt tên đăng nhập và mật khẩu cho sổ trên máy này. Nếu bạn đã từng ghi ở đây, hãy tải lại trang trước khi tạo mới.</p><form id="registerForm">
+  return `<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Tạo sổ của bạn</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;">${accHasData()?'Tài khoản cũ đã được bỏ. Nội dung sổ trên máy này vẫn còn nguyên, bạn chỉ cần đặt tên đăng nhập và mật khẩu mới.':'Đặt tên đăng nhập và mật khẩu cho sổ trên máy này. Nếu bạn đã từng ghi ở đây, hãy tải lại trang trước khi tạo mới.'}</p><form id="registerForm">
     <div class="field"><label>Tên của bạn</label><input name="name" required></div>
     <div class="field"><label>Tên đăng nhập</label><input name="username" autocomplete="username" required></div>
     <div class="field"><label>Mật khẩu, ít nhất 6 ký tự</label><input type="password" name="password" autocomplete="new-password" minlength="6" required></div>
@@ -3712,6 +3735,16 @@ function setupFormHtml(){
     <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Tạo và mở sổ</button></form>`;
 }
 let authMode='login';
+/* Làm mới tài khoản: chạy đúng một lần trên mỗi máy, chỉ bỏ tài khoản cũ, không đụng tới nội dung sổ. */
+const ACC_RESET_KEY='nk-lam-moi-tai-khoan-v1';
+function accResetMark(){ try{ localStorage.setItem(ACC_RESET_KEY,'1'); return localStorage.getItem(ACC_RESET_KEY)==='1'; }catch(e){ return false; } }
+function accResetOnce(){
+  if(!state.users.length) return;
+  try{ if(localStorage.getItem(ACC_RESET_KEY)) return; }catch(e){ return; }
+  if(accResetMark()) accClear();
+}
+function accClear(){ clearTimeout(saveTimer); saveTimer=null; state.users=[]; try{ localStorage.removeItem(SESSION_KEY); }catch(e){} persist(); }
+function accHasData(){ return DATA_KEYS.some(k=>(state[k]||[]).length); }
 function renderAuthScreen(mode){
   authMode = state.users.length ? 'login' : 'setup';
   const body = document.getElementById('authBody');
@@ -3744,6 +3777,7 @@ function handleRegisterSubmit(e){
   if(!(data.name||'').trim() || !uname || (data.password||'').length<6){ showAuthError('Vui lòng điền đủ, mật khẩu ít nhất 6 ký tự.'); return; }
   const newUser = {id:uid(), name:data.name.trim(), username:uname, password:data.password};
   state.users.push(newUser);
+  accResetMark();
   scheduleSave();
   currentUser = newUser;
   try{ localStorage.setItem(SESSION_KEY, newUser.id); }catch(err){}
@@ -3883,7 +3917,7 @@ async function handleContentClick(e){
   const action = t.getAttribute('data-action');
   const id = t.getAttribute('data-id');
 
-  if(action.startsWith('n-')){ cloudAction(action); return; }
+  if(action.startsWith('n-')){ cloudAction(action,id); return; }
   if(action.startsWith('m-')){ moneyAction(action,id,t); return; }
   if(action.startsWith('g-')){ gcalAction(action); return; }
   if(action.startsWith('h-')){ healthAction(action,id,t); return; }
@@ -4112,6 +4146,11 @@ async function handleContentClick(e){
       if(await ask('Xoá tài khoản này?')){ state.users = state.users.filter(u=>u.id!==id); scheduleSave(); renderView(); toast('Đã xoá tài khoản'); }
       break;
     }
+    case 'reset-accounts': {
+      if(!currentUser||CLOUD) break;
+      if(await ask('Bỏ tất cả tài khoản đăng nhập và tạo lại từ đầu?\nNội dung sổ vẫn giữ nguyên.',{yes:'Tạo lại'})){ accClear(); logout(); }
+      break;
+    }
     case 'reset-user-password': {
       const u = state.users.find(x=>x.id===id); if(!u) return;
       openModal('Đổi mật khẩu', resetPasswordFormHtml(u), (data)=>{
@@ -4212,6 +4251,7 @@ async function init(){
     document.getElementById('topToday').textContent = new Date().toLocaleDateString('vi-VN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
     if(CLOUD){ await cloudInit(); return; }
     await loadState();
+    accResetOnce();
     attachDelegation();
     let savedUserId = null;
     try{ savedUserId = localStorage.getItem(SESSION_KEY); }catch(err){}
@@ -4223,7 +4263,7 @@ async function init(){
       showLogin();
     }
   }catch(err){
-    console.error('Lỗi khởi tạo Nhật ký phát triển bản thân:', err);
+    console.error('Lỗi khởi tạo Sổ tay nhỏ của Sóc:', err);
     showFatalError(err);
   }
 }
@@ -4243,7 +4283,7 @@ function showFatalError(err){
   }
 }
 async function resetAppData(){
-  if(!await ask('Xoá toàn bộ dữ liệu Nhật ký phát triển bản thân đang lưu trên trình duyệt này? Không thể hoàn tác.')) return;
+  if(!await ask('Xoá toàn bộ dữ liệu Sổ tay nhỏ của Sóc đang lưu trên trình duyệt này? Không thể hoàn tác.')) return;
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
   try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
   location.reload();
@@ -4257,7 +4297,7 @@ setTimeout(()=>{
     const appEl = document.getElementById('app');
     const stuck = authEl && appEl && authEl.style.display!=='block' && appEl.style.display!=='flex';
     if(stuck){
-      console.error('Nhật ký phát triển bản thân: phát hiện trang bị treo khi khởi động, tự khôi phục màn hình đăng nhập.');
+      console.error('Sổ tay nhỏ của Sóc: phát hiện trang bị treo khi khởi động, tự khôi phục màn hình đăng nhập.');
       if(!state || typeof state!=='object'){ state = seedData(); }
       try{ attachDelegation(); }catch(e){}
       showLogin();
