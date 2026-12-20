@@ -854,6 +854,10 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
 .cl-otp{display:flex;gap:10px;}.cl-otp input{flex:1;min-width:0;}.cl-otp .btn{flex:none;white-space:nowrap;}@media(max-width:420px){.cl-otp{flex-wrap:wrap;}.cl-otp input{flex:1 1 100%;}.cl-otp .btn{flex:1;justify-content:center;}}
 .cl-or{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:13px;font-weight:700;color:var(--ink-soft);}.cl-or::before,.cl-or::after{content:'';flex:1;border-top:2px solid var(--line);}
 .cl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px;}.cl-links button{border:0;background:none;min-height:44px;padding:0 6px;font:inherit;font-size:14.5px;font-weight:700;color:var(--rule);text-decoration:underline;cursor:pointer;}
+.inv-s input,.inv-s select{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;background:var(--panel);color:var(--ink);min-width:0;}
+.inv-s{border:2px solid var(--line);border-radius:16px;padding:10px 14px 14px;margin:0 0 14px;min-width:0;}.inv-s legend{font-weight:700;font-size:14px;padding:0 6px;}.inv-up{display:flex;gap:10px;flex-wrap:wrap;}.inv-up>*{flex:1 1 150px;min-width:0;}.inv-l{display:block;margin-top:10px;font-size:14px;}.inv-l select{width:100%;margin-top:5px;}
+.inv-x{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;margin-bottom:9px;align-items:center;}.inv-sum{background:var(--panel-2);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:15px;line-height:1.5;}.inv-sum>div{display:flex;justify-content:space-between;gap:12px;}.inv-sum span{overflow-wrap:anywhere;min-width:0;}.inv-sum b{white-space:nowrap;}.inv-sum small{display:block;color:var(--ink-soft);font-size:13.5px;}.inv-sum .t{border-top:2px dotted var(--line);margin-top:7px;padding-top:7px;font-size:18px;font-weight:700;}
+.fee-lines{margin:4px 0 12px;text-align:left;font-size:12.5px;line-height:1.6;}.fee-lines>div{display:flex;justify-content:space-between;gap:10px;}.fee-lines b{white-space:nowrap;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -878,7 +882,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
     <div class="landing-section" id="loginSection" style="">
       <div class="auth-card" style="margin:0;">
         <div id="authBody"></div>
-        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 19</div>
+        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 20</div>
       </div>
     </div>
     </div>
@@ -2030,7 +2034,7 @@ function remindersHtml(){
   const now=new Date(), hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   const miss=state.sessions.filter(s=>s.date===t&&s.endTime<=hm&&attStudents(s).some(x=>!attOf(s.id,x.id))).length;
   if(miss) item('check',`<b>${miss} buổi hôm nay</b> chưa điểm danh đủ`,'attendance');
-  const un=state.invoices.filter(i=>i.status==='unpaid'); if(un.length) item('wallet',`<b>${un.length} phiếu học phí</b> chưa thu, tổng ${fmtMoney(un.reduce((s,i)=>s+i.sessions*i.feePerSession+Number(i.extra||0),0))}`,'tuition');
+  const un=state.invoices.filter(i=>i.status==='unpaid'); if(un.length) item('wallet',`<b>${un.length} phiếu học phí</b> chưa thu, tổng ${fmtMoney(un.reduce((s,i)=>s+invTotal(i),0))}`,'tuition');
   const rq=state.requests.filter(r=>r.status==='Mới').length; if(rq) item('heart',`<b>${rq} yêu cầu mới</b> chưa xử lý`,'requests');
   return out.join('')||cuteEmpty('Mọi việc đều ổn, chưa có gì cần nhắc.');
 }
@@ -2948,7 +2952,7 @@ function renderOverview(){
   const sessionsThisMonth = state.sessions.filter(s=>monthKey(s.date)===mKey);
   const mins = t=>{ const [h,m]=t.split(':').map(Number); return h*60+m; };
   const totalHours = sessionsThisMonth.reduce((sum,s)=>sum+(mins(s.endTime)-mins(s.startTime))/60,0);
-  const revOf = L => L.reduce((sum,s)=>{ const cl=classById(s.classId); return sum+(cl? cl.fee*classSizeOn(cl.id,s.date) : 0); },0);
+  const revOf = L => L.reduce((sum,s)=>{ const cl=classById(s.classId); return sum+(cl? classIncomeOn(cl,s.date) : 0); },0);
   const activeStudents = state.students.filter(stuOn).length;
   const nowMin = now.getHours()*60+now.getMinutes();
   const todays = state.sessions.filter(s=>s.date===todayIso).sort((a,b)=>a.startTime.localeCompare(b.startTime));
@@ -2993,7 +2997,7 @@ function renderReports(){
   const rows = state.classes.map(c=>{
     const sess = state.sessions.filter(s=>s.classId===c.id && monthKey(s.date)===mKey);
     const stCount = studentsOfClass(c.id).length;
-    const revenue = sess.length * c.fee * stCount;
+    const revenue = sess.reduce((n,x)=>n+classIncomeOn(c,x.date),0);
     return {c, sessCount:sess.length, stCount, revenue};
   });
   const totalRevenue = rows.reduce((s,r)=>s+r.revenue,0);
@@ -3007,7 +3011,7 @@ function renderReports(){
       <div class="stat-card"><div><div class="label">Doanh thu ${monthLabel(mKey)}</div><div class="value" style="font-size:19px;">${fmtMoney(totalRevenue)}</div></div></div>
       <div class="stat-card"><div><div class="label">Buổi dạy trong tháng</div><div class="value">${totalSessions}</div></div></div>
       <div class="stat-card"><div><div class="label">Tỉ lệ hoàn thành BTVN TB</div><div class="value">${avgBtvn}<span class="unit">%</span></div></div></div>
-      <div class="stat-card"><div><div class="label">Học phí chưa thu</div><div class="value" style="font-size:19px;">${fmtMoney(state.invoices.filter(i=>i.status==='unpaid').reduce((s,i)=>s+i.sessions*i.feePerSession+Number(i.extra||0),0))}</div></div></div>
+      <div class="stat-card"><div><div class="label">Học phí chưa thu</div><div class="value" style="font-size:19px;">${fmtMoney(state.invoices.filter(i=>i.status==='unpaid').reduce((s,i)=>s+invTotal(i),0))}</div></div></div>
     </div>
     <div class="panel mb24">
       <div class="panel-pad" style="padding-bottom:0;">
@@ -3021,7 +3025,7 @@ function renderReports(){
             <td><span class="dot" style="background:${r.c.color}"></span>${escapeHtml(r.c.name)}</td>
             <td>${r.stCount}</td>
             <td>${r.sessCount}</td>
-            <td class="mono">${fmtMoney(r.c.fee)}</td>
+            <td class="mono">${fmtMoney(classFeeOn(r.c,isoDate(new Date())))}</td>
             <td class="mono" style="font-weight:600;">${fmtMoney(r.revenue)}</td>
           </tr>`).join('') || '<tr class="empty-row"><td colspan="5">Chưa có dữ liệu</td></tr>'}
         </tbody>
@@ -3094,7 +3098,7 @@ function scheduleSummaryHtml(){
   },0);
   const totalRevenue = rangeSessions.reduce((sum,s)=>{
     const cl = classById(s.classId);
-    return sum + (cl? cl.fee*classSizeOn(cl.id,s.date) : 0);
+    return sum + (cl? classIncomeOn(cl,s.date) : 0);
   },0);
   return `
     <div class="stat-grid mb16">
@@ -3206,7 +3210,7 @@ function renderClasses(){
       <td><span class="mode-pill ${mode}">${mode==='online'?'Online':'Offline'}</span></td>
       <td>${escapeHtml(c.level)}</td>
       <td>${stCount} học sinh</td>
-      <td class="mono">${fmtMoney(c.fee)}/buổi</td>
+      <td class="mono">${fmtMoney(classFeeOn(c,isoDate(new Date())))}/buổi${(c.feeLog||[]).filter(x=>x.from>isoDate(new Date())).map(x=>`<br><small>${fmtMoney(x.fee)} từ ${fmtDate(x.from)}</small>`).join('')}</td>
       <td class="mono">${c.courseSessions? c.courseSessions+' buổi' : '—'}</td>
       <td style="font-size:12.5px;color:var(--ink-soft);">${escapeHtml(c.schedule)}</td>
       <td>
@@ -3243,7 +3247,7 @@ function classFormHtml(existing){
     </div>
     <div class="field-row">
       <div class="field"><label>Môn học</label><input name="subject" value="${existing?escapeHtml(existing.subject):'Toán'}" required></div>
-      <div class="field"><label>Học phí / buổi (đ)</label><input type="number" name="fee" min="0" step="1000" value="${existing?existing.fee:150000}" required></div>
+      <div class="field"><label>Học phí / buổi (đ)</label><input type="number" name="fee" min="0" step="any" value="${existing?existing.fee:150000}" required></div>
     </div>
     <div class="field-row">
       <div class="field"><label>Hình thức học</label>
@@ -3528,7 +3532,7 @@ function gradeFormHtml(existing){
 function renderTuition(){
   const rows = state.invoices.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(inv=>{
     const st = studentById(inv.studentId);
-    const total = inv.sessions*inv.feePerSession + Number(inv.extra||0);
+    const total = invTotal(inv);
     return `<tr>
       <td><b class="student-name-link" data-action="view-invoice" data-id="${inv.id}" title="Xem phiếu học phí">${st?escapeHtml(st.name):'—'}</b></td>
       <td>${monthLabel(inv.month)}</td>
@@ -3540,12 +3544,13 @@ function renderTuition(){
         <div class="row gap8">
           <button class="icon-btn" data-action="view-invoice" data-id="${inv.id}" title="Xem phiếu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           ${inv.status!=='paid'?`<button class="icon-btn" data-action="mark-paid" data-id="${inv.id}" title="Đánh dấu đã thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg></button>`:''}
+          <button class="btn btn-secondary btn-sm" data-action="edit-invoice" data-id="${inv.id}">Sửa</button>
           <button class="icon-btn del" data-action="delete-invoice" data-id="${inv.id}" title="Xoá"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-9 0v14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V6"/></svg></button>
         </div>
       </td>
     </tr>`;
   }).join('');
-  const unpaidTotal = state.invoices.filter(i=>i.status==='unpaid').reduce((s,i)=>s+i.sessions*i.feePerSession+Number(i.extra||0),0);
+  const unpaidTotal = state.invoices.filter(i=>i.status==='unpaid').reduce((s,i)=>s+invTotal(i),0);
   return `
     <div class="stat-grid mb20">
       <div class="stat-card"><div><div class="label">Tổng phiếu học phí</div><div class="value">${state.invoices.length}</div></div></div>
@@ -3569,21 +3574,36 @@ function renderTuition(){
   `;
 }
 
+/* ---- Mức học phí theo thời gian ----
+   Lớp: feeLog [{from,fee,old}]. Học sinh có mức riêng: feeOwn {classId,from,fee}. */
+function classFeeOn(c,d){ const L=(c.feeLog||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)); if(!L.length) return Number(c.fee)||0; const x=L.filter(y=>y.from<=d).pop(); return x?x.fee:L[0].old; }
+function setClassFee(c,fee,from){ const old=classFeeOn(c,dShift(from,-1)); c.feeLog=[...(c.feeLog||[]).filter(x=>x.from<from),{from,fee,old}]; c.fee=fee; }
+function feeFor(st,d){ const c=st&&classById(st.classId); if(!c) return 0; const o=st.feeOwn; return o&&o.classId===c.id&&o.from<=d?o.fee:classFeeOn(c,d); }
+const feeMonthDay=m=>{ const t=isoDate(new Date()); return m===t.slice(0,7)?t:m+'-01'; };
+const classIncomeOn=(c,d)=>state.students.filter(x=>x.classId===c.id&&stuOnAt(x,d)).reduce((n,x)=>n+feeFor(x,d),0);
+const invTotal=i=>i.sessions*i.feePerSession+Number(i.extra||0);
+const invExtras=i=>i.extras&&i.extras.length?i.extras:i.extra?[{name:'Phụ phí',amount:Number(i.extra)}]:[];
+const INV_EX=['Giáo trình','Tài liệu in','Vở bài tập','Phòng học','Đi lại','Lệ phí thi HSK','Thi thử'];
+const invExRow=x=>`<div class="inv-x"><input name="exName" list="invExL" maxlength="60" autocomplete="off" aria-label="Tên phụ phí" placeholder="Tên phụ phí" value="${escapeHtml(x.name||'')}"><input name="exAmt" inputmode="text" autocomplete="off" aria-label="Số tiền phụ phí" placeholder="50k" value="${x.amount?Number(x.amount).toLocaleString('vi-VN'):''}"><button type="button" class="btn btn-danger btn-sm" data-action="inv-xdel" aria-label="Bỏ phụ phí này">Bỏ</button></div>`;
 function invoiceFormHtml(existing, presetStudentId){
-  const st = existing? studentById(existing.studentId) : (presetStudentId? studentById(presetStudentId) : null);
-  const cl = st? classById(st.classId) : null;
-  return `<form id="modalForm">
+  const first=(state.students.find(stuOn)||state.students[0]||{}).id||'', sid=existing?existing.studentId:(presetStudentId||first), st=studentById(sid), m=existing?existing.month:currentMonthKey(), base=existing?existing.feeBase||existing.feePerSession:(feeFor(st,feeMonthDay(m))||150000), up=existing&&existing.feeBase?existing.feePerSession-existing.feeBase:0;
+  return `<form id="modalForm" data-inv="${existing?existing.id:''}">
     <div class="field-row">
-      <div class="field"><label>Học sinh</label><select name="studentId" required ${presetStudentId&&!existing?'disabled':''}>${studentOptionsHtml(existing?existing.studentId:(presetStudentId||''))}</select>
+      <div class="field"><label>Học sinh</label><select name="studentId" required ${presetStudentId&&!existing?'disabled':''}>${studentOptionsHtml(sid)}</select>
       ${presetStudentId&&!existing?`<input type="hidden" name="studentId" value="${presetStudentId}">`:''}
       </div>
-      <div class="field"><label>Tháng học phí</label><input type="month" name="month" value="${existing?existing.month:currentMonthKey()}" required></div>
+      <div class="field"><label>Tháng học phí</label><input type="month" name="month" value="${m}" required></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>Số buổi học</label><input type="number" name="sessions" min="0" value="${existing?existing.sessions:(presetStudentId&&attendedCount(presetStudentId,currentMonthKey())||8)}" required><button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;" data-action="fill-att">Lấy theo điểm danh</button></div>
-      <div class="field"><label>Học phí / buổi (đ)</label><input type="number" name="feePerSession" min="0" step="1000" value="${existing?existing.feePerSession:(cl?cl.fee:150000)}" required></div>
+      <div class="field"><label>Số buổi học</label><input type="number" name="sessions" min="0" value="${existing?existing.sessions:(attendedCount(sid,m)||8)}" required><button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;" data-action="fill-att">Lấy theo điểm danh</button></div>
+      <div class="field"><label>Học phí / buổi (đ)</label><input type="number" name="feePerSession" min="0" step="any" value="${base}" required></div>
     </div>
-    <div class="field"><label>Phụ phí khác (nếu có)</label><input type="number" name="extra" min="0" step="1000" value="${existing?existing.extra||0:0}"></div>
+    <fieldset class="inv-s"><legend>Tăng học phí</legend>
+      <div class="inv-up"><select name="upType" aria-label="Cách tăng"><option value="">Không tăng</option><option value="amt"${up>0?' selected':''}>Tăng thêm mỗi buổi</option><option value="pct">Tăng theo %</option><option value="to">Đổi sang mức mới</option></select><input name="upVal" autocomplete="off" aria-label="Mức tăng" placeholder="20k" value="${up>0?up.toLocaleString('vi-VN'):''}" ${up>0?'':'hidden'}></div>
+      <div id="invUpMore" ${up>0?'':'hidden'}><label class="inv-l">Áp dụng cho<select name="upScope"><option value="one">Chỉ phiếu này</option><option value="stu">Riêng học sinh này, từ tháng này</option><option value="class">Cả lớp, từ tháng này</option></select></label></div>
+    </fieldset>
+    <fieldset class="inv-s"><legend>Phụ phí</legend><div id="invX">${(existing?invExtras(existing):[]).map(invExRow).join('')}</div><button type="button" class="btn btn-secondary btn-sm" data-action="inv-xadd">Thêm phụ phí</button><datalist id="invExL">${[...new Set([...state.invoices.flatMap(i=>(i.extras||[]).map(x=>x.name)),...INV_EX])].filter(Boolean).slice(0,30).map(x=>`<option>${escapeHtml(x)}</option>`).join('')}</datalist></fieldset>
+    <div class="inv-sum" id="invSum" aria-live="polite"></div>
     <div class="field"><label>Nhận xét học tập trong tháng</label><textarea name="note" placeholder="Nhận xét gửi kèm phiếu học phí...">${existing?escapeHtml(existing.note||''):''}</textarea></div>
     <div class="field"><label>Trạng thái</label><select name="status">
       <option value="unpaid" ${existing&&existing.status==='unpaid'?'selected':''}>Chưa thu</option>
@@ -3597,11 +3617,37 @@ function invoiceFormHtml(existing, presetStudentId){
     </div>
   </form>`;
 }
+/* Đọc form: học phí sau khi tăng, phụ phí, lỗi nếu có */
+function invRead(f){
+  const v=n=>(f.elements[n]&&f.elements[n].value||'').trim(), base=Number(v('feePerSession'))||0, t=v('upType'), raw=v('upVal'), o={base,fee:base,extras:[],err:'',n:Number(v('sessions'))||0};
+  if(t){ if(t==='pct'){ const p=Number(raw.replace('%','').replace(',','.').trim()); if(!(p>0&&p<=300)) o.err='Phần trăm tăng chưa đúng, ví dụ 10'; else o.fee=Math.round(base*(1+p/100)/1000)*1000; } else { const a=moAmount(raw,true); if(a===null) o.err='Mức tăng chưa đúng, ví dụ 20k'; else o.fee=t==='amt'?base+a:a; } if(!o.err&&o.fee<=base) o.err='Mức mới phải cao hơn mức cũ'; }
+  f.querySelectorAll('.inv-x').forEach(r=>{ const n=r.querySelector('[name=exName]').value.trim(), a=r.querySelector('[name=exAmt]').value.trim(); if(!n&&!a) return; const x=moAmount(a,true); if(x===null){ o.err=o.err||`Số tiền của phụ phí ${n||'mới'} chưa đúng, ví dụ 50k`; return; } o.extras.push({name:n||'Phụ phí',amount:x}); });
+  o.ex=o.extras.reduce((n,x)=>n+x.amount,0); o.total=o.n*o.fee+o.ex; return o;
+}
+function invPreview(){
+  const f=document.getElementById('modalForm'), el=document.getElementById('invSum'); if(!f||!el) return; const o=invRead(f), t=f.elements.upType.value, st=studentById(f.elements.studentId.value||(f.elements.studentId[1]||{}).value), w=f.elements.upScope.value;
+  f.elements.upVal.hidden=!t; document.getElementById('invUpMore').hidden=!t; f.elements.upVal.placeholder=t==='pct'?'10':t==='to'?'170k':'20k'; f.elements.upVal.setAttribute('aria-label',t==='pct'?'Phần trăm tăng':t==='to'?'Mức mới mỗi buổi':'Tăng thêm mỗi buổi');
+  el.innerHTML=o.err?`<span>${escapeHtml(o.err)}</span>`:`<div><span>Học phí, ${o.n} buổi x ${fmtMoney(o.fee)}</span><b>${fmtMoney(o.n*o.fee)}</b></div>${o.fee>o.base?`<small>Tăng từ ${fmtMoney(o.base)} lên ${fmtMoney(o.fee)} mỗi buổi${w==='class'&&st&&classById(st.classId)?`, áp dụng cho cả lớp ${escapeHtml(classById(st.classId).name)}`:''}</small>`:''}${o.extras.map(x=>`<div><span>${escapeHtml(x.name)}</span><b>${fmtMoney(x.amount)}</b></div>`).join('')}<div class="t"><span>Tổng cộng</span><b>${fmtMoney(o.total)}</b></div>`;
+}
+function invEvent(e){
+  const f=document.getElementById('modalForm'); if(!f||!document.getElementById('invSum')) return;
+  if(e.type==='change'&&!f.dataset.inv&&['studentId','month'].includes(e.target.name)){ const id=f.querySelector('select[name=studentId]').value, st=studentById(id), m=f.elements.month.value; if(st&&m){ f.elements.feePerSession.value=feeFor(st,feeMonthDay(m))||f.elements.feePerSession.value; const n=attendedCount(id,m); if(n) f.elements.sessions.value=n; } }
+  if(e.type==='change'&&e.target.name==='upType'){ f.elements.upVal.value=''; invPreview(); if(e.target.value) f.elements.upVal.focus(); return; } invPreview();
+}
+function openInvoiceForm(x,presetId){
+  openModal(x?'Sửa phiếu học phí':'Tạo phiếu học phí',invoiceFormHtml(x,presetId),d=>{
+    const f=document.getElementById('modalForm'), o=invRead(f); if(o.err){ toast(o.err); return false; } const id=[].concat(d.studentId)[0], st=studentById(id), v=x||{id:uid()};
+    Object.assign(v,{studentId:id,month:d.month,sessions:o.n,feePerSession:o.fee,extra:o.ex,extras:o.extras,note:d.note||'',status:d.status||'unpaid'}); if(o.fee>o.base) v.feeBase=o.base; else delete v.feeBase;
+    if(!x) state.invoices.push(v); let msg=x?'Đã lưu thay đổi':'Đã tạo phiếu học phí';
+    if(o.fee>o.base&&d.upScope!=='one'&&st){ const c=classById(st.classId), from=d.month+'-01'; if(!c) msg+='. Học sinh chưa xếp lớp nên chỉ tăng trên phiếu này'; else if(d.upScope==='class'){ setClassFee(c,o.fee,from); msg+=`. Lớp ${c.name} lên ${fmtMoney(o.fee)} mỗi buổi từ ${fmtDateFull(from)}`; } else { st.feeOwn={classId:c.id,from,fee:o.fee}; msg+=`. ${st.name} lên ${fmtMoney(o.fee)} mỗi buổi`; } }
+    scheduleSave(); renderView(); toast(msg);
+  }); invPreview();
+}
 
 function invoicePreviewHtml(inv){
   const st = studentById(inv.studentId);
   const cl = st? classById(st.classId) : null;
-  const total = inv.sessions*inv.feePerSession + Number(inv.extra||0);
+  const total = invTotal(inv);
   const settings = state.settings;
   const mode = cl&&cl.mode==='online' ? 'online' : 'offline';
   const sessDates = cl ? state.sessions.filter(s=>s.classId===cl.id && monthKey(s.date)===inv.month).sort((a,b)=>a.date.localeCompare(b.date)) : [];
@@ -3641,7 +3687,7 @@ function invoicePreviewHtml(inv){
         <div class="fee-box">
           <div class="fee-box-title"><span class="ic">${feeIcon('cap',17)}</span>Thông tin học sinh</div>
           <div class="fee-row2"><span class="ic">${feeIcon('person',15)}</span><span class="k">Lớp</span><span class="v">${className}</span></div>
-          <div class="fee-row2"><span class="ic">${feeIcon('book',15)}</span><span class="k">Học phí</span><span class="v">${fmtMoney(inv.feePerSession)}/ buổi</span></div>
+          <div class="fee-row2"><span class="ic">${feeIcon('book',15)}</span><span class="k">Học phí</span><span class="v">${fmtMoney(inv.feePerSession)}/ buổi${inv.feeBase?`<small style="display:block;font-weight:600;">Trước đây ${fmtMoney(inv.feeBase)}</small>`:''}</span></div>
           <div class="fee-row2"><span class="ic">${feeIcon('coins',15)}</span><span class="k">Số buổi đã học</span><span class="v">${inv.sessions} buổi</span></div>
           ${sessDates.length?`<div class="fee-sessions">${sessDates.map((s,i)=>`<span>• Buổi ${i+1} (${s.date.slice(8,10)}/${s.date.slice(5,7)})</span>`).join('')}</div>`:''}
           <div class="fee-row2"><span class="ic">${feeIcon('wallet',15)}</span><span class="k">Tình trạng lớp</span><span class="v"><span class="fee-status-pill">${statusText}</span></span></div>
@@ -3652,7 +3698,7 @@ function invoicePreviewHtml(inv){
         <div class="fee-box fee-total-wrap">
           <div class="fee-box-title"><span class="ic">${feeIcon('wallet',17)}</span>Tổng học phí</div>
           <div class="amt">${fmtMoney(total)}</div>
-          ${inv.extra?`<div class="extra">(Phụ phí: ${fmtMoney(inv.extra)})</div>`:''}
+          ${inv.extra?`<div class="fee-lines"><div><span>${inv.sessions} buổi học</span><b>${fmtMoney(inv.sessions*inv.feePerSession)}</b></div>${invExtras(inv).map(x=>`<div><span>${escapeHtml(x.name)}</span><b>${fmtMoney(x.amount)}</b></div>`).join('')}</div>`:''}
           <div class="fee-qr">
             ${qrSrc?`<img src="${qrSrc}" alt="Mã QR chuyển khoản" crossorigin="anonymous">`:''}
             <div class="badges"><span class="vqr-badge">Viet<b>QR</b></span><span class="napas-badge">napas <em>247</em></span></div>
@@ -3687,8 +3733,9 @@ function invoicePreviewHtml(inv){
       <span class="fee-corner bl">${feeIcon('flower',30,38)}</span>
       <span class="fee-corner br">${feeIcon('squirrel',52)}</span>
     </div>
-    <div class="row gap8 no-print" style="margin-top:16px;justify-content:flex-end;">
+    <div class="row gap8 no-print" style="margin-top:16px;justify-content:flex-end;flex-wrap:wrap;">
       <button class="btn btn-secondary" data-action="modal-close">Đóng</button>
+      <button class="btn btn-secondary" data-action="inv-edit" data-id="${inv.id}">Sửa phiếu</button>${inv.month!==currentMonthKey()&&!state.invoices.some(y=>y.studentId===inv.studentId&&y.month===currentMonthKey())?`<button class="btn btn-secondary" data-action="inv-new" data-id="${inv.id}">Tạo phiếu tháng này</button>`:''}
       <button class="btn btn-secondary" data-action="export-invoice-image">Xuất ảnh</button>
       <button class="btn btn-primary" data-action="print-invoice">In / Xuất PDF</button>
     </div>
@@ -4042,6 +4089,7 @@ function attachDelegation(){
   document.getElementById('themeDots').addEventListener('click', e=>{ const b=e.target.closest('[data-theme-pick]'); if(b) setTheme(b.getAttribute('data-theme-pick')); });
   document.getElementById('modal-root').addEventListener('input', moneyInput);
   document.getElementById('modal-root').addEventListener('change', stuStatusChange);
+  ['input','change'].forEach(k=>document.getElementById('modal-root').addEventListener(k,invEvent));
   document.getElementById('modal-root').addEventListener('input', e=>{ const o=e.target.dataset&&e.target.dataset.out; if(o) document.getElementById(o).textContent=e.target.value+'/10'; });
   document.getElementById('modal-root').addEventListener('change', e=>{ if(e.target.id==='vFile' && e.target.files[0]) vPick(e.target.files[0]); });
   document.getElementById('subnav').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) navigate(b.getAttribute('data-view')); });
@@ -4115,9 +4163,12 @@ async function handleModalClick(e){
   if(action==='pf-copy'){ copyParentReport(id); return; }
   if(action==='pf-edit'){ closeModal(); runAction('edit-student',id); return; }
   if(action==='pf-fee'){ closeModal(); runAction('view-student-fee',id); return; }
+  if(action==='inv-xadd'){ document.getElementById('invX').insertAdjacentHTML('beforeend',invExRow({})); document.querySelector('#invX .inv-x:last-child input').focus(); return; }
+  if(action==='inv-xdel'){ t.closest('.inv-x').remove(); invPreview(); return; }
+  if(action==='inv-edit'||action==='inv-new'){ const x=state.invoices.find(y=>y.id===id); closeModal(); if(x) openInvoiceForm(action==='inv-edit'?x:null,action==='inv-new'?x.studentId:undefined); return; }
   if(action==='fill-att'){
     const form=document.getElementById('modalForm'), fd=new FormData(form), n=attendedCount(fd.get('studentId'),fd.get('month'));
-    if(!n) toast('Tháng này chưa có buổi nào được điểm danh cho học sinh này'); else { form.elements.sessions.value=n; toast(`Đã điền ${n} buổi có mặt`); }
+    if(!n) toast('Tháng này chưa có buổi nào được điểm danh cho học sinh này'); else { form.elements.sessions.value=n; toast(`Đã điền ${n} buổi có mặt`); invPreview(); }
     return;
   }
   if(action==='delete-session'){
@@ -4201,7 +4252,8 @@ async function handleContentClick(e){
     case 'edit-class': {
       const cl = classById(id); if(!cl) return;
       openModal('Sửa lớp học', classFormHtml(cl), (data)=>{
-        Object.assign(cl, {name:data.name, level:data.level, subject:data.subject, fee:Number(data.fee), schedule:data.schedule||'', color:data.color||cl.color, note:data.note||'', mode:data.mode==='online'?'online':'offline', courseSessions:data.courseSessions?Number(data.courseSessions):0});
+        if(Number(data.fee)!==Number(cl.fee)) setClassFee(cl,Number(data.fee),isoDate(new Date()));
+        Object.assign(cl, {name:data.name, level:data.level, subject:data.subject, schedule:data.schedule||'', color:data.color||cl.color, note:data.note||'', mode:data.mode==='online'?'online':'offline', courseSessions:data.courseSessions?Number(data.courseSessions):0});
         scheduleSave(); renderView(); toast('Đã lưu thay đổi');
       });
       break;
@@ -4297,19 +4349,17 @@ async function handleContentClick(e){
 
     /* tuition */
     case 'export-csv-invoices': {
-      const headers = ['Học sinh','Tháng','Số buổi','Học phí/buổi','Phụ phí','Tổng thu','Trạng thái','Ghi chú'];
+      const headers = ['Học sinh','Tháng','Số buổi','Học phí/buổi','Phụ phí','Chi tiết phụ phí','Tổng thu','Trạng thái','Ghi chú'];
       const rows = state.invoices.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(inv=>{
         const st = studentById(inv.studentId);
-        const total = inv.sessions*inv.feePerSession + Number(inv.extra||0);
-        return [st?st.name:'', monthLabel(inv.month), inv.sessions, inv.feePerSession, inv.extra||0, total, inv.status==='paid'?'Đã thu':'Chưa thu', inv.note||''];
+        const total = invTotal(inv);
+        return [st?st.name:'', monthLabel(inv.month), inv.sessions, inv.feePerSession, inv.extra||0, invExtras(inv).map(x=>x.name.replace(/^[=+\-@]/,"'$&")+': '+x.amount).join('; '), total, inv.status==='paid'?'Đã thu':'Chưa thu', inv.note||''];
       });
       exportCSV('nhat-ky-hoc-phi.csv', headers, rows);
       break;
     }
-    case 'open-add-invoice': openModal('Tạo phiếu học phí', invoiceFormHtml(null), (data)=>{
-        state.invoices.push({id:uid(), studentId:data.studentId, month:data.month, sessions:Number(data.sessions), feePerSession:Number(data.feePerSession), extra:Number(data.extra||0), note:data.note||'', status:data.status||'unpaid'});
-        scheduleSave(); renderView(); toast('Đã tạo phiếu học phí');
-      }); break;
+    case 'open-add-invoice': openInvoiceForm(null); break;
+    case 'edit-invoice': { const x=state.invoices.find(y=>y.id===id); if(x) openInvoiceForm(x); break; }
     case 'view-invoice': {
       const inv = state.invoices.find(x=>x.id===id); if(!inv) return;
       openModal('Phiếu học phí', invoicePreviewHtml(inv), null, true);
@@ -4323,10 +4373,7 @@ async function handleContentClick(e){
       if(inv){
         openModal('Phiếu học phí', invoicePreviewHtml(inv), null, true);
       } else {
-        openModal('Tạo phiếu học phí', invoiceFormHtml(null, id), (data)=>{
-          state.invoices.push({id:uid(), studentId:data.studentId, month:data.month, sessions:Number(data.sessions), feePerSession:Number(data.feePerSession), extra:Number(data.extra||0), note:data.note||'', status:data.status||'unpaid'});
-          scheduleSave(); renderView(); toast('Đã tạo phiếu học phí');
-        });
+        openInvoiceForm(null,id);
         toast('Học sinh chưa có phiếu học phí nào — hãy tạo phiếu đầu tiên');
       }
       break;
