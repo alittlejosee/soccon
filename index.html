@@ -835,6 +835,10 @@ textarea.c-in{resize:vertical;line-height:1.5;display:block;}
 small.late,p.late{color:var(--red)!important;font-weight:700;}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
+.cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
+.cl-otp{display:flex;gap:10px;}.cl-otp input{flex:1;min-width:0;}.cl-otp .btn{flex:none;white-space:nowrap;}@media(max-width:420px){.cl-otp{flex-wrap:wrap;}.cl-otp input{flex:1 1 100%;}.cl-otp .btn{flex:1;justify-content:center;}}
+.cl-or{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:13px;font-weight:700;color:var(--ink-soft);}.cl-or::before,.cl-or::after{content:'';flex:1;border-top:2px solid var(--line);}
+.cl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px;}.cl-links button{border:0;background:none;min-height:44px;padding:0 6px;font:inherit;font-size:14.5px;font-weight:700;color:var(--rule);text-decoration:underline;cursor:pointer;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -859,7 +863,7 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
     <div class="landing-section" id="loginSection" style="">
       <div class="auth-card" style="margin:0;">
         <div id="authBody"></div>
-        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 14</div>
+        <div style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;">Bản 20/12/2026, số 16</div>
       </div>
     </div>
     </div>
@@ -958,18 +962,18 @@ const SCHEMA_VERSION = 2; // tăng số này để tự động bỏ qua dữ li
 
 /* =========================================================
    SỔ TRỰC TUYẾN (Supabase)
-   Đăng nhập bằng Google. Lần đầu phải nhập mật mã do chủ sổ gửi. Mỗi người chỉ đọc được sổ của mình,
+   Đăng nhập bằng Google hoặc email và mật khẩu. Tạo tài khoản phải nhập mã OTP gửi về Gmail. Mỗi người chỉ đọc được sổ của mình,
    máy chủ tự chặn (xem file cai-dat-supabase.sql). Để trống 2 dòng dưới: sổ chỉ lưu trên máy.
    ========================================================= */
-const CLOUD_URL = '';
-const CLOUD_KEY = '';
+const CLOUD_URL = 'https://xzczcjjljzwivyncsgda.supabase.co';
+const CLOUD_KEY = 'sb_publishable_bOJRpnj1y2mmnVF5ENBxBA_s6WvLbKj'; // khoá công khai, được phép để trong mã
 const CLOUD_CFG_KEY = 'nk-cloud-config-v1', CLOUD_CACHE = 'nk-cloud-cache-v1';
 const CLOUD = (()=>{
   if(CLOUD_URL && CLOUD_KEY) return {url:CLOUD_URL, key:CLOUD_KEY, fixed:true};
   try{ const c=JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'null'); if(c&&c.url&&c.key) return c; }catch(e){}
   return null;
 })();
-let sbc=null, cloudUid='', cloudRev=0, cloudBase=null, cloudDirty=false, cloudBusy=false, cloudTimer=null, cloudNote='', cloudRole='', cloudInv=null, cloudCode=null;
+let sbc=null, cloudUid='', cloudRev=0, cloudBase=null, cloudDirty=false, cloudBusy=false, cloudTimer=null, cloudNote='', cloudRole='', cloudInv=null;
 
 const stableStr = v => Array.isArray(v) ? '['+v.map(stableStr).join()+']' : v&&typeof v==='object' ? '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join()+'}' : JSON.stringify(v===undefined?null:v);
 function hashOf(v){ const s=stableStr(v); let a=0xdeadbeef,b=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); } return (a>>>0).toString(36)+(b>>>0).toString(36); }
@@ -1025,37 +1029,53 @@ function cloudPersist(){ if(!cloudUid) return; cloudDirty=true; const ok=cloudCa
 const cloudMsgHtml=(msg,bad)=>`<div id="cloudMsg" role="status" class="${bad?'auth-error':''}" style="font-size:14px;line-height:1.5;margin-bottom:12px;${msg?'':'display:none;'}">${escapeHtml(msg||'')}</div>`;
 function cloudSay(t,b){ const m=document.getElementById('cloudMsg'); if(!m) return; m.textContent=t; m.className=b?'auth-error':''; m.style.display='block'; }
 function cloudScreen(html){ currentUser=null; document.getElementById('app').style.display='none'; document.getElementById('authScreen').style.display='block'; const b=document.getElementById('authBody'); b.innerHTML=html; return b; }
-function cloudShowLogin(msg,bad){
-  const body=cloudScreen(`<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Mở sổ của bạn</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;">Đăng nhập bằng Google. Lần đầu tạo tài khoản, bạn cần mật mã do chủ sổ gửi qua email.</p>${cloudMsgHtml(msg,bad)}<button type="button" id="cloudGoogle" class="btn btn-primary" style="width:100%;justify-content:center;">Đăng nhập bằng Google</button>`), btn=body.querySelector('#cloudGoogle');
-  if(!sbc){ btn.disabled=true; return; }
-  btn.addEventListener('click',async()=>{ btn.disabled=true; let err=null; try{ ({error:err}=await sbc.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})); }catch(x){ err=x; } if(err){ cloudSay('Chưa mở được đăng nhập Google. Kiểm tra mạng rồi thử lại.',true); btn.disabled=false; } });
-}
-function cloudShowCode(mail){
-  const body=cloudScreen(`<h2 style="margin:0 0 6px;font-size:25px;line-height:1.15;">Nhập mật mã</h2><p class="auth-hint" style="margin:0 0 14px;line-height:1.5;overflow-wrap:anywhere;">Bạn đang dùng <b>${escapeHtml(mail)}</b>. Nhập mật mã chủ sổ đã gửi vào hộp thư này để tạo tài khoản.</p><form id="cloudCodeForm"><div class="field"><label>Mật mã<input name="code" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" style="text-transform:uppercase;letter-spacing:.12em;"></label></div>${cloudMsgHtml()}<button class="btn btn-primary" style="width:100%;justify-content:center;">Tạo tài khoản</button></form><button type="button" id="cloudOther" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px;">Dùng tài khoản Google khác</button>`);
-  body.querySelector('#cloudOther').addEventListener('click',async()=>{ await sbc.auth.signOut({scope:'local'}); cloudUid=''; cloudShowLogin(); });
-  body.querySelector('form').addEventListener('submit',async e=>{
-    e.preventDefault(); const btn=e.target.querySelector('button'), code=new FormData(e.target).get('code'); btn.disabled=true; let v='';
-    try{ const {data,error}=await withTimeout(sbc.rpc('nhan_ma',{p_ma:code}),15000,'Kiểm tra mật mã'); if(error) throw error; v=data; }catch(x){ console.error(x); }
-    if(v==='ok') return location.reload();
-    btn.disabled=false; cloudSay({sai:'Mật mã chưa đúng. Nhập sai 5 lần sẽ bị khoá.',khoa:'Đã nhập sai 5 lần nên mật mã bị khoá. Hãy xin chủ sổ mật mã mới.',het_han:'Mật mã đã hết hạn. Hãy xin chủ sổ mật mã mới.',la:'Email này không còn trong danh sách mời.'}[v]||'Chưa kiểm tra được. Xem lại mạng rồi thử lại.',true);
+function cloudShowLogin(msg,bad,mode){
+  const M={up:['Tạo tài khoản','Gmail đăng ký','Nhập Gmail để nhận mã OTP','Tạo tài khoản'],reset:['Đặt lại mật khẩu','Gmail đã đăng ký','Nhập Gmail để nhận mã OTP','Đặt lại mật khẩu']}[mode], star='<span style="color:var(--red);" aria-hidden="true"> *</span>';
+  const pw=(l,n,ph,ac)=>`<div class="field"><label for="cl_${n}">${l}${star}</label><div class="cl-pw"><input id="cl_${n}" type="password" name="${n}" required ${M?'minlength="6"':''} placeholder="${ph}" autocomplete="${ac}"><button type="button" class="cl-eye" data-eye="cl_${n}" aria-label="Hiện mật khẩu" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div></div>`;
+  const body=cloudScreen(`<h2 style="margin:0 0 14px;font-size:25px;line-height:1.15;">${M?M[0]:'Mở sổ của bạn'}</h2><form id="cloudForm">
+  <div class="field"><label for="cl_email">${M?M[1]:'Email'}${star}</label><input id="cl_email" type="email" name="email" required autocomplete="email" placeholder="${M?M[2]:'ban@gmail.com'}"></div>
+  ${pw(M?(mode==='reset'?'Mật khẩu mới':'Mật khẩu'):'Mật khẩu','password',M?'Ít nhất 6 ký tự':'Nhập mật khẩu',M?'new-password':'current-password')}
+  ${M?pw('Nhập lại mật khẩu','password2','Nhập lại mật khẩu','new-password')+`<div class="field"><label for="cl_otp">Mã xác thực OTP gửi về Gmail${star}</label><div class="cl-otp"><input id="cl_otp" name="otp" required inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Nhập mã trong thư"><button type="button" id="cloudOtp" class="btn btn-secondary">Gửi mã OTP</button></div></div>`:''}
+  ${cloudMsgHtml(msg,bad)}<button id="cloudGo" class="btn btn-primary" style="width:100%;justify-content:center;">${M?M[3]:'Đăng nhập'}</button></form>
+  ${mode==='reset'?'':`<div class="cl-or"><span>HOẶC</span></div><button type="button" id="cloudGoogle" class="btn btn-secondary" style="width:100%;justify-content:center;">${M?'Tạo tài khoản':'Đăng nhập'} bằng Google</button>`}
+  <div class="cl-links">${M?'<button type="button" data-mode="">Đã có tài khoản? Đăng nhập</button>':'<button type="button" data-mode="up">Tạo tài khoản mới</button><button type="button" data-mode="reset">Quên mật khẩu?</button>'}</div>`);
+  if(!sbc){ body.querySelectorAll('button,input').forEach(x=>x.disabled=true); return; }
+  const F=body.querySelector('#cloudForm'), go=body.querySelector('#cloudGo'), mailOf=()=>F.elements.email.value.trim().toLowerCase(); let verified='';
+  body.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{ const m=mailOf(); cloudShowLogin('',false,b.dataset.mode); document.getElementById('cl_email').value=m; }));
+  body.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{ const x=document.getElementById(b.dataset.eye), on=x.type==='password'; x.type=on?'text':'password'; b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',on?'Ẩn mật khẩu':'Hiện mật khẩu'); }));
+  const g=body.querySelector('#cloudGoogle');
+  if(g) g.addEventListener('click',async()=>{ g.disabled=true; let err=null; try{ ({error:err}=await sbc.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})); }catch(x){ err=x; } if(err){ cloudSay('Chưa mở được đăng nhập Google. Kiểm tra mạng rồi thử lại.',true); g.disabled=false; } });
+  const why=(err,d)=>{ console.error(err); const t=String(err.message||'')+' '+String(err.code||''); return err.status===429||/rate.?limit|security purposes/i.test(t)?'Đã thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.':/not.authorized|sending/i.test(t)?'Web chưa gửi được thư. Chủ sổ cần cài phần gửi thư (SMTP) trong Supabase.':/database error/i.test(t)?'Không tạo được tài khoản. Sổ đang tạm đóng đăng ký hoặc email này bị khoá.':/signups? not allowed|user.not.found|otp_disabled/i.test(t)?'Email này chưa có tài khoản.':d; };
+  const otp=body.querySelector('#cloudOtp');
+  if(otp) otp.addEventListener('click',async()=>{
+    const email=mailOf(); if(!/^[a-z0-9.]+@gmail\.com$/.test(email)) return cloudSay('Hãy nhập đúng địa chỉ Gmail, dạng ban@gmail.com.',true);
+    otp.disabled=true; cloudSay('Đang gửi mã…'); let err=null; try{ ({error:err}=await withTimeout(sbc.auth.signInWithOtp({email,options:{shouldCreateUser:mode==='up',emailRedirectTo:location.origin+location.pathname}}),25000,'Gửi mã')); }catch(x){ err=x; }
+    if(err){ otp.disabled=false; return cloudSay(why(err,'Chưa gửi được mã. Kiểm tra mạng rồi thử lại.'),true); }
+    verified=''; cloudSay(`Đã gửi mã tới ${email}. Không thấy thư thì xem mục Spam.`); F.elements.otp.focus(); let n=60; const tick=()=>{ if(!otp.isConnected) return; if(n<=0){ otp.disabled=false; otp.textContent='Gửi lại mã'; return; } otp.textContent=`Gửi lại sau ${n--}s`; setTimeout(tick,1000); }; tick();
+  });
+  F.addEventListener('submit',async e=>{
+    e.preventDefault(); const email=mailOf(), password=F.elements.password.value; let err=null, data=null;
+    const stop=t=>{ go.disabled=false; cloudSay(t,true); };
+    if(!M){
+      go.disabled=true; cloudSay('Đang đăng nhập…'); try{ ({data,error:err}=await withTimeout(sbc.auth.signInWithPassword({email,password}),20000,'Đăng nhập')); }catch(x){ err=x; }
+      if(!err&&data&&data.session) return location.reload();
+      return stop(err&&/invalid.*credentials|not.confirmed/i.test(err.message+' '+err.code)?'Email hoặc mật khẩu chưa đúng. Nếu bạn từng dùng Google, hãy bấm Đăng nhập bằng Google.':why(err||{},'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'));
+    }
+    if(password!==F.elements.password2.value) return cloudSay('Hai ô mật khẩu chưa giống nhau.',true);
+    const token=F.elements.otp.value.replace(/\D/g,''); if(token.length<6) return cloudSay('Hãy nhập đủ mã OTP trong thư.',true);
+    go.disabled=true; cloudSay('Đang kiểm tra mã…');
+    if(verified!==email){ try{ ({data,error:err}=await withTimeout(sbc.auth.verifyOtp({email,token,type:'email'}),20000,'Kiểm tra mã')); }catch(x){ err=x; } if(err||!data||!data.session) return stop(err&&/expired|invalid/i.test(err.message+' '+err.code)?'Mã OTP chưa đúng hoặc đã hết hạn. Hãy bấm gửi lại mã.':why(err||{},'Chưa kiểm tra được mã. Xem lại mạng rồi thử lại.')); verified=email; }
+    err=null; try{ ({error:err}=await withTimeout(sbc.auth.updateUser({password}),20000,'Đặt mật khẩu')); }catch(x){ err=x; }
+    if(err&&!/same_password|should be different/i.test(err.message+' '+err.code)) return stop(/weak|should/i.test(err.message+' '+err.code)?'Mã OTP đúng, nhưng mật khẩu còn yếu. Hãy đặt mật khẩu khác rồi bấm lại.':why(err,'Mã OTP đúng, nhưng chưa lưu được mật khẩu. Hãy bấm lại.'));
+    location.reload();
   });
 }
-/* Chủ sổ: mời người mới */
-async function cloudInvLoad(){ if(cloudRole!=='chu') return; try{ const {data,error}=await withTimeout(sbc.rpc('ds_moi'),12000,'Tải danh sách'); if(error) throw error; cloudInv=data; }catch(e){ console.error(e); cloudInv=cloudInv||false; } if(currentView==='settings') renderView(); }
-async function cloudInvNew(email){
-  email=String(email||'').trim().toLowerCase();
-  try{ const {data,error}=await withTimeout(sbc.rpc('tao_ma',{p_email:email}),15000,'Tạo mật mã'); if(error) throw error; cloudCode={email,code:data}; toast('Đã tạo mật mã'); await cloudInvLoad(); }
-  catch(e){ console.error(e); const t=String(e.message||''); toast(/da co tai khoan/.test(t)?'Email này đã có tài khoản rồi':/chua dung/.test(t)?'Email chưa đúng':'Chưa tạo được mật mã. Kiểm tra mạng rồi thử lại.'); }
-}
-function cloudMailText(){ return `Chào bạn,\n\nMình mời bạn dùng Sổ tay nhỏ của Sóc.\n\n1. Mở ${location.origin+location.pathname}\n2. Bấm Đăng nhập bằng Google, chọn đúng tài khoản ${cloudCode.email}\n3. Nhập mật mã: ${cloudCode.code}\n\nMật mã dùng được một lần, trong 7 ngày. Bạn đừng chuyển cho người khác nhé.`; }
+/* Chủ sổ: xem ai đã đăng ký, khoá, tạm đóng đăng ký */
+async function cloudInvLoad(){ if(cloudRole!=='chu') return; try{ const {data,error}=await withTimeout(sbc.rpc('ds_nguoi_dung'),12000,'Tải danh sách'); if(error) throw error; cloudInv=data; }catch(e){ console.error(e); cloudInv=cloudInv||false; } if(currentView==='settings') renderView(); }
 function cloudInvPanel(){
-  if(cloudRole!=='chu') return '';
-  const T={duoc:'Đã tạo tài khoản',cho:'Chờ nhập mật mã',het_han:'Mật mã hết hạn',khoa:'Bị khoá vì nhập sai 5 lần'}, c=cloudCode;
-  const url=c?'https://mail.google.com/mail/?'+new URLSearchParams({authuser:currentUser.username,view:'cm',fs:'1',to:c.email,su:'Mật mã mở Sổ tay nhỏ của Sóc',body:cloudMailText()}):'';
-  return `<div class="panel panel-pad mb24" id="cloudInvBox" style="max-width:560px;margin-top:16px;"><div class="panel-title">Mời người mới</div><p class="panel-sub">Người mới cần mật mã của bạn mới tạo được tài khoản. Mỗi người có một cuốn sổ riêng, không xem được sổ của bạn.</p>
-  <form id="cloudInvForm" class="c-stack"><label class="c-lb">Gmail của người được mời<input class="c-in" type="email" name="email" required autocomplete="off"></label><div><button class="btn btn-primary">Tạo mật mã</button></div></form>
-  ${c?`<div style="margin:16px 0;padding:16px;border-radius:16px;background:var(--a-life-bg,rgba(60,120,210,.08));"><p style="margin:0;overflow-wrap:anywhere;">Mật mã cho <b>${escapeHtml(c.email)}</b></p><p id="cloudCodeTxt" style="margin:6px 0 12px;font-size:26px;font-weight:800;letter-spacing:.1em;">${escapeHtml(c.code)}</p><div class="c-act" style="justify-content:flex-start;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${escapeHtml(url)}">Soạn thư trong Gmail</a><button class="btn btn-secondary btn-sm" data-action="n-copy">Chép lời mời</button></div><p class="panel-sub" style="margin:10px 0 0;">Mật mã chỉ hiện lúc này. Thư chưa gửi cho tới khi bạn bấm Gửi trong Gmail.</p></div>`:''}
-  ${cloudInv===null?'<p class="panel-sub">Đang tải danh sách…</p>':cloudInv===false?'<p class="panel-sub">Chưa tải được danh sách mời. Hãy tải lại trang.</p>':cloudInv.map(x=>`<div class="c-item"><div style="min-width:0;"><b style="overflow-wrap:anywhere;">${escapeHtml(x.email)}</b><p>${x.chu?'Chủ sổ':T[x.tt]}</p></div>${x.chu?'':`<div class="c-act">${x.tt==='duoc'?'':`<button class="btn btn-secondary btn-sm" data-action="n-recode" data-id="${escapeHtml(x.email)}">Mật mã mới</button>`}<button class="btn btn-danger btn-sm" data-action="n-uninv" data-id="${escapeHtml(x.email)}">Thu lại</button></div>`}</div>`).join('')}</div>`;
+  if(cloudRole!=='chu') return ''; const v=cloudInv;
+  return `<div class="panel panel-pad mb24" id="cloudInvBox" style="max-width:560px;margin-top:16px;"><div class="panel-title">Người dùng</div><p class="panel-sub">Mỗi người có một cuốn sổ riêng. Họ không xem được sổ của bạn, và trang này cũng không hiện sổ của họ.</p>
+  ${v===null?'<p class="panel-sub">Đang tải danh sách…</p>':!v?'<p class="panel-sub">Chưa tải được danh sách. Hãy tải lại trang.</p>':`<div class="c-item"><div><b>Đăng ký mới: ${v.mo?'đang mở':'đang đóng'}</b><p>${v.mo?'Ai có Gmail thật cũng tạo được tài khoản.':'Không ai tạo thêm được tài khoản. Người cũ vẫn vào bình thường.'}</p></div><div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-reg">${v.mo?'Tạm đóng':'Mở lại'}</button></div></div>`+v.ds.map(x=>`<div class="c-item"><div style="min-width:0;"><b style="overflow-wrap:anywhere;">${escapeHtml(x.email)}</b><p>${x.chu?'Chủ sổ':x.khoa?'Đang bị khoá':'Đang dùng'}</p></div>${x.chu?'':`<div class="c-act"><button class="btn ${x.khoa?'btn-secondary':'btn-danger'} btn-sm" data-action="${x.khoa?'n-unlock':'n-lock'}" data-id="${escapeHtml(x.email)}">${x.khoa?'Mở khoá':'Khoá'}</button></div>`}</div>`).join('')}</div>`;
 }
 const cloudHasData = s => !!s&&DATA_KEYS.some(k=>Array.isArray(s[k])&&s[k].length);
 async function cloudInit(){
@@ -1066,14 +1086,13 @@ async function cloudInit(){
   sbc=window.supabase.createClient(CLOUD.url,CLOUD.key);
   const {data}=await sbc.auth.getSession(), ses=data&&data.session;
   if(/access_token|error/.test(location.hash+location.search)) history.replaceState(null,'',location.pathname);
-  if(!ses) return cloudShowLogin(bad?'Chưa vào được. Tài khoản Google này chưa được mời, hoặc bạn đã huỷ đăng nhập. Hãy xin chủ sổ mời đúng địa chỉ Gmail của bạn.':'',bad);
+  if(!ses) return cloudShowLogin(bad?'Chưa vào được. Bạn đã huỷ đăng nhập, link đã hết hạn, hoặc sổ đang tạm đóng đăng ký.':'',bad);
   const mail=ses.user.email; cloudUid=ses.user.id; let cache=null; try{ cache=JSON.parse(localStorage.getItem(CLOUD_CACHE)||'null'); }catch(e){} if(cache&&cache.uid!==cloudUid) cache=null;
   const enter=()=>{ currentUser={id:cloudUid,name:state.settings.displayName||state.settings.teacherName||mail.split('@')[0],username:mail}; enterApp(); cloudStatus(cloudNote||'Đã lưu trực tuyến'); };
   if(cache){ cloudRev=cache.rev; cloudBase=cache.base; cloudDirty=cache.dirty; cloudApply(cache.data); cloudNote='Đang tải bản mới…'; enter(); }
   try{
     const {data:ok,error}=await withTimeout(sbc.rpc('trang_thai'),12000,'Kiểm tra quyền'); if(error) throw error;
-    if(ok==='can_ma'){ try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} cloudUid=''; return cloudShowCode(mail); }
-    cloudRole=ok; if(ok!=='chu'&&ok!=='duoc'){ await sbc.auth.signOut({scope:'local'}); cloudUid=''; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} return cloudShowLogin(`Email ${mail} chưa được mời vào sổ.`,true); }
+    cloudRole=ok; if(ok!=='chu'&&ok!=='duoc'){ await sbc.auth.signOut({scope:'local'}); cloudUid=''; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){} return cloudShowLogin(`Tài khoản ${mail} không mở được sổ. Hãy liên hệ chủ sổ.`,true); }
     const row=await cloudFetch(); flushPending();
     if(row){ if(row.rev!==cloudRev) cloudTake(row); }
     else if(!cache){
@@ -1091,26 +1110,27 @@ async function cloudInit(){
 }
 async function cloudLogout(){
   flushPending(); if(cloudDirty&&!(await cloudPush())&&!await ask('Có thay đổi chưa lưu lên mạng. Đăng xuất sẽ mất phần đó. Vẫn đăng xuất?')) return;
-  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudRole=''; cloudInv=null; cloudCode=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
+  clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudRole=''; cloudInv=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
   await sbc.auth.signOut({scope:'local'}); nkDrafts={}; nkKeep(); state=seedData(); cloudShowLogin('Đã đăng xuất. Bản sao trên máy này đã được xoá.');
 }
 function cloudPanel(){
   const box=x=>`<div class="panel panel-pad mb24" style="max-width:560px;margin-top:16px;"><div class="panel-title">Sổ trực tuyến</div>${x}</div>`, p=t=>`<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);">${t}</p>`;
   if(CLOUD){ let old=false; try{ old=!!localStorage.getItem(STORAGE_KEY); }catch(e){}
-    return box(p(`Đang đăng nhập bằng <b>${escapeHtml(currentUser.username)}</b>. Mọi máy đăng nhập tài khoản Google này thấy chung một cuốn sổ.`)+`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-name">Đổi tên hiển thị</button>${old?'<button class="btn btn-danger btn-sm" data-action="n-old">Xoá bản cũ trên máy này</button>':''}${CLOUD.fixed?'':'<button class="btn btn-danger btn-sm" data-action="n-off">Ngắt kết nối</button>'}</div>`)+cloudInvPanel(); }
+    return box(p(`Đang đăng nhập bằng <b>${escapeHtml(currentUser.username)}</b>. Mọi máy đăng nhập tài khoản này thấy chung một cuốn sổ.`)+`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-name">Đổi tên hiển thị</button><button class="btn btn-secondary btn-sm" data-action="n-pass">Đặt mật khẩu</button>${old?'<button class="btn btn-danger btn-sm" data-action="n-old">Xoá bản cũ trên máy này</button>':''}${CLOUD.fixed?'':'<button class="btn btn-danger btn-sm" data-action="n-off">Ngắt kết nối</button>'}</div>`)+cloudInvPanel(); }
   return box(p('Sổ đang chỉ lưu trên máy này. Kết nối Supabase để đăng nhập bằng Google và thấy chung một cuốn sổ trên điện thoại và máy tính. Cần chạy file cai-dat-supabase.sql trước.')+`<form id="cloudCfg" class="c-stack"><label class="c-lb">Project URL<input class="c-in" name="url" required placeholder="https://abcd.supabase.co" autocomplete="off"></label><label class="c-lb">Publishable key<input class="c-in" name="key" required placeholder="sb_publishable_..." autocomplete="off"></label><div><button class="btn btn-primary">Kết nối</button></div></form>`);
 }
 function cloudKeyBad(k){ if(/^sb_publishable_\w+/.test(k)) return ''; if(/^sb_secret_/.test(k)) return 'Đây là khoá bí mật, tuyệt đối không dán vào web. Hãy dùng khoá bắt đầu bằng sb_publishable_.'; try{ const r=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role; return r==='anon'?'':'Đây là khoá bí mật, tuyệt đối không dán vào web.'; }catch(e){ return 'Khoá chưa đúng. Khoá cần bắt đầu bằng sb_publishable_.'; } }
 async function cloudSubmit(e){
-  if(e.target.id==='cloudInvForm'){ e.preventDefault(); const b=e.target.querySelector('button'); b.disabled=true; await cloudInvNew(new FormData(e.target).get('email')); b.disabled=false; return; }
   if(e.target.id!=='cloudCfg') return; e.preventDefault(); const d=new FormData(e.target), url=d.get('url').trim().replace(/\/+$/,''), key=d.get('key').trim();
   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) return toast('Project URL cần có dạng https://abcd.supabase.co'); const b=cloudKeyBad(key); if(b) return toast(b);
   clearTimeout(saveTimer); await persist(); localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,key})); location.reload();
 }
 async function cloudAction(a,id){
-  if(a==='n-copy'&&cloudCode){ try{ await navigator.clipboard.writeText(cloudMailText()); toast('Đã chép lời mời'); }catch(e){ toast('Máy không cho chép. Hãy bôi đen mật mã rồi chép tay.'); } }
-  if(a==='n-recode'&&await ask('Tạo mật mã mới cho '+id+'?\nMật mã cũ sẽ không dùng được nữa.',{yes:'Tạo mới'})) await cloudInvNew(id);
-  if(a==='n-uninv'&&await ask('Thu lại quyền của '+id+'?\nNgười này sẽ không mở được sổ trực tuyến nữa. Dữ liệu của họ chưa bị xoá.')){ const {error}=await sbc.rpc('xoa_moi',{p_email:id}); if(cloudCode&&cloudCode.email===id) cloudCode=null; toast(error?'Chưa thu lại được. Thử lại sau.':'Đã thu lại quyền'); await cloudInvLoad(); }
+  if(a==='n-pass') openModal('Đặt mật khẩu',`<form id="modalForm"><p class="panel-sub" style="margin-top:0;">Để đăng nhập bằng email ${escapeHtml(currentUser.username)} mà không cần Google. Bạn vẫn dùng Google được như cũ.</p><div class="field"><label>Mật khẩu mới, ít nhất 6 ký tự<input type="password" name="password" required minlength="6" autocomplete="new-password"></label></div><div class="modal-foot" style="padding:0;"><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ sbc.auth.updateUser({password:d.password}).then(({error})=>{ if(error) console.error(error); const t=error?error.message+' '+error.code:''; toast(!error?'Đã đặt mật khẩu':/weak|should/i.test(t)?'Mật khẩu còn yếu, chưa đổi. Hãy đặt dài hơn.':/different|same/i.test(t)?'Mật khẩu này đang dùng rồi':/reauth/i.test(t)?'Hãy đăng xuất, đăng nhập lại rồi đặt mật khẩu':'Chưa đặt được mật khẩu. Thử lại sau.'); }); });
+  const call=async(f,p,ok)=>{ let er=null; try{ ({error:er}=await withTimeout(sbc.rpc(f,p),15000,'Lưu')); }catch(x){ er=x; } if(er) console.error(er); toast(er?'Chưa lưu được. Thử lại sau.':ok); await cloudInvLoad(); };
+  if(a==='n-reg'&&cloudInv){ const mo=!cloudInv.mo; if(await ask(mo?'Cho phép người mới tự tạo tài khoản?':'Tạm đóng đăng ký? Người đã có tài khoản vẫn dùng bình thường.',{yes:mo?'Mở lại':'Tạm đóng'})) await call('dat_dang_ky',{p_mo:mo},mo?'Đã mở đăng ký':'Đã đóng đăng ký'); }
+  if(a==='n-lock'&&await ask('Khoá '+id+'?\nNgười này sẽ không mở được sổ trực tuyến nữa. Dữ liệu của họ chưa bị xoá.',{yes:'Khoá'})) await call('khoa_nguoi',{p_email:id,p_khoa:true},'Đã khoá');
+  if(a==='n-unlock') await call('khoa_nguoi',{p_email:id,p_khoa:false},'Đã mở khoá');
   if(a==='n-name') openModal('Tên hiển thị',`<form id="modalForm"><div class="field"><label>Tên<input name="name" required maxlength="60" value="${escapeHtml(currentUser.name)}"></label></div><div class="modal-foot" style="padding:0;"><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ if(!d.name.trim()) return false; state.settings.displayName=currentUser.name=d.name.trim(); scheduleSave(); renderSidebar(); });
   if(a==='n-old'){ if(cloudDirty||!cloudRev) return toast('Hãy đợi sổ lưu lên mạng xong đã'); if(await ask('Xoá bản cũ trên máy này, gồm cả mật khẩu cũ? Sổ trực tuyến không bị ảnh hưởng.')){ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(SESSION_KEY); renderView(); toast('Đã xoá bản cũ trên máy'); } }
   if(a==='n-off'&&await ask('Ngắt kết nối trên máy này? Sổ trực tuyến vẫn còn, máy này quay về bản lưu riêng.')) (async()=>{ flushPending(); if(!(await cloudPush())) return toast('Chưa lưu được lên mạng nên chưa ngắt kết nối'); localStorage.removeItem(CLOUD_CFG_KEY); localStorage.removeItem(CLOUD_CACHE); await sbc.auth.signOut({scope:'local'}); location.reload(); })();
