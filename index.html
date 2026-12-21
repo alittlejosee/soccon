@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<!-- Sóc, bản 20/12/2026, số 30 -->
+<!-- Sóc, bản 20/12/2026, số 31 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sổ tay nhỏ của Sóc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -905,6 +905,25 @@ small.late,p.late{color:var(--red)!important;font-weight:700;}
 .rd{margin-bottom:14px;}.rd h5{font-size:14.5px;color:var(--ink-soft);padding:5px 12px;border-radius:10px;background:var(--panel-2);}.rl{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 4px;border-bottom:1px solid var(--line);}.rl:last-child{border-bottom:0;}.rl time{font-weight:700;color:var(--ink-soft);font-size:14.5px;}.rl small{display:block;color:var(--ink-soft);font-size:14.5px;overflow-wrap:anywhere;}
 .rq{border:2px solid var(--a-health);border-radius:18px;padding:10px 16px;}.rg li{overflow-wrap:anywhere;white-space:pre-line;}
 .mo-fxr .btn{align-self:flex-start;margin-top:6px;}.mo-fxr[hidden]{display:none!important;}.amt .mo-vnd{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);}.mo-fxs{margin:-6px 0 16px;font-size:14.5px;color:var(--ink-soft);line-height:1.5;}
+/* Điện thoại: khung nhập hiện như tấm trượt từ dưới lên, nút Lưu luôn nằm sẵn ở đáy */
+body:has(#modal-root.open){overflow:hidden;}
+@media (max-width:760px){
+  #modal-root .modal-box,#modal-root .modal-box.wide{position:absolute;left:0;right:0;bottom:0;width:100%;max-width:none;margin:0;max-height:92vh;max-height:calc(100dvh - 18px);border-radius:24px 24px 0 0;border-width:3px 0 0;overscroll-behavior:contain;display:flex;flex-direction:column;overflow:hidden;}
+  #modal-root .modal-head{flex:none;position:static;padding:10px 10px 10px 18px;border-radius:24px 24px 0 0;}
+  #modal-root .modal-head h3{font-size:19px;line-height:1.25;}
+  #modal-root .close-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+  #modal-root .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 0;}
+  #modal-root .modal-body>form>:last-child:not(.modal-foot),#modal-root .modal-body>:last-child:not(form){margin-bottom:16px;}
+  #modal-root .modal-body .modal-foot{position:sticky;bottom:0;z-index:3;background:var(--panel);margin:14px -16px 0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;border-top:1px solid var(--line-soft);flex-wrap:nowrap;box-shadow:0 -6px 14px rgba(0,0,0,.05);}
+  #modal-root .modal-foot .btn{min-height:46px;padding-left:14px;padding-right:14px;}
+  #modal-root .field{margin-bottom:12px;}
+  #modal-root .field label{font-size:14px;}
+  #modal-root .field input,#modal-root .field select,#modal-root .field textarea,#modal-root .c-in{font-size:16px!important;padding:10px 12px;min-height:46px;}
+  #modal-root .field textarea,#modal-root textarea.c-in{min-height:76px;}
+  #modal-root .field input[type=date],#modal-root .field input[type=time],#modal-root .field input[type=month],#modal-root .c-in[type=date],#modal-root .c-in[type=time]{min-width:0;width:100%;}
+  #modal-root .c-stack{gap:12px;}
+}
+@media (min-width:380px) and (max-width:760px){#modal-root .field-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
 .cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
