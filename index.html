@@ -1766,6 +1766,14 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 /* Chữ trong mọi nút luôn nằm giữa */
 .btn,button.tf-b,button.tf-chip,.hset,.pk-done,.pk-ed,.fold-btn{justify-content:center;text-align:center;}
 .btn{display:inline-flex;align-items:center;gap:6px;}
+
+.jg{align-items:stretch!important;}
+.jg-o{--jgb:#C9D3E0;--jgc:#33415C;--jgt:#E8EDF4;}
+.jg-o .jg-all{align-self:auto!important;background:#F7F9FC!important;border:2px solid #C9D3E0!important;box-shadow:none!important;}
+.jg-o .jg-all[aria-pressed=true]{background:#E8EDF4!important;border-color:#33415C!important;box-shadow:0 2px 0 #33415C!important;}
+.jg-add{align-self:center!important;}
+.jg-l{white-space:nowrap;}
+.jg-sec{flex-shrink:0;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -2572,7 +2580,7 @@ const jgTeachNav=()=>NAV.filter(n=>(AREA_OF[n.key]||'teach')==='teach'&&!['work'
 function jgBar(){
   if(currentArea!=='teach') return ''; const g=jgNow(), it=(k,l,sub,cls,extra)=>`<button class="jg-b ${cls}" data-action="jb-go" data-g="${k}" aria-pressed="${g===k}"${extra||''}><b>${l}</b>${sub?`<small>${sub}</small>`:''}</button>`;
   const F=state.jobs.filter(j=>j.kind==='full'), P=state.jobs.filter(j=>j.kind==='part'), p=jbCenterProg(isoDate(new Date()));
-  return `<nav class="jg" aria-label="Chọn công việc">${it('all','Tổng quan','tất cả công việc','jg-all')}
+  return `<nav class="jg" aria-label="Chọn công việc"><div class="jg-sec jg-o"><span class="jg-l">TẤT CẢ · tổng quan</span><div>${it('all','Tổng quan','tất cả công việc','jg-all')}</div></div>
   <div class="jg-sec jg-f"><span class="jg-l">FULL TIME · cố định</span><div>${it('center','Trợ lý trung tâm',p[1]?`hôm nay ${p[0]}/${p[1]} việc`:'','')}${F.map(j=>it('job:'+j.id,escapeHtml(j.name),'','')).join('')}</div></div>
   <div class="jg-sec jg-p"><span class="jg-l">PART TIME · phụ</span><div>${it('teach','Dạy học',(()=>{ const n=state.sessions.filter(s=>s.date===isoDate(new Date())).length; return n?`hôm nay ${n} buổi`:'lớp, lịch, học phí'; })(),'')}${P.map(j=>it('job:'+j.id,escapeHtml(j.name),'','')).join('')}</div></div>
   <button class="jg-add" data-action="jb-add" data-kind="part" aria-label="Thêm công việc">+</button></nav>${g==='teach'?`<div class="jg-subs" role="group" aria-label="Mục của Dạy học">${jgTeachNav().map(n=>`<button data-action="nav" data-view="${n.key}" class="${n.key===currentView?'active':''}">${n.key==='overview'?'Tổng quan':n.label}</button>`).join('')}</div>`:''}`;
