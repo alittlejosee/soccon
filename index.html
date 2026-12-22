@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<!-- Sóc, bản 20/12/2026, số 58 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sổ tay nhỏ của Sóc, bản dùng thử</title>
-<meta name="claude:search" content="Bản dùng thử của một cuốn sổ cá nhân bằng tiếng Việt, màu xanh trời với hình con sóc. Người xem bấm thử các mục Hôm nay, Nhật ký, Work Log, Sinh hoạt, Sức khoẻ, Chi tiêu, Cá nhân và Dạy với dữ liệu mẫu. Còn gọi là sổ tay, nhật ký cá nhân, quản lý lớp học.">
+<title>Sổ tay nhỏ của Sóc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
   --paper:#F2F7FC;
@@ -1272,7 +1272,6 @@ body:has(#modal-root.open){overflow:hidden;}
 .inv-s{border:2px solid var(--line);border-radius:16px;padding:10px 14px 14px;margin:0 0 14px;min-width:0;}.inv-s legend{font-weight:700;font-size:14px;padding:0 6px;}.inv-up{display:flex;gap:10px;flex-wrap:wrap;}.inv-up>*{flex:1 1 150px;min-width:0;}.inv-l{display:block;margin-top:10px;font-size:14px;}.inv-l select{width:100%;margin-top:5px;}
 .inv-x{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;margin-bottom:9px;align-items:center;}.inv-sum{background:var(--panel-2);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:15px;line-height:1.5;}.inv-sum>div{display:flex;justify-content:space-between;gap:12px;}.inv-sum span{overflow-wrap:anywhere;min-width:0;}.inv-sum b{white-space:nowrap;}.inv-sum small{display:block;color:var(--ink-soft);font-size:13.5px;}.inv-sum .t{border-top:2px dotted var(--line);margin-top:7px;padding-top:7px;font-size:18px;font-weight:700;}
 .fee-lines{margin:4px 0 12px;text-align:left;font-size:12.5px;line-height:1.6;}.fee-lines>div{display:flex;justify-content:space-between;gap:10px;}.fee-lines b{white-space:nowrap;}
-#demoBar{margin:14px 32px 0;border-radius:18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;background:#FFE7A8;color:#4B3500;padding:9px 16px;font-size:14.5px;line-height:1.4;}#demoBar button{border:2px solid #4B3500;background:none;color:#4B3500;border-radius:99px;font:inherit;font-weight:700;padding:5px 14px;min-height:36px;cursor:pointer;}@media (max-width:760px){#demoBar{margin:10px 14px 0;justify-content:space-between;}}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -1339,7 +1338,6 @@ body:has(#modal-root.open){overflow:hidden;}
   <nav id="tabbar" class="no-print" aria-label="Mở nhanh"></nav>
 
   <main id="main">
-  <div id="demoBar" class="no-print"><span><b>Bản dùng thử.</b> Số liệu là mẫu. Bấm, sửa, xoá thoải mái.</span><button type="button" id="demoReset">Làm lại từ đầu</button></div>
     <div id="topbar">
       <div class="row gap10">
         <button id="hamburgerBtn" class="icon-btn" aria-label="Mở menu" style="display:none;">
@@ -1400,8 +1398,8 @@ const SCHEMA_VERSION = 2; // tăng số này để tự động bỏ qua dữ li
    Đăng nhập bằng Google hoặc email và mật khẩu. Tạo tài khoản phải nhập mã OTP gửi về Gmail. Mỗi người chỉ đọc được sổ của mình,
    máy chủ tự chặn (xem file cai-dat-supabase.sql). Để trống 2 dòng dưới: sổ chỉ lưu trên máy.
    ========================================================= */
-const CLOUD_URL = '';
-const CLOUD_KEY = ''; // khoá công khai, được phép để trong mã
+const CLOUD_URL = 'https://xzczcjjljzwivyncsgda.supabase.co';
+const CLOUD_KEY = 'sb_publishable_bOJRpnj1y2mmnVF5ENBxBA_s6WvLbKj'; // khoá công khai, được phép để trong mã
 const CLOUD_CFG_KEY = 'nk-cloud-config-v1', CLOUD_CACHE = 'nk-cloud-cache-v1';
 const CLOUD = (()=>{
   if(CLOUD_URL && CLOUD_KEY) return {url:CLOUD_URL, key:CLOUD_KEY, fixed:true};
@@ -1551,7 +1549,7 @@ async function cloudLogout(){
   clearTimeout(cloudTimer); cloudUid=''; cloudRev=0; cloudBase=null; cloudDirty=false; cloudNote=''; cloudExtra={}; cloudRole=''; cloudInv=null; currentUser=null; try{ localStorage.removeItem(CLOUD_CACHE); }catch(e){}
   await sbc.auth.signOut({scope:'local'}); nkDrafts={}; nkKeep(); state=seedData(); cloudShowLogin('Đã đăng xuất. Bản sao trên máy này đã được xoá.');
 }
-function cloudPanel(){ return ''; 
+function cloudPanel(){
   const box=x=>`<div class="panel panel-pad mb24" style="max-width:560px;margin-top:16px;"><div class="panel-title">Sổ trực tuyến</div>${x}</div>`, p=t=>`<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);">${t}</p>`;
   if(CLOUD){ let old=false; try{ old=!!localStorage.getItem(STORAGE_KEY); }catch(e){}
     return box(p(`Đang đăng nhập bằng <b>${escapeHtml(currentUser.username)}</b>. Mọi máy đăng nhập tài khoản này thấy chung một cuốn sổ.`)+`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="n-name">Đổi tên hiển thị</button><button class="btn btn-secondary btn-sm" data-action="n-pass">Đặt mật khẩu</button>${old?'<button class="btn btn-danger btn-sm" data-action="n-old">Xoá bản cũ trên máy này</button>':''}${CLOUD.fixed?'':'<button class="btn btn-danger btn-sm" data-action="n-off">Ngắt kết nối</button>'}</div>`)+cloudInvPanel(); }
@@ -5888,7 +5886,7 @@ function showLogin(){
   authEl.scrollTop = 0;
   renderAuthScreen('login');
 }
-function logout(){ toast('Bản dùng thử không cần đăng nhập nên không có đăng xuất'); return;
+function logout(){
   disconnectGoogleCalendar(true);
   if(CLOUD){ cloudLogout(); return; }
   currentUser = null;
@@ -5903,7 +5901,6 @@ function attachDelegation(){
   document.querySelectorAll('.js-logo').forEach(x=>x.innerHTML=squirrelHead(40));
   document.getElementById('landingScene').innerHTML = squirrelScene();
   document.getElementById('themeDots').addEventListener('click', e=>{ const b=e.target.closest('[data-theme-pick]'); if(b) setTheme(b.getAttribute('data-theme-pick')); });
-  document.getElementById('demoReset').addEventListener('click',async()=>{ if(await ask('Trả mọi thứ về dữ liệu mẫu ban đầu?',{yes:'Làm lại'})){ demoFill(); currentUser=state.users[0]; navigate('today'); toast('Đã trả về dữ liệu mẫu'); } });
   document.getElementById('modal-root').addEventListener('input', moneyInput);
   document.getElementById('modal-root').addEventListener('input', wlogInput);
   document.getElementById('modal-root').addEventListener('input', ideaInput);
@@ -6371,39 +6368,16 @@ function handleContentSubmit(e){
 /* =========================================================
    INIT
    ========================================================= */
-
-/* ---- BẢN DÙNG THỬ: dữ liệu mẫu, không đăng nhập ---- */
-function demoData(){
-  const t=isoDate(new Date()), d=n=>dShift(t,n), at=(n,h)=>new Date(d(n)+'T'+h+':00').toISOString(), T=(id,area,text,x)=>({id,userId:'demo',area,text,date:t,time:'',repeat:'',note:'',star:false,done:false,doneDate:'',doneOn:{},...x});
-  const st=(id,name,classId,x)=>({id,name,classId,dob:'',parentName:'Phụ huynh mẫu',parentPhone:'',address:'',note:'',status:'active',...x}), se=(id,classId,n,a,b)=>({id,classId,date:d(n),startTime:a,endTime:b,content:'',note:'',status:'planned'});
-  return {users:[{id:'demo',name:'Sóc',username:'dungthu',password:'',role:'Quản trị viên',active:true}],
-   classes:[{id:'c1',name:'HSK 1 tối',level:'HSK 1',subject:'Tiếng Trung',fee:150000,schedule:'T2, T4',color:'#C4474D',note:'',mode:'online',courseSessions:24},{id:'c2',name:'HSK 2 cuối tuần',level:'HSK 2',subject:'Tiếng Trung',fee:180000,schedule:'T7, CN',color:'#2569B8',note:'',mode:'offline',courseSessions:30}],
-   students:[st('s1','Học sinh mẫu A','c1'),st('s2','Học sinh mẫu B','c1'),st('s3','Học sinh mẫu C','c2'),st('s4','Học sinh mẫu D','c2',{status:'reserve',statusUntil:d(40)})],
-   sessions:[se('b1','c1',0,'18:30','20:00'),se('b2','c2',1,'09:00','10:30'),se('b3','c1',2,'18:30','20:00')],
-   invoices:[{id:'i1',studentId:'s1',month:t.slice(0,7),sessions:8,feePerSession:150000,extra:120000,extras:[{name:'Giáo trình',amount:120000}],note:'',status:'unpaid'}],
-   dTasks:[T('t1','life','Đi siêu thị',{time:'17:00'}),T('t2','work','Trả lời email khách hàng',{star:true}),T('t3','study','Học 20 từ mới'),T('t4','teach','Soạn bài HSK 1'),T('t5','life','Gấp quần áo',{done:true,doneDate:t})],
-   dHabits:[{id:'h1',userId:'demo',name:'Uống đủ nước',on:{[d(-2)]:1,[d(-1)]:1,[t]:1}},{id:'h2',userId:'demo',name:'Đọc sách',on:{[d(-1)]:1}}],
-   dDays:[{id:'n1',userId:'demo',date:d(-1),mood:1,title:'Một ngày vui',diary:'Lớp học sôi nổi. Tối đi bộ một vòng quanh hồ.'}],
-   hPeriods:[{id:'k1',start:d(-68),end:d(-64),note:''},{id:'k2',start:d(-40),end:d(-35),note:''},{id:'k3',start:d(-11),end:d(-7),note:''}],
-   lPlans:[{id:'p1',title:'Bài 5: Mua sắm',classId:'c1',date:t,mins:90,st:'ready',goal:'Hỏi giá và mặc cả được',vocab:'多少钱 | duōshao qián | bao nhiêu tiền\n贵 | guì | đắt\n便宜 | piányi | rẻ',gram:'太 + tính từ + 了',prep:'Thẻ từ, tranh cửa hàng',home:'Học thuộc từ mới',after:'',steps:[{name:'Ôn bài cũ',min:10,act:''},{name:'Từ vựng mới',min:25,act:'Đọc mẫu, đặt câu'},{name:'Hội thoại',min:35,act:'Đóng vai mua hàng'},{name:'Luyện tập',min:20,act:''}]}],
-   hWorks:[{id:'w1',title:'Bài 5: Mua sắm',classId:'c1',planId:'p1',date:d(-1),due:d(1),body:'Viết pinyin:\n1. 贵: ____________\n2. 便宜: ____________',key:'1. guì; 2. piányi',link:'',subs:{s1:{st:'ok',score:8.5,note:'Tốt',at:t},s2:{st:'no',score:'',note:'',at:''}}}],
-   ideas:(()=>{const A=(n,h)=>{const x=new Date();x.setDate(x.getDate()+n);const [a,b]=h.split(':');x.setHours(+a,+b,0,0);return x.toISOString();};return [{id:'y1',text:'Làm video 30 giây dạy một chữ Hán mỗi ngày\nQuay sẵn 7 video vào Chủ Nhật, đăng lúc 20h.',tags:['Nội dung','Dạy học'],pin:true,st:'new',heat:3,effort:'vua',steps:[{t:'Chọn 7 chữ Hán cho tuần đầu',done:true},{t:'Viết kịch bản 30 giây',done:false},{t:'Quay thử 1 video',done:false}],link:'',at:A(0,'09:12')},{id:'y2',text:'Mở lớp HSK 1 buổi trưa cho người đi làm',tags:['Trung tâm','Kiếm tiền'],pin:false,st:'doing',heat:2,effort:'kho',steps:[{t:'Hỏi ý kiến sếp',done:true},{t:'Làm bài đăng tuyển sinh',done:false}],link:'',at:A(-2,'12:40')},{id:'y3',text:'Bộ thẻ từ vựng HSK 2 in màu cho học viên nhỏ',tags:['Dạy học'],pin:false,st:'new',heat:2,effort:'de',steps:[],link:'',at:A(-12,'21:05')},{id:'y4',text:'Quà sinh nhật mẹ: khăn len tự chọn màu',tags:['Quà tặng'],pin:false,st:'done',heat:3,effort:'de',steps:[],link:'',at:A(-20,'08:30')}];})(),
-   wLogs:[...wParse("12/11/2026\n9:30, Bắt đầu đọc Self-directed learning\n9:35, Bắt đầu chú thích vào trong file google doc\n10:00, Đọc được một nửa cuốn sách self-directed learning\n10:30, Chú thích được nội dung của một nửa cuốn sách\n10:40, Bắt đầu lướt điện thoại mà chưa chú thích, tóm tắt xong nội dung của cuốn sách\n10:45, Nhờ AI tóm tắt hộ nội dung của cuốn sách\n10:50, Phải tự mình đọc lại nội dung của cuốn sách và tóm tắt lại theo ý hiểu của mình (vẫn chưa hoàn thành nửa sau)\n11:05, Nghỉ mà chưa tự mình tóm tắt xong nội dung của cuốn sách\n11:10, Xem video và nhảy theo video\n11:30, Quay trở lại đọc lướt nửa sau cuốn sách và tóm tắt\n11:46, Tự tóm tắt toàn bộ cuốn sách và hoàn thành\n12:00, Ăn cơm\n12:30, Ngủ trưa vì quá mệt sau khi đọc sách\n16:30, Tỉnh dậy và cảm thấy mệt mỏi",'2026-11-12').out.map((x,i)=>({id:'wk'+i,...x,type:'',score:null})),...[1,2,3,4,5,6,8].flatMap(i=>[['08:'+(20+i),'Lên kế hoạch ngày mới'],['08:'+(40+i),'Viết báo cáo'],['09:'+(30+i*3),'Lướt điện thoại'],['10:05','Đọc tài liệu'],['10:'+(40+i),'Tóm tắt xong tài liệu'],['11:30','Ăn trưa'],['13:30','Trả lời email'],['14:15',i%2?'Soạn bài nhưng hơi mệt':'Soạn bài'],['15:'+(10+i*4),'Xem video'],['16:00','Học tiếng Trung'],['17:'+(10+i*3),'Nghỉ']].map(([h,x],k)=>({id:'wm'+i+'_'+k,date:d(-i),time:h,text:x,type:'',score:null})))],
-   mTx:[{id:'m1',date:t,type:'out',amount:55000,cat:'Ăn uống',note:'Ăn trưa'},{id:'m2',date:d(-1),type:'in',amount:3500000,cat:'Khác',note:'Làm thêm'},{id:'m3',date:d(-1),type:'out',amount:240000,cat:'Mua sắm',note:'Sách'}],
-   mDebts:[{id:'o1',name:'Mua máy tính trả góp',total:12000000,due:d(150),dir:'owe',note:''}],mGoals:[{id:'g1',name:'Du lịch Đà Nẵng',total:6000000,due:d(120),note:''}],
-   mMoves:[{id:'v1',ref:'o1',kind:'save',date:d(-3),amount:2000000},{id:'v2',ref:'g1',kind:'save',date:d(-5),amount:1500000}]};
-}
-const demoFill=()=>{ Object.assign(state,seedData(),demoData()); persist(); };
 async function init(){
   try{
     document.getElementById('topToday').textContent = new Date().toLocaleDateString('vi-VN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
     if(CLOUD){ await cloudInit(); return; }
     await loadState();
-    if(!state.users.length) demoFill(); if(!state.wLogs.length) state.wLogs=demoData().wLogs; if(!state.ideas.length) state.ideas=demoData().ideas; wDate='2026-11-12';
+    accResetOnce();
     attachDelegation();
     let savedUserId = null;
     try{ savedUserId = localStorage.getItem(SESSION_KEY); }catch(err){}
-    const savedUser = state.users[0];
+    const savedUser = savedUserId ? state.users.find(u=>u.id===savedUserId) : null;
     if(savedUser){
       currentUser = savedUser;
       enterApp();
