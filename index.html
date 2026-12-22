@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<!-- Sóc, bản 20/12/2026, số 54 -->
+<!-- Sóc, bản 20/12/2026, số 55 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sổ tay nhỏ của Sóc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1231,6 +1231,12 @@ body:has(#modal-root.open){overflow:hidden;}
 .hp-f{display:flex;flex-direction:column;gap:10px;}.hp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}.hp-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
 @media (max-width:980px){.hp-two{grid-template-columns:1fr;}}
 @media (max-width:760px){.hp-top{grid-template-columns:1fr 1fr;}.hp-g{grid-template-columns:1fr 1fr;}.hp-wf{grid-template-columns:1fr 1fr;}.hp-wf .btn{grid-column:1/-1;}.hp-lab{font-size:10.5px;}}
+.bd-b{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.bd-t{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF4D6,#FFE3EC);border:2px solid #F6CFA0;border-radius:20px;padding:12px 16px;}.bd-t>div{flex:1;min-width:0;}.bd-t b{display:block;font-size:16px;}.bd-t small{font-size:13px;color:var(--ink-soft);}
+.bd-i{font-size:30px;line-height:1;animation:bdHop 1.6s ease-in-out infinite;}@keyframes bdHop{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}@media (prefers-reduced-motion:reduce){.bd-i{animation:none;}}
+.bd-u{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;background:var(--panel);border:2px dashed #F6CFA0;border-radius:16px;padding:8px 12px;}.bd-u>span:first-child{font-weight:800;}.bd-c{background:#FFF4D6;border-radius:99px;padding:3px 10px;}
+.bd-tag{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;background:#FFE3EC;color:#8E2450;border-radius:99px;padding:3px 10px;}
+@media (max-width:600px){.bd-t{flex-wrap:wrap;}.bd-t .btn{width:100%;justify-content:center;}}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
 .cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
@@ -2189,7 +2195,7 @@ function renderView(){
     payments: renderPayments,
     settings: renderSettings,
   };
-  c.innerHTML = (currentView==='today'?cdToday():'')+(currentView==='today'?ikToday():'')+jgBar()+pnBoard()+(renderers[currentView]||(()=>'<p>Không tìm thấy trang.</p>'))();
+  c.innerHTML = (['today','overview','students','work'].includes(currentView)?bdBanner():'')+(currentView==='today'?cdToday():'')+(currentView==='today'?ikToday():'')+jgBar()+pnBoard()+(renderers[currentView]||(()=>'<p>Không tìm thấy trang.</p>'))();
 }
 
 /* =========================================================
@@ -4995,13 +5001,24 @@ function filterStudentCards(){
   document.querySelectorAll('[data-stu-search]').forEach(c=>{ const ok=(!q||c.getAttribute('data-stu-search').includes(q))&&(studentClassFilter==='all'||c.getAttribute('data-class')===studentClassFilter)&&(studentStatusFilter==='all'||(studentStatusFilter==='on'?c.getAttribute('data-on')==='1':c.getAttribute('data-st')===studentStatusFilter)); c.style.display=ok?'':'none'; if(ok) n++; });
   const el=document.getElementById('stuCount'); if(el) el.textContent = n+' học sinh';
 }
+/* ---- Sinh nhật học sinh ---- */
+function bdNext(dob){ if(!dob||!/^\d{4}-\d\d-\d\d$/.test(dob)) return null; const t=new Date(isoDate(new Date())+'T00:00'), [y,m,d]=dob.split('-').map(Number); let n=new Date(t.getFullYear(),m-1,d); if(n<t) n=new Date(t.getFullYear()+1,m-1,d); return {date:n,days:Math.round((n-t)/864e5),age:n.getFullYear()-y}; }
+const bdList=(within=7)=>state.students.filter(s=>s.dob&&s.status!=='quit').map(s=>({s,...bdNext(s.dob)})).filter(x=>x.date&&x.days<=within).sort((a,b)=>a.days-b.days);
+const bdWish=x=>`Chúc mừng sinh nhật ${x.s.name.split('(')[0].trim()}! 🎂 Chúc em tuổi ${x.age} thật vui, khoẻ mạnh và học tiếng Trung ngày càng giỏi nhé! 生日快乐！`;
+function bdBanner(){ if(!hasPermission('students')&&!hasPermission('today')) return ''; const L=bdList(7); if(!L.length) return ''; const T=L.filter(x=>!x.days), U=L.filter(x=>x.days);
+  return `<div class="bd-b">${T.map(x=>{ const cl=classById(x.s.classId); return `<div class="bd-t"><span class="bd-i">🎂</span><div><b>Hôm nay sinh nhật ${escapeHtml(x.s.name)}</b><small>${x.age} tuổi${cl?' · '+escapeHtml(cl.name):''}</small></div><button class="btn btn-primary btn-sm" data-action="bd-copy" data-id="${x.s.id}">Chép lời chúc</button></div>`; }).join('')}
+  ${U.length?`<div class="bd-u"><span>🎈 Sắp tới:</span>${U.map(x=>`<span class="bd-c"><b>${escapeHtml(x.s.name.split('(')[0].trim())}</b> ${x.days===1?'ngày mai':`còn ${x.days} ngày`} (${fmtDate(isoDate(x.date))})</span>`).join('')}</div>`:''}</div>`; }
+const bdTag=s=>{ const x=bdNext(s.dob); return !x||x.days>7||s.status==='quit'?'':`<span class="bd-tag">${x.days?`🎈 Sinh nhật ${x.days===1?'ngày mai':`còn ${x.days} ngày`}`:'🎂 Sinh nhật hôm nay!'}</span>`; };
+function bdNotify(){ try{ const t=isoDate(new Date()), k=STORAGE_KEY+'-bd-'+t; if(localStorage.getItem(k)) return; const T=bdList(0); if(!T.length) return; localStorage.setItem(k,'1'); const msg='Hôm nay sinh nhật '+T.map(x=>x.s.name.split('(')[0].trim()).join(', ');
+  setTimeout(()=>toast('🎂 '+msg),1500); if(window.Notification&&Notification.permission==='granted') new Notification('🎂 Sinh nhật học sinh',{body:msg}); }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-action=bd-copy]'); if(!b) return; e.stopPropagation(); const x=bdList(0).find(y=>y.s.id===b.dataset.id); if(x) cCopy(bdWish(x),'Đã chép lời chúc, dán vào Zalo là được'); },true);
 function renderStudents(){
   setTimeout(filterStudentCards,0);
   const cards = state.students.slice().sort((a,b)=>stuOn(b)-stuOn(a)||a.name.localeCompare(b.name,'vi')).map(s=>{
     const cl = classById(s.classId);
     return `<div class="stu-card" data-class="${s.classId||''}" data-st="${STU[s.status]?s.status:'active'}" data-on="${stuOn(s)?1:0}" data-stu-search="${escapeHtml(plainText([s.name,s.parentName,s.parentPhone,cl?cl.name:''].join(' ')))}">
       <div class="stu-head">${faceHtml(s)}<div><button class="stu-name" data-action="view-profile" data-id="${s.id}">${escapeHtml(s.name)}</button><div class="panel-sub">${cl?`<span class="dot" style="background:${cl.color}"></span>${escapeHtml(cl.name)}`:'Chưa xếp lớp'}</div></div></div>
-      <div class="stu-info">${s.parentName||s.parentPhone?`Phụ huynh: ${escapeHtml([s.parentName,s.parentPhone].filter(Boolean).join(', '))}<br>`:''}${s.dob?`Sinh ngày ${fmtDateFull(s.dob)}`:''}</div>
+      <div class="stu-info">${s.parentName||s.parentPhone?`Phụ huynh: ${escapeHtml([s.parentName,s.parentPhone].filter(Boolean).join(', '))}<br>`:''}${s.dob?`Sinh ngày ${fmtDateFull(s.dob)}`:''}${bdTag(s)?'<br>'+bdTag(s):''}</div>
       <div class="row between"><span><span class="badge ${stuSt(s)[1]}">${stuSt(s)[0]}</span>${stuInfo(s)?`<small style="display:block;margin-top:5px;font-size:13px;color:var(--ink-soft);">${stuInfo(s)}</small>`:''}</span><span class="star-count">${feeIcon('star',18)}${rewardsOf(s.id).length}</span></div>
       <div class="stu-foot"><button class="btn btn-secondary btn-sm" data-action="view-profile" data-id="${s.id}">Hồ sơ</button>${hasPermission('tuition')?`<button class="btn btn-secondary btn-sm" data-action="view-student-fee" data-id="${s.id}">Học phí</button>`:''}<button class="btn btn-secondary btn-sm" data-action="edit-student" data-id="${s.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="delete-student" data-id="${s.id}">Xoá</button></div>
     </div>`;
@@ -5766,7 +5783,7 @@ function enterApp(){
   document.getElementById('app').style.display='flex';
   renderSidebar();
   navigate(idDirect?'idea':hasPermission('today') ? 'today' : 'overview'); if(idDirect){ idDirect=false; document.getElementById('idText')?.focus(); }
-  gcalSoon();
+  gcalSoon(); bdNotify();
   if(state.settings && state.settings.notifyEnabled && notificationSupported() && Notification.permission==='granted'){
     startNotificationWatcher();
   }
