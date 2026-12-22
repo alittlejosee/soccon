@@ -1622,6 +1622,28 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .vb-word b{font-size:44px!important;}
 .vb-word h3{font-size:19px!important;margin-top:4px!important;}
 .vb-word .vb-pic{display:none;}
+
+.mbd>summary{margin-bottom:0!important;}.mbd[open]>summary{margin-bottom:8px!important;}
+.mb-st{flex:1;}.mb-st .panel-title{margin:0;}.mb-st small{font-size:13px;color:var(--ink-soft);font-weight:600;}
+.mb-r{display:grid!important;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;}
+.mb-r small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft);}
+.mb-r.over small{color:#B3404A;font-weight:700;}
+.mb-bar{display:block;height:6px;border-radius:99px;background:#EEF1F5;margin-top:4px;overflow:hidden;max-width:220px;}
+.mb-bar em{display:block;height:100%;background:#9DC2F2;border-radius:99px;}.mb-r.over .mb-bar em{background:#F2A7A7;}
+.mb-more>summary{list-style:none;}.mb-more>summary::-webkit-details-marker{display:none;}
+.mb-more[open]>summary i{transform:rotate(180deg);display:inline-block;}.mb-more[open]>summary b{display:none;}
+.mb-more{display:grid;gap:12px;}
+
+.nk-g .nk-ef>summary{display:block!important;padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;list-style:none;cursor:pointer;}
+.nk-g .nk-ef>summary::before{display:none!important;}
+.nk-g .nk-ef>summary span{flex:initial;}.nk-ef>summary::-webkit-details-marker{display:none;}
+.nk-st{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.nk-st p{flex:1;margin:0!important;font-weight:800;font-size:15.5px;}
+.nk-nt{font-weight:600;opacity:.6;font-style:italic;}
+.nk-ef .fold-ic{background:rgba(255,255,255,.7);color:#33291F;}
+.nk-notes .nk-ef{display:block;}
+.nk-notes .nk-ef[open]>p{margin-top:8px;}
+.nk-notes{align-items:start;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -3465,9 +3487,10 @@ const nkAll=()=>state.dDays.filter(nkHas).sort((a,b)=>b.date.localeCompare(a.dat
 const nkDay=d=>dObj(d).toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
 function nkWeekNo(d){ const t=dObj(d); t.setDate(t.getDate()+3-(t.getDay()+6)%7); const y=new Date(t.getFullYear(),0,4); return 1+Math.round(((t-y)/864e5-3+(y.getDay()+6)%7)/7); }
 function nkGroups(){ const m=new Map(); nkAll().forEach(x=>{ const k=nkBy==='week'?dWeek(x.date)[0]:x.date.slice(0,7); m.has(k)?m.get(k).push(x):m.set(k,[x]); }); return [...m].map(([k,L])=>({k,L,name:nkBy==='week'?`Tuần ${nkWeekNo(k)}: ${fmtDate(k)} – ${fmtDateFull(dShift(k,6))}`:`Tháng ${Number(k.slice(5))}/${k.slice(0,4)}`})); }
+const nkEOpen=new Set();
 function nkArchive(){
   const G=nkGroups(); if(!nkTouched&&G[0]) nkOpen=new Set([G[0].k]);
-  return G.map(g=>`<details class="nk-g" data-k="${g.k}" ${nkOpen.has(g.k)?'open':''}><summary><span>${g.name}</span><small>${g.L.length} ngày</small></summary><div class="nk-in"><div class="nk-notes">${g.L.map((x,i)=>`<div class="nk-e" style="--c:${NK_TINT[x.mood]??NK_TINT[5]};--r:${[-1.4,1,-.7,1.5,-1][i%5]}deg"><div class="nk-eh"><b>${nkDay(x.date)}</b>${x.weather!=null&&NK_W[x.weather]?`<span>${nkW(x.weather,22)}${NK_W[x.weather][0]}</span>`:''}${x.mood!=null&&D_MOOD[x.mood]?`<span>${moodSvg(x.mood,22)}${D_MOOD[x.mood][0]}</span>`:''}</div>${x.title?`<p style="font-weight:800;margin-bottom:0;">${escapeHtml(x.title)}</p>`:''}${x.diary?`<p>${escapeHtml(x.diary)}</p>`:'<p></p>'}<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="j-open" data-d="${x.date}">Sửa</button><button class="btn btn-danger btn-sm" data-action="j-del" data-d="${x.date}">Xoá</button></div></div>`).join('')}</div><button class="btn btn-secondary btn-sm" data-action="j-copy" data-k="${g.k}">Sao chép ${nkBy==='week'?'cả tuần':'cả tháng'}</button></div></details>`).join('')||`<div class="panel panel-pad" style="margin-top:12px;">${cuteEmpty('Chưa có trang nhật ký nào. Viết trang đầu tiên rồi bấm Lưu.')}</div>`;
+  return G.map(g=>`<details class="nk-g" data-k="${g.k}" ${nkOpen.has(g.k)?'open':''}><summary><span>${g.name}</span><small>${g.L.length} ngày</small></summary><div class="nk-in"><div class="nk-notes">${g.L.map((x,i)=>`<details class="nk-e nk-ef" style="--c:${NK_TINT[x.mood]??NK_TINT[5]};--r:${[-1.4,1,-.7,1.5,-1][i%5]}deg"${nkEOpen.has(x.date)?' open':''}><summary onclick="nkEOpen[this.parentElement.open?'delete':'add']('${x.date}')"><div class="nk-eh"><b>${nkDay(x.date)}</b>${x.weather!=null&&NK_W[x.weather]?`<span>${nkW(x.weather,22)}${NK_W[x.weather][0]}</span>`:''}${x.mood!=null&&D_MOOD[x.mood]?`<span>${moodSvg(x.mood,22)}${D_MOOD[x.mood][0]}</span>`:''}</div><div class="nk-st"><p>${x.title?escapeHtml(x.title):'<span class="nk-nt">Chưa đặt tiêu đề</span>'}</p><i class="fold-ic" aria-hidden="true"></i></div></summary>${x.diary?`<p>${escapeHtml(x.diary)}</p>`:'<p></p>'}<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="j-open" data-d="${x.date}">Sửa</button><button class="btn btn-danger btn-sm" data-action="j-del" data-d="${x.date}">Xoá</button></div></details>`).join('')}</div><button class="btn btn-secondary btn-sm" data-action="j-copy" data-k="${g.k}">Sao chép ${nkBy==='week'?'cả tuần':'cả tháng'}</button></div></details>`).join('')||`<div class="panel panel-pad" style="margin-top:12px;">${cuteEmpty('Chưa có trang nhật ký nào. Viết trang đầu tiên rồi bấm Lưu.')}</div>`;
 }
 const nkState=()=>nkDrafts[nkDate]?'Có thay đổi chưa lưu':nkHas(nkSaved(nkDate))?'Đã lưu':'';
 function renderDiary(){
@@ -5033,6 +5056,7 @@ document.addEventListener('submit',e=>{ if(e.target.id!=='shAdd') return; e.prev
   state.mShop.unshift({id:uid(),name:d.name.trim(),ch:d.ch,qty:Math.max(1,Number(d.qty)||1),price:p||0,shop:(d.shop||'').trim(),link:d.ch==='online'?(d.link||'').trim():'',mood:d.mood||'hesitate',why:(d.why||'').trim(),st:'open',at:new Date().toISOString()}); scheduleSave(); renderView(); toast('Đã thêm vào danh sách mua sắm'); document.querySelector('#shAdd [name=name]')?.focus(); });
 function moTxRow(t){ return `<div class="mo-row"><div><b>${escapeHtml(t.note||t.cat)}</b><small>${fmtDate(t.date)}, ${escapeHtml(t.cat)}${t.auto?', '+(t.src||'tự lấy từ mục Dạy'):''}${t.cur?`<br>${moFxNote(t)}`:''}</small></div><span class="amt ${t.type==='in'?'mo-in':'mo-out'}">${t.type==='in'?'+':'−'}${t.cur?moFxFmt(t.fx,t.cur)+`<small class="mo-vnd">${fmtMoney(t.amount)}</small>`:fmtMoney(t.amount)}</span><div class="c-act">${t.payK?`<button class="btn btn-secondary btn-sm" data-action="jb-pay" data-k="${t.payK}">Sửa lương</button>`:t.auto?'':`<button class="btn btn-secondary btn-sm" data-action="m-edit" data-kind="tx" data-id="${t.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="m-del" data-kind="tx" data-id="${t.id}">Xoá</button>`}</div></div>`; }
 
+let moBudOpen=true;
 function renderMoney(){
   const L=moOf(moMonth), i=moSum(L,'in'), o=moSum(L,'out'), owe=state.mDebts.filter(d=>d.dir!=='lent').map(moDebt), by=[...L.filter(t=>t.type==='out').reduce((m,t)=>m.set(t.cat,(m.get(t.cat)||0)+t.amount),new Map)].sort((a,b)=>b[1]-a[1]), B=state.settings.moBudget||{}, M=Array.from({length:6},(_,k)=>moShiftM(moMonth,k-5)).map(m=>{const x=moOf(m);return [m,moSum(x,'in'),moSum(x,'out')];}), mx=Math.max(1,...M.flatMap(x=>[x[1],x[2]])), due=moDue(30), t=isoDate(new Date()), top=Math.max(1,...by.map(x=>x[1]));
   const sh=n=>n>=1e6?num1(n/1e6)+'tr':n?Math.round(n/1e3)+'k':'';
@@ -5084,7 +5108,9 @@ function renderMDebt(){
 function renderMPlan(){
   const B=state.settings.moBudget||{}, t=isoDate(new Date()), L=moOf(moMonth).filter(x=>x.type==='out'), sum=state.mBills.filter(b=>moBillOn(b,moMonth)).reduce((n,b)=>n+b.amount,0);
   return `${moNav()}<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Hoá đơn ${moMName(moMonth).toLowerCase()}</div><button class="btn btn-primary btn-sm" data-action="m-add" data-kind="bill">Thêm hoá đơn</button></div>${state.mBills.length?`<p class="panel-sub">Tổng ${fmtMoney(sum)} mỗi tháng. Tích khi đã trả, khoản chi được tự ghi.</p>`:''}${state.mBills.slice().sort((a,b)=>a.day-b.day).map(b=>{const on=moBillOn(b,moMonth),tx=moBillTx(b,moMonth),d=moBillDate(b,moMonth);return `<div class="mo-row"><div class="d-t ${tx?'ok':''}" style="border:none;padding:0;grid-template-columns:30px minmax(0,1fr);--ac:var(--mo-in);"><input type="checkbox" id="mb-${b.id}" data-mbill="${b.id}" ${tx?'checked':''} ${on?'':'disabled'}><label for="mb-${b.id}"><span>${escapeHtml(b.name)}</span><small class="${on&&!tx&&d<t?'late':''}">${on?(tx?'Đã trả '+fmtDate(tx.date):'Hạn '+fmtDate(d)):'Không áp dụng tháng này'}, ${escapeHtml(b.cat)}</small></label></div><span class="amt">${fmtMoney(b.amount)}</span><div class="c-act">${moBtns('bill',b.id)}</div></div>`;}).join('')||cuteEmpty('Thêm tiền nhà, điện, nước, mạng… để không quên hạn.')}</div>
-  <div class="panel panel-pad"><div class="panel-title">Hạn mức mỗi tháng</div><p class="panel-sub">Để trống nhóm bạn không muốn giới hạn.</p><form id="moBud" class="h-form">${MO_OUT.map((c,i)=>{const v=L.filter(x=>x.cat===c).reduce((n,x)=>n+x.amount,0);return `<label class="c-lb" style="display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;"><span>${c}<small style="display:block;font-weight:400;">Đã chi ${fmtMoney(v)}</small></span><input class="c-in" name="b${i}" autocomplete="off" placeholder="3tr" value="${B[c]?Number(B[c]).toLocaleString('vi-VN'):''}"></label>`;}).join('')}<div><button class="btn btn-primary">Lưu hạn mức</button></div></form></div></div>`;
+  ${(()=>{ const row=(c,i)=>{const v=L.filter(x=>x.cat===c).reduce((n,x)=>n+x.amount,0), lim=Number(B[c])||0, over=lim&&v>lim;return `<label class="c-lb mb-r${over?' over':''}"><span>${c}<small>Đã chi ${fmtMoney(v)}${lim?` / ${fmtMoney(lim)}${over?' · vượt hạn mức':''}`:''}</small>${lim?`<i class="mb-bar"><em style="width:${Math.min(100,Math.round(v/lim*100))}%"></em></i>`:''}</span><input class="c-in" name="b${i}" autocomplete="off" placeholder="3tr" value="${lim?lim.toLocaleString('vi-VN'):''}"></label>`;};
+      const I=MO_OUT.map((c,i)=>[c,i]), on=I.filter(([c])=>Number(B[c])||L.some(x=>x.cat===c&&x.type==='out')), off=I.filter(x=>!on.includes(x)), set=I.filter(([c])=>Number(B[c])).length, ov=I.filter(([c])=>{ const lim=Number(B[c]); return lim&&L.filter(x=>x.cat===c).reduce((n,x)=>n+x.amount,0)>lim; }).length;
+      return `<details class="panel panel-pad rpd mbd"${moBudOpen?' open':''}><summary onclick="moBudOpen=!this.parentElement.open"><div class="mb-st"><div class="panel-title">Hạn mức mỗi tháng</div><small>${set?`Đã đặt ${set}/${MO_OUT.length} nhóm${ov?` · <b class="mo-out">${ov} nhóm vượt</b>`:''}`:'Chưa đặt hạn mức'}</small></div><i class="fold-ic" aria-hidden="true"></i></summary><p class="panel-sub">Để trống nhóm bạn không muốn giới hạn.</p><form id="moBud" class="h-form">${on.map(([c,i])=>row(c,i)).join('')}${off.length?`<details class="mb-more"${on.length?'':' open'}><summary class="fold-btn"><i>⌄</i><b>+${off.length}</b></summary>${off.map(([c,i])=>row(c,i)).join('')}</details>`:''}<div><button class="btn btn-primary">Lưu hạn mức</button></div></form></details>`; })()}</div>`;
 }
 
 const MO_K={tx:['mTx','khoản thu chi'],debt:['mDebts','khoản nợ'],goal:['mGoals','khoản tiết kiệm'],bill:['mBills','hoá đơn'],move:['mMoves','lần ghi']};
