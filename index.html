@@ -1774,6 +1774,38 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .jg-add{align-self:center!important;}
 .jg-l{white-space:nowrap;}
 .jg-sec{flex-shrink:0;}
+
+.sl-c{display:flex!important;gap:14px;align-items:flex-start;border:2px solid var(--line);border-left:6px solid var(--slc);border-radius:18px;padding:12px 14px!important;margin-bottom:10px;background:#fff;}
+.sl-c.ok{--slc:#8FD3A8;--slb:#D9F3E1;--slt:#1F6B42;}.sl-c.mid{--slc:#F3CF73;--slb:#FFF1C9;--slt:#7A4E00;}.sl-c.low{--slc:#F2A7A7;--slb:#FFE1E1;--slt:#A13B3B;}
+.sl-day{flex:0 0 58px;height:66px;border-radius:14px;background:#E6DCFF;color:#4E3394;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.sl-day b{font-size:22px;}.sl-day small{font-size:11.5px;font-weight:800;}
+.sl-mid{flex:1;min-width:0;}
+.sl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sl-tm{display:inline-flex;align-items:center;gap:4px;font-size:17px;font-weight:800;}.sl-tm i{font-style:normal;font-size:16px;}
+.sl-ar{color:var(--ink-soft);font-weight:800;}
+.sl-dur{margin-left:auto;font-size:13.5px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--slb);color:var(--slt);}
+.sl-bar{height:7px;border-radius:99px;background:#EEF1F5;margin:8px 0;overflow:hidden;}.sl-bar i{display:block;height:100%;border-radius:99px;background:var(--slc);}
+.sl-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.sl-tags span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:#F1F4F8;color:var(--ink-soft);}
+.slx-q.q0,.slx-q.q1{background:#FFE1E1!important;color:#A13B3B!important;}.slx-q.q2{background:#FFF1C9!important;color:#7A4E00!important;}.slx-q.q3,.slx-q.q4{background:#D9F3E1!important;color:#1F6B42!important;}
+.sl-late{background:#FFE9C7!important;color:#7A4E00!important;}.sl-good{background:#D9F3E1!important;color:#1F6B42!important;}
+.sl-note{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:#F7F9FC;font-size:13.5px;color:var(--ink);line-height:1.5;}
+.sl-act{display:flex;flex-direction:column;gap:6px;}
+@media (max-width:560px){.sl-c{flex-wrap:wrap;}.sl-act{flex-direction:row;width:100%;justify-content:flex-end;}.sl-day{flex-basis:50px;height:58px;}}
+
+.sl-tt{font-size:15px;}
+.sl-segs{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+.sl-seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#F7F9FC;border-radius:12px;padding:8px 10px;border-left:4px solid #9DC2F2;}
+.sl-seg.nap{border-left-color:#F3CF73;background:#FFFAEB;}.sl-seg.short{border-left-color:#BFA8F5;background:#F8F5FF;}
+.sl-k{font-weight:800;font-size:13.5px;min-width:110px;}
+.sl-tm2{font-weight:800;font-size:15px;}
+.sl-d2{font-size:13px;color:var(--ink-soft);font-weight:700;}
+.sl-seg .slx-q{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;}
+.sl-sa{margin-left:auto;display:flex;gap:6px;}.sl-sa .rf-sm{width:32px;height:32px;}
+.sl-seg .sl-note{flex-basis:100%;margin:2px 0 0;background:#fff;}
+.sl-c .sl-act{display:none;}
+.sl-kind span{font-size:13px!important;}
+@media (max-width:560px){.sl-c{flex-direction:column;gap:8px;}.sl-day{flex:none!important;height:auto!important;flex-direction:row!important;gap:6px;padding:4px 12px;border-radius:99px!important;width:fit-content;}.sl-day b{font-size:15px!important;}.sl-k{min-width:0;}.sl-seg{padding:8px;}}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -4059,7 +4091,7 @@ function hReport(){
   add('Bệnh đang theo dõi',C.map(hCondReport));
   const M=state.hMeds.filter(m=>m.from<=b&&(!m.to||m.to>=a)&&(!hStop(m)||hStop(m).a>=a)&&byC(m)).sort((x,y)=>Object.keys(H_T).indexOf(hType(x))-Object.keys(H_T).indexOf(hType(y)));
   add('Thuốc trong thời gian này',M.map(m=>hMedReport(m,a,b)));
-  { const SL=state.hSleep.filter(x=>x.date>=a&&x.date<=b); if(SL.length){ const av=SL.reduce((n,x)=>n+slMin(x.bed,x.wake),0)/SL.length; add('Giấc ngủ',[`Đã ghi ${SL.length} đêm, ngủ trung bình ${wDur(Math.round(av))}`,`Đi ngủ trước ${slGoal().bed}: ${SL.filter(x=>!slLate(x)).length}/${SL.length} đêm`,...SL.filter(x=>x.q!=null).length?[`Tự đánh giá: ${SL.filter(x=>x.q<=1).length} đêm ngủ không ngon`]:[]]); } }
+  { const SA=state.hSleep.filter(x=>x.date>=a&&x.date<=b), SL=SA.filter(x=>slKind(x)==='main'), NP=SA.filter(x=>slKind(x)!=='main'); if(NP.length&&!SL.length) add('Giấc ngủ',[`Ngủ ban ngày ${NP.length} lần, trung bình ${wDur(Math.round(NP.reduce((n,x)=>n+slMin(x.bed,x.wake),0)/NP.length))} mỗi lần`]); if(SL.length){ const av=SL.reduce((n,x)=>n+slMin(x.bed,x.wake),0)/SL.length; add('Giấc ngủ',[`Đã ghi ${SL.length} đêm, ngủ trung bình ${wDur(Math.round(av))}`,`Đi ngủ trước ${slGoal().bed}: ${SL.filter(x=>!slLate(x)).length}/${SL.length} đêm`,...SL.filter(x=>x.q!=null).length?[`Tự đánh giá: ${SL.filter(x=>x.q<=1).length} đêm ngủ không ngon`]:[],...NP.length?[`Ngủ thêm ban ngày (ngủ trưa, chợp mắt): ${NP.length} lần, trung bình ${wDur(Math.round(NP.reduce((n,x)=>n+slMin(x.bed,x.wake),0)/NP.length))} mỗi lần`]:[]]); } }
   const by=new Map(); G.forEach(x=>{ const k=x.sym.trim().toLowerCase(); by.has(k)?by.get(k).push(x):by.set(k,[x]); });
   if(!hCond){ const [cl,cd]=cyReport(a,b); add('Chu kỳ kinh nguyệt',cl); add('Ghi theo ngày trong chu kỳ',cd); }
   add('Triệu chứng',[...by.values()].sort((x,y)=>y.length-x.length).flatMap(L=>[`${L[0].sym}: ${L.length} lần, mức trung bình ${num1(L.reduce((n,x)=>n+x.level,0)/L.length)}/10, nặng nhất ${Math.max(...L.map(x=>x.level))}/10 ngày ${fmtDate(L.reduce((m,x)=>x.level>m.level?x:m).date)}`,...L.map(x=>`   – ${fmtDate(x.date)}${x.time?' '+x.time:''}: ${x.level}/10${x.note?'. '+x.note:''}${hAfterText(x)?'. '+hAfterText(x):''}`)]));
@@ -4529,19 +4561,21 @@ const nhAsk=()=>window.Notification&&Notification.permission==='default'&&state.
 const SL_Q=['Rất tệ','Không ngon','Tạm được','Ngon','Rất ngon'], slMin=(b,w)=>{ const x=nhMin(w)-nhMin(b); return x<=0?x+1440:x; };
 const slGoal=()=>({bed:state.settings.slBed||'23:00',hrs:Number(state.settings.slHrs)||8});
 const slNight=()=>{ const n=new Date(); return n.getHours()<14?dShift(isoDate(n),-1):isoDate(n); };
+const slKind=x=>x.kind||'main';
 const slAll=()=>state.hSleep.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const slLate=x=>{ const b=nhMin(x.bed), g=nhMin(slGoal().bed); const bb=b<720?b+1440:b, gg=g<720?g+1440:g; return bb>gg; };
 const slHM=m=>{ m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
-function slStats(n){ const t=isoDate(new Date()), L=state.hSleep.filter(x=>x.date>=dShift(t,-n)&&x.date<t||x.date===slNight()&&x.date>=dShift(t,-n)); if(!L.length) return null; const avg=L.reduce((s,x)=>s+slMin(x.bed,x.wake),0)/L.length, bm=L.map(x=>{ const b=nhMin(x.bed); return b<720?b+1440:b; }), q=L.filter(x=>x.q!=null); return {n:L.length,avg,bed:slHM(bm.reduce((a,b)=>a+b,0)/bm.length),ok:L.filter(x=>!slLate(x)).length,q:q.length?q.reduce((s,x)=>s+x.q,0)/q.length:null}; }
+function slStats(n){ const t=isoDate(new Date()), A=state.hSleep.filter(x=>x.date>=dShift(t,-n)&&x.date<t||x.date===slNight()&&x.date>=dShift(t,-n)), L=A.filter(x=>slKind(x)==='main'); if(!L.length) return null; const nd=new Set(A.map(x=>x.date)).size, avg=A.reduce((s,x)=>s+slMin(x.bed,x.wake),0)/nd, bm=L.map(x=>{ const b=nhMin(x.bed); return b<720?b+1440:b; }), q=L.filter(x=>x.q!=null); return {n:L.length,avg,bed:slHM(bm.reduce((a,b)=>a+b,0)/bm.length),ok:L.filter(x=>!slLate(x)).length,q:q.length?q.reduce((s,x)=>s+x.q,0)/q.length:null}; }
 function slForm(x){
-  const v=x||{date:slNight(),bed:'',wake:'',q:null,note:''};
-  return `<div class="field-row"><div class="field"><label>Đêm ngày<input type="date" name="date" required value="${v.date}"></label></div><div class="field"><label>Đi ngủ lúc<input type="time" name="bed" required value="${v.bed}"></label></div><div class="field"><label>Thức dậy lúc<input type="time" name="wake" required value="${v.wake}"></label></div></div>
+  const v=x||{date:slNight(),bed:'',wake:'',q:null,note:'',kind:'main'};
+  return `<div class="field"><span class="sl-l">Giấc này là</span><div class="vs-chips sl-kind">${[['main','🌙 Giấc chính (ban đêm)'],['nap','☀️ Ngủ trưa'],['short','💤 Chợp mắt']].map(([k,l])=>`<label><input type="radio" name="kind" value="${k}"${(v.kind||'main')===k?' checked':''}><span>${l}</span></label>`).join('')}</div><small class="mf-hint">Một ngày ngủ nhiều lần thì ghi từng giấc. Giấc chính tính theo đêm, ngủ trưa và chợp mắt tính vào ngày đó.</small></div>
+  <div class="field-row"><div class="field"><label>Ngày<input type="date" name="date" required value="${v.date}"></label></div><div class="field"><label>Đi ngủ lúc<input type="time" name="bed" required value="${v.bed}"></label></div><div class="field"><label>Thức dậy lúc<input type="time" name="wake" required value="${v.wake}"></label></div></div>
   <div class="field"><span class="sl-l">Ngủ có ngon không</span><div class="sl-q" role="radiogroup" aria-label="Ngủ có ngon không">${SL_Q.map((l,i)=>`<label><input type="radio" name="q" value="${i}"${v.q===i?' checked':''}><span>${l}</span></label>`).join('')}</div></div>
   <div class="field"><label>Ghi chú, không bắt buộc<input type="text" name="note" maxlength="200" autocomplete="off" value="${escapeHtml(v.note||'')}" placeholder="Thức giấc 2 lần, mơ nhiều"></label></div>`;
 }
 function slChart(){
-  const t=isoDate(new Date()), D=Array.from({length:14},(_,i)=>dShift(slNight(),i-13)), g=slGoal(), mx=Math.max(10,...state.hSleep.map(x=>slMin(x.bed,x.wake)/60));
-  return `<div class="sl-ch" role="img" aria-label="Số giờ ngủ 14 đêm gần đây"><i class="sl-goal" style="bottom:${g.hrs/mx*100}%"><span>${g.hrs} giờ</span></i>${D.map(d=>{ const x=state.hSleep.find(y=>y.date===d), h=x?slMin(x.bed,x.wake)/60:0; return `<div title="${fmtDate(d)}${x?`: ${num1(h)} giờ, ngủ lúc ${x.bed}`:''}"><b class="${!x?'':h<g.hrs-1?'lo':slLate(x)?'late':''}" style="height:${h/mx*100}%">${x?`<em>${num1(h)}</em>`:''}</b><small>${Number(d.slice(8))}</small></div>`; }).join('')}</div>
+  const t=isoDate(new Date()), D=Array.from({length:14},(_,i)=>dShift(slNight(),i-13)), g=slGoal(), mx=Math.max(10,...[...new Set(state.hSleep.map(x=>x.date))].map(d=>state.hSleep.filter(y=>y.date===d).reduce((n,y)=>n+slMin(y.bed,y.wake),0)/60));
+  return `<div class="sl-ch" role="img" aria-label="Số giờ ngủ 14 đêm gần đây"><i class="sl-goal" style="bottom:${g.hrs/mx*100}%"><span>${g.hrs} giờ</span></i>${D.map(d=>{ const X=state.hSleep.filter(y=>y.date===d), x=X.find(y=>slKind(y)==='main')||X[0], h=X.reduce((n,y)=>n+slMin(y.bed,y.wake),0)/60; return `<div title="${fmtDate(d)}${x?`: ${num1(h)} giờ, ngủ lúc ${x.bed}`:''}"><b class="${!x?'':h<g.hrs-1?'lo':slLate(x)?'late':''}" style="height:${h/mx*100}%">${x?`<em>${num1(h)}</em>`:''}</b><small>${Number(d.slice(8))}</small></div>`; }).join('')}</div>
   <div class="sl-leg"><span><i></i>Đủ giấc, ngủ đúng giờ</span><span><i class="late"></i>Ngủ sau ${g.bed}</span><span><i class="lo"></i>Thiếu hơn 1 giờ</span></div>`;
 }
 function slCalc(){
@@ -4553,21 +4587,27 @@ function renderSleep(){
   const s7=slStats(7), s30=slStats(30), g=slGoal(), L=slAll().slice(0,30);
   const tile=(l,v,sub)=>`<div class="sl-t"><small>${l}</small><b>${v}</b>${sub?`<span>${sub}</span>`:''}</div>`;
   return `${nhAsk()}<div class="sl-tiles">${s7?tile('Ngủ trung bình 7 đêm',wDur(Math.round(s7.avg)),s30&&s30.n>s7.n?`30 đêm: ${wDur(Math.round(s30.avg))}`:'')+tile('Giờ đi ngủ trung bình',s7.bed,'7 đêm gần đây')+tile(`Đi ngủ trước ${g.bed}`,`${s7.ok}/${s7.n} đêm`,s7.ok===s7.n?'Giữ được rồi':'')+(s7.q!=null?tile('Ngủ ngon',SL_Q[Math.round(s7.q)],'trung bình 7 đêm'):''):tile('Chưa có dữ liệu','Ghi đêm đầu tiên','')}</div>
-  <div class="c-two"><div class="panel panel-pad"><div class="panel-title">Ghi giấc ngủ</div><form id="slAdd">${slForm(null)}<button class="btn btn-primary">Lưu đêm này</button></form></div>
+  <div class="c-two"><div class="panel panel-pad"><div class="panel-title">Ghi giấc ngủ</div><form id="slAdd">${slForm(null)}<button class="btn btn-primary">Lưu giấc ngủ</button></form></div>
   <div class="panel panel-pad"><div class="panel-title">Chu kỳ ngủ</div>${slCalc()}</div></div>
   <div class="panel panel-pad mt16"><div class="row between gap10" style="flex-wrap:wrap;"><div class="panel-title">14 đêm gần đây</div><form id="slGoal" class="sl-gf"><label>Mục tiêu đi ngủ trước<input class="c-in" type="time" name="bed" value="${g.bed}"></label><label>Ngủ đủ<input class="c-in" type="number" name="hrs" min="4" max="12" step="0.5" value="${g.hrs}"> giờ</label><button class="btn btn-secondary btn-sm">Lưu</button></form></div>${slChart()}</div>
-  <div class="panel panel-pad mt16"><div class="panel-title">Các đêm đã ghi</div>${L.length?L.map(x=>`<div class="sl-r"><div><b>${dName(x.date)}, ${fmtDate(x.date)}</b><span>${x.bed} – ${x.wake}, ${wDur(slMin(x.bed,x.wake))}${x.q!=null?', '+SL_Q[x.q].toLowerCase():''}${slLate(x)?`, ngủ sau ${g.bed}`:''}</span>${x.note?`<small>${escapeHtml(x.note)}</small>`:''}</div><div class="c-act"><button class="btn btn-secondary btn-sm" data-action="sl-edit" data-id="${x.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="sl-del" data-id="${x.id}">Xoá</button></div></div>`).join(''):cuteEmpty('Chưa ghi đêm nào. Sáng dậy ghi giờ đi ngủ và giờ thức là được.')}</div>`;
+  <div class="panel panel-pad mt16"><div class="panel-title">Giấc ngủ đã ghi</div>${L.length?`${(()=>{ const days=[...new Set(L.map(x=>x.date))], goal=g.hrs*60, KI={main:['🌙','Giấc chính'],nap:['☀️','Ngủ trưa'],short:['💤','Chợp mắt']};
+  return days.length?days.map(d=>{ const S=state.hSleep.filter(x=>x.date===d).sort((a,b)=>(slKind(a)==='main'?0:1)-(slKind(b)==='main'?0:1)||a.bed.localeCompare(b.bed)), tot=S.reduce((n,x)=>n+slMin(x.bed,x.wake),0), main=S.find(x=>slKind(x)==='main'), lv=tot>=goal?'ok':tot>=goal-60?'mid':'low', dd=dObj(d);
+    return `<div class="sl-r sl-c ${lv}"><div class="sl-day"><small>${['CN','T2','T3','T4','T5','T6','T7'][dd.getDay()]}</small><b>${dd.getDate()}</b><small>Th${dd.getMonth()+1}</small></div>
+    <div class="sl-mid"><div class="sl-top"><b class="sl-tt">Tổng ${S.length>1?`${S.length} giấc`:'giấc ngủ'}</b><span class="sl-dur">${wDur(tot)}</span></div>
+    <div class="sl-bar" title="So với mục tiêu ${num1(g.hrs)} giờ"><i style="width:${Math.min(100,Math.round(tot/goal*100))}%"></i></div>
+    <div class="sl-tags">${main?(slLate(main)?`<span class="sl-late">⏰ Ngủ sau ${g.bed}</span>`:`<span class="sl-good">✓ Ngủ trước ${g.bed}</span>`):'<span>Chưa ghi giấc chính</span>'}<span class="slx-goal">${tot>=goal?'Đủ giấc':`Thiếu ${wDur(goal-tot)}`}</span></div>
+    <div class="sl-segs">${S.map(x=>{ const k=KI[slKind(x)]; return `<div class="sl-seg ${slKind(x)}"><span class="sl-k">${k[0]} ${k[1]}</span><span class="sl-tm2">${x.bed} → ${x.wake}</span><span class="sl-d2">${wDur(slMin(x.bed,x.wake))}</span>${x.q!=null?`<span class="slx-q q${x.q}">${['😫','😕','😐','🙂','😴'][x.q]} ${SL_Q[x.q]}</span>`:''}<span class="sl-sa"><button class="rf-sm" data-action="sl-edit" data-id="${x.id}" aria-label="Sửa">✏️</button><button class="rf-sm del" data-action="sl-del" data-id="${x.id}" aria-label="Xoá">🗑</button></span>${x.note?`<p class="sl-note">📝 ${escapeHtml(x.note)}</p>`:''}</div>`; }).join('')}</div></div></div>`; }).join(''):'' })()}`:cuteEmpty('Chưa ghi đêm nào. Sáng dậy ghi giờ đi ngủ và giờ thức là được.')}</div>`;
 }
-function slRead(d){ if(!d.bed||!d.wake){ toast('Hãy điền giờ đi ngủ và giờ thức dậy'); return null; } const m=slMin(d.bed,d.wake); if(m>16*60){ toast('Hơn 16 tiếng, hãy kiểm tra lại giờ'); return null; } return {date:d.date,bed:d.bed,wake:d.wake,q:d.q===undefined||d.q===''?null:Number(d.q),note:(d.note||'').trim()}; }
+function slRead(d){ if(!d.bed||!d.wake){ toast('Hãy điền giờ đi ngủ và giờ thức dậy'); return null; } const m=slMin(d.bed,d.wake); if(m>16*60){ toast('Hơn 16 tiếng, hãy kiểm tra lại giờ'); return null; } return {date:d.date,kind:d.kind||'main',bed:d.bed,wake:d.wake,q:d.q===undefined||d.q===''?null:Number(d.q),note:(d.note||'').trim()}; }
 async function sleepAction(a,id){
   const x=state.hSleep.find(y=>y.id===id);
   if(a==='sl-perm'){ try{ await Notification.requestPermission(); }catch(e){} renderView(); return; }
   if(a==='sl-del'&&x&&await ask(`Xoá đêm ${fmtDate(x.date)}?`)){ state.hSleep=state.hSleep.filter(y=>y!==x); scheduleSave(); renderView(); toast('Đã xoá'); }
-  if(a==='sl-edit'&&x) openModal('Sửa giấc ngủ',`<form id="modalForm">${slForm(x)}<div class="modal-foot" style="padding:0;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ const o=slRead(d); if(!o) return false; if(o.date!==x.date&&state.hSleep.some(y=>y!==x&&y.date===o.date)){ toast('Đêm này đã ghi rồi'); return false; } Object.assign(x,o); scheduleSave(); renderView(); toast('Đã lưu'); });
+  if(a==='sl-edit'&&x) openModal('Sửa giấc ngủ',`<form id="modalForm">${slForm(x)}<div class="modal-foot" style="padding:0;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ const o=slRead(d); if(!o) return false; if(o.kind==='main'&&state.hSleep.some(y=>y!==x&&y.date===o.date&&slKind(y)==='main')){ toast('Ngày này đã có giấc chính rồi, hãy chọn Ngủ trưa hoặc Chợp mắt'); return false; } Object.assign(x,o); scheduleSave(); renderView(); toast('Đã lưu'); });
 }
 function sleepSubmit(e){
   const f=e.target; if(f.id==='slGoal'){ e.preventDefault(); const d=Object.fromEntries(new FormData(f)), h=Number(d.hrs); if(!d.bed||!(h>=4&&h<=12)) return toast('Số giờ ngủ từ 4 đến 12'); state.settings.slBed=d.bed; state.settings.slHrs=h; scheduleSave(); renderView(); return toast('Đã lưu mục tiêu'); }
-  if(f.id!=='slAdd') return; e.preventDefault(); const o=slRead(Object.fromEntries(new FormData(f))); if(!o) return; const old=state.hSleep.find(y=>y.date===o.date);
+  if(f.id!=='slAdd') return; e.preventDefault(); const o=slRead(Object.fromEntries(new FormData(f))); if(!o) return; const old=o.kind==='main'?state.hSleep.find(y=>y.date===o.date&&slKind(y)==='main'):null;
   if(old) Object.assign(old,o); else state.hSleep.push({id:uid(),...o}); scheduleSave(); renderView(); toast(`Đã lưu: ngủ ${wDur(slMin(o.bed,o.wake))}`);
 }
 document.addEventListener('change',e=>{ if(e.target.id==='slWake'&&e.target.value){ state.settings.slWake=e.target.value; scheduleSave(); renderView(); } });
