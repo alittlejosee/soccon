@@ -1276,6 +1276,10 @@ body:has(#modal-root.open){overflow:hidden;}
 .hsb-in.off{background:#fff6f4;border-color:#f3cfc8;}
 .hsb-t{font-weight:600;line-height:1.45;flex:1 1 200px;}
 .hsb-b{display:flex;gap:8px;flex-wrap:wrap;}
+.hsw{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;line-height:1.4;}
+.hsw input{margin-top:3px;}
+.hsw small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px;}
+.hsw:has(input:checked){border-color:var(--primary,#2b7de9);background:#f2f7ff;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -3201,17 +3205,33 @@ function hFreq(m){
 const hStart=m=>m.since&&m.since>m.from?m.since:m.from;
 /* Ngừng và uống lại: stops=[{a: ngày dùng cuối, b: ngày uống lại, why}] */
 const hEnd=m=>{ const x=hStop(m); if(x) return x; const t=isoDate(new Date()); return m.to&&m.to<t?{a:m.to,why:'',to:1}:null; };
-const hEndTxt=(e,full)=>e?`Đã ngừng${e.unk?' (không rõ ngày ngừng)':e.to?` sau ngày ${(full?fmtDateFull:fmtDate)(e.a)} (hết đợt thuốc)`:` sau ngày ${(full?fmtDateFull:fmtDate)(e.a)}`}${e.by==='bs'?' · do bác sĩ chỉ định':e.by==='tu'?' · tự ngừng':''}${e.why?': '+e.why:''}`:'';
+const hEndTxt=(e,full)=>e?`Đã ngừng${e.unk?' (không rõ ngày ngừng)':e.to?` sau ngày ${(full?fmtDateFull:fmtDate)(e.a)} (hết đợt theo đơn)`:e.at?` lúc ${e.at}, ${(full?fmtDateFull:fmtDate)(e.a)}`:` ngày ${(full?fmtDateFull:fmtDate)(e.a)}`}${e.by==='bs'?' · do bác sĩ chỉ định':e.by==='tu'?' · tự ngừng':''}${e.why?': '+e.why:''}`:'';
 const hStop=m=>{ const x=(m.stops||[]).at(-1); return x&&!x.b?x:null; }, hOff=(m,d)=>{ const x=hStop(m); return !!(x&&x.a<=d)||!!(m.to&&m.to<d); };
 function hTotal(m){ const K=Object.keys(m.on||{}).sort(); return {n:K.length,days:new Set(K.map(k=>k.slice(0,10))).size,first:K[0]?.slice(0,10)||'',last:K.at(-1)||''}; }
 const hTotalText=m=>{ const x=hTotal(m); return x.n?`Tổng cộng đã dùng ${x.n} lần, trong ${x.days} ngày`:'Chưa ghi lần nào'; };
 /* Toàn bộ các lần đã ghi, gom theo tháng */
 function hHist(m){ const K=Object.keys(m.on||{}).sort().reverse(); if(!K.length) return ''; const M=[...new Set(K.map(k=>k.slice(0,7)))]; return `<details class="hx"><summary>Xem các lần đã dùng</summary>${M.map(y=>{ const L=K.filter(k=>k.startsWith(y)), D=[...new Set(L.map(k=>k.slice(0,10)))]; return `<div class="hh"><b>Tháng ${Number(y.slice(5))}/${y.slice(0,4)}: ${L.length} lần</b>${D.map(d=>`<span>${fmtDate(d)}: ${hTaken(m,d).join(', ')}</span>`).join('')}</div>`; }).join('')}</details>`; }
 function hStopForm(m,ed){
-  const t=isoDate(new Date()), P=ed?hStop(m):null, a0=P?P.a:(m.to&&m.to<t?m.to:(t<m.from?m.from:t)); openModal(P?'Sửa thông tin ngừng thuốc':'Ngừng thuốc',`<form id="modalForm" class="c-stack"><p style="margin:0;line-height:1.5;"><b>${escapeHtml(hShort(m))}</b><br>Thuốc sẽ không hiện ở các ngày sau ngày ngừng, chỉ còn trong mục Bệnh và thuốc. Các lần đã ghi vẫn giữ nguyên.</p><label class="c-lb">Ngày dùng cuối cùng<input class="c-in" type="date" name="a" required min="${m.from}" value="${a0}"${P&&P.unk?' disabled style="opacity:.45"':''}></label><label style="display:flex;gap:8px;align-items:flex-start;line-height:1.45;cursor:pointer;"><input type="checkbox" name="unk" value="1" style="margin-top:3px;"${P&&P.unk?' checked':''} onchange="const i=this.form.elements.a; i.disabled=this.checked; i.required=!this.checked; i.style.opacity=this.checked?.45:1;"><span><b>Không rõ đã ngừng khi nào</b><br><small class="panel-sub">Sổ sẽ coi như ngừng sau lần dùng cuối cùng đã ghi và ghi chú là không rõ ngày.</small></span></label><fieldset style="border:0;margin:0;padding:0;"><legend class="c-lb" style="padding:0;margin-bottom:6px;">Ai quyết định ngừng?</legend><div style="display:flex;gap:8px;flex-wrap:wrap;">${[['bs','🩺 Bác sĩ chỉ định'],['tu','🙋 Tự ngừng'],['','Không ghi']].map(([v,l],i)=>`<label style="display:flex;gap:6px;align-items:center;padding:7px 12px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;font-weight:600;"><input type="radio" name="by" value="${v}"${(P?(P.by||'')===v:i===2)?' checked':''}>${l}</label>`).join('')}</div></fieldset><label class="c-lb">Lý do, không bắt buộc<input class="c-in" name="why" maxlength="200" autocomplete="off" value="${escapeHtml(P?P.why||'':'')}" placeholder="Hết đợt thuốc, bị tác dụng phụ…"></label><p class="panel-sub" style="margin:0;line-height:1.5;">Thuốc bác sĩ kê thì nên hỏi bác sĩ trước khi ngừng. Một số thuốc, như corticoid, không nên ngừng đột ngột.</p><div class="modal-foot" style="padding:0;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">${P?'Lưu':'Ngừng thuốc'}</button></div></form>`,d=>{
-    const unk=!!d.unk; if(unk){ const K=Object.keys(m.on||{}).map(k=>k.slice(0,10)).sort(), p0=(m.stops||[]).slice(0,ed&&hStop(m)?-1:undefined).at(-1); let a=K.at(-1)||m.from; if(p0&&p0.b&&a<p0.b) a=p0.b; if(a>t) a=t; d.a=a; }
-    if(d.a<m.from){ toast('Ngày ngừng phải từ ngày bắt đầu dùng'); return false; } const S0=(m.stops||[]).slice(); if(P) S0.pop(); const p=S0.at(-1); if(p&&p.b&&d.a<p.b){ toast('Ngày ngừng phải từ ngày uống lại gần nhất'); return false; }
-    m.stops=[...S0,{a:d.a,b:'',why:(d.why||'').trim(),...(unk?{unk:1}:{}),...(d.by?{by:d.by}:{})}]; scheduleSave(); renderView(); toast(P?'Đã lưu thông tin ngừng thuốc':'Đã ngừng '+hShort(m)); });
+  const now=new Date(), t=isoDate(now), hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'), P=ed?hStop(m):null;
+  const w0=P?(P.unk?'unk':'day'):'now', a0=P?P.a:(m.to&&m.to<t?m.to:t);
+  const R=(v,l,sub)=>`<label class="hsw"><input type="radio" name="w" value="${v}"${v===w0?' checked':''}><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span></label>`;
+  openModal(P?'Sửa thông tin ngừng thuốc':'Đánh dấu ngừng thuốc',`<form id="modalForm" class="c-stack"><p style="margin:0;line-height:1.5;"><b>${escapeHtml(hShort(m))}</b><br><span class="panel-sub">Thuốc sẽ không hiện ở các ngày sau khi ngừng. Các lần đã ghi vẫn giữ nguyên.</span></p>
+   <fieldset style="border:0;margin:0;padding:0;"><legend class="c-lb" style="padding:0;margin-bottom:6px;">Ngừng khi nào?</legend><div class="c-stack" style="gap:8px;">
+   ${P?'':R('now','Vừa ngừng','Sổ tự ghi ngày giờ bây giờ: '+hm+', '+fmtDateFull(t))}
+   ${R('day','Ngừng từ một ngày khác','')}
+   <div id="hsDay" style="padding-left:30px;"><input class="c-in" type="date" name="a" min="${m.from}" max="${t}" value="${a0}"></div>
+   ${R('unk','Không rõ đã ngừng khi nào','Sổ sẽ không ghi ngày ngừng')}</div></fieldset>
+   <fieldset style="border:0;margin:0;padding:0;"><legend class="c-lb" style="padding:0;margin-bottom:6px;">Ai quyết định ngừng?</legend><div style="display:flex;gap:8px;flex-wrap:wrap;">${[['bs','🩺 Bác sĩ chỉ định'],['tu','🙋 Tự ngừng'],['','Không ghi']].map(([v,l],i)=>`<label style="display:flex;gap:6px;align-items:center;padding:7px 12px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;font-weight:600;"><input type="radio" name="by" value="${v}"${(P?(P.by||'')===v:i===2)?' checked':''}>${l}</label>`).join('')}</div></fieldset>
+   <label class="c-lb">Lý do, không bắt buộc<input class="c-in" name="why" maxlength="200" autocomplete="off" value="${escapeHtml(P?P.why||'':'')}" placeholder="Hết đợt thuốc, bị tác dụng phụ…"></label>
+   <p class="panel-sub" style="margin:0;line-height:1.5;">Thuốc bác sĩ kê thì nên hỏi bác sĩ trước khi ngừng. Một số thuốc, như corticoid, không nên ngừng đột ngột.</p>
+   <div class="modal-foot" style="padding:0;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">${P?'Lưu':'Đã ngừng'}</button></div></form>`,d=>{
+    const S0=(m.stops||[]).slice(); if(P) S0.pop(); const p=S0.at(-1), w=d.w||w0; let a, x={};
+    if(w==='now'){ a=t<m.from?m.from:t; x.at=hm; }
+    else if(w==='day'){ a=d.a; if(!a){ toast('Hãy chọn ngày ngừng'); return false; } if(P&&P.a===a&&P.at) x.at=P.at; }
+    else { const K=Object.keys(m.on||{}).map(k=>k.slice(0,10)).sort(); a=K.at(-1)||m.from; if(p&&p.b&&a<p.b) a=p.b; if(a>t) a=t; x.unk=1; }
+    if(a<m.from){ toast('Ngày ngừng phải từ ngày bắt đầu dùng'); return false; } if(p&&p.b&&a<p.b){ toast('Ngày ngừng phải từ ngày uống lại gần nhất'); return false; }
+    m.stops=[...S0,{a,b:'',why:(d.why||'').trim(),...x,...(d.by?{by:d.by}:{})}]; m.to=''; scheduleSave(); renderView(); toast(P?'Đã lưu thông tin ngừng thuốc':'Đã đánh dấu ngừng '+hShort(m)); });
+  const fm=document.getElementById('modalForm'), sy=()=>{ const v=fm.querySelector('[name=w]:checked')?.value; document.getElementById('hsDay').hidden=v!=='day'; }; fm.querySelectorAll('[name=w]').forEach(i=>i.onchange=sy); sy();
 }
 function hResume(m){
   const t=isoDate(new Date()), S=(m.stops||[]).slice(), x=S.at(-1); if(x&&!x.b){ if(dShift(x.a,1)>=t) S.pop(); else S[S.length-1]={...x,b:t}; } else if(m.to&&m.to<t) S.push({a:m.to,b:t,why:''}); if(m.to&&m.to<t) m.to=''; m.stops=S; scheduleSave(); renderView(); toast('Đã cho uống lại từ hôm nay');
@@ -3276,7 +3296,7 @@ function hSeven(m){ const t=isoDate(new Date()); return `<div class="h7" aria-la
 function hStopBox(m){
   const t=isoDate(new Date()), e=hEnd(m), st=hStop(m);
   const B=(a,l,c)=>`<button type="button" class="btn ${c||'btn-secondary'} btn-sm" data-action="${a}" data-id="${m.id}">${l}</button>`;
-  return `<div class="field hsb"><label style="cursor:default;">Tình trạng dùng thuốc</label><div class="hsb-in${e?' off':''}"><div class="hsb-t">${e?'⏹ '+escapeHtml(hEndTxt(e,1)):m.from>t?'Chưa tới ngày bắt đầu dùng':'💊 Đang dùng'}</div><div class="hsb-b">${e?(st?B('h-stopx','✏️ Sửa ngày, lý do ngừng'):B('h-stop','✏️ Ghi lý do ngừng'))+B('h-resume','↩ Uống lại','btn-primary'):m.from>t?'':B('h-stop','⏹ Ngừng thuốc')}</div></div></div>`;
+  return `<div class="field hsb"><label style="cursor:default;">Tình trạng dùng thuốc</label><div class="hsb-in${e?' off':''}"><div class="hsb-t">${e?'⏹ '+escapeHtml(hEndTxt(e,1)):m.from>t?'Chưa tới ngày bắt đầu dùng':'💊 Đang dùng'}</div><div class="hsb-b">${e?(st?B('h-stopx','✏️ Sửa ngày, lý do ngừng'):B('h-stop','✏️ Ghi lý do ngừng'))+B('h-resume','↩ Uống lại','btn-primary'):m.from>t?'':B('h-stop','⏹ Đánh dấu đã ngừng')}</div></div></div>`;
 }
 function hMedForm(x){
   const v=x||{from:hDate,times:[]}, q0=x?hFreq(x):{f:'count',n:0,wk:7}, q=q0.none?{...q0,f:'count'}:q0, F=[['count','Theo số lần, giờ nào cũng được'],['times','Theo giờ cố định'],['prn','Chỉ dùng khi cần']];
@@ -3289,7 +3309,7 @@ function hMedForm(x){
    <div class="field" data-fq="count times" id="hDw"><label style="cursor:default;">Vào những thứ nào, không bắt buộc</label><div class="hp">${H_D.map((a,i)=>`<button type="button" class="btn btn-secondary btn-sm" data-dw="${i}" aria-pressed="${(v.dw||[]).includes(i)}">${a}</button>`).join('')}</div></div>
    <div class="field"><label>Giờ nhắc uống thuốc, cách nhau bằng dấu phẩy<input name="remind" type="text" autocomplete="off" value="${v.rOff?'tắt':(v.remind||[]).join(', ')}" placeholder="8:00, 20:00"></label><small class="hint" style="display:block;margin-top:4px;color:var(--ink-soft);font-size:13px;line-height:1.45;">Theo giờ cố định thì để trống, sổ nhắc đúng giờ dùng. Ghi chữ tắt để không nhắc.</small></div>
    <div class="field" data-fq="count prn"><label>Cách nhau ít nhất mấy giờ, nếu đơn có ghi<input name="gap" type="number" inputmode="decimal" min="0" max="48" step="0.5" value="${v.gap||''}"></label></div>
-   <div class="field-row"><div class="field"><label>Từ ngày<input name="from" type="date" required value="${v.from||''}"></label></div><div class="field"><label>Đến ngày, để trống nếu dùng lâu dài<input name="to" type="date" value="${v.to||''}"></label></div></div>
+   <div class="field-row"><div class="field"><label>Từ ngày<input name="from" type="date" required value="${v.from||''}"></label></div>${x&&hStop(x)?'':`<div class="field"><label>Đơn kê đến ngày, để trống nếu dùng lâu dài<input name="to" type="date" value="${v.to||''}"></label></div>`}</div>
    <div class="field"><label>Dùng cho bệnh<select name="cond">${hCondOpts(v.cond||'')}</select></label></div>
    <div class="field"><label>Cách dùng bác sĩ dặn<textarea name="note" rows="3">${escapeHtml(v.note||'')}</textarea></label></div>
    ${x?hStopBox(x):''}
@@ -3300,7 +3320,7 @@ function hMedForm(x){
     if(d.to&&d.to<d.from){ toast('Ngày kết thúc phải sau ngày bắt đầu'); return false; }
     if(x&&JSON.stringify([q0.f,q0.n,q0.wk,x.times||[]])!==JSON.stringify([d.freq,d.freq==='times'?T.length:d.freq==='prn'?0:n,wk,d.freq==='times'?T:[]])) o.since=isoDate(new Date());
     const rOff=/^t[ắa]t$/i.test((d.remind||'').trim()), RM=rOff?[]:hTimes(d.remind||''); if(!RM){ toast('Giờ nhắc cần có dạng 8:00, 20:00'); return false; }
-    Object.assign(o,{remind:RM,rOff,name:d.name.trim(),type:d.type,dose:d.dose.trim(),freq:d.freq,times:d.freq==='times'?T:[],n:d.freq==='count'?n:0,wk,dw,gap:d.freq==='count'||d.freq==='prn'?Number(d.gap)||0:0,from:d.from,to:d.to,cond:d.cond,note:d.note.trim()}); if(!x) state.hMeds.push(o); scheduleSave(); renderView(); toast('Đã lưu');
+    Object.assign(o,{remind:RM,rOff,name:d.name.trim(),type:d.type,dose:d.dose.trim(),freq:d.freq,times:d.freq==='times'?T:[],n:d.freq==='count'?n:0,wk,dw,gap:d.freq==='count'||d.freq==='prn'?Number(d.gap)||0:0,from:d.from,to:x&&hStop(x)?'':(d.to||''),cond:d.cond,note:d.note.trim()}); if(!x) state.hMeds.push(o); scheduleSave(); renderView(); toast('Đã lưu');
   });
   const s=document.getElementById('hFq'), fm=document.getElementById('modalForm'), sync=()=>{ fm.querySelectorAll('[data-fq]').forEach(e=>e.hidden=!e.dataset.fq.split(' ').includes(s.value)); fm.elements.n.disabled=s.value!=='count'; fm.elements.wk.disabled=s.value==='prn'; const W=Number(fm.elements.wk.value); document.getElementById('hDw').hidden=s.value==='prn'||!(W>=1&&W<7); fm.elements.gap.disabled=!['count','prn'].includes(s.value); }; s.onchange=sync; fm.elements.wk.oninput=sync; sync();
   fm.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); const n=fm.querySelectorAll('[data-dw][aria-pressed=true]').length; if(n&&n<7) fm.elements.wk.value=n; });
