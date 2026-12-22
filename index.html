@@ -1299,6 +1299,20 @@ body:has(#modal-root.open){overflow:hidden;}
 .mf-wk{display:block;margin-top:8px;}.mf-wk[hidden]{display:none;}
 .mf-foot{position:sticky;bottom:-1px;z-index:2;background:var(--card,#fff);padding:12px 0 4px!important;margin-top:0;border-top:1px solid var(--line);}
 @media (max-width:560px){.mf-md{grid-template-columns:1fr 1fr;}.mf-slb{min-width:130px;}}
+
+.hset{display:inline-flex;align-items:center;gap:4px;justify-self:start;padding:7px 14px!important;border:2px solid var(--line)!important;border-radius:99px!important;background:#fff!important;color:var(--ink)!important;text-decoration:none!important;font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;}
+.hset:hover{border-color:var(--rule)!important;background:var(--rule-bg)!important;}
+.hset-stop{color:#b4413a!important;border-color:#f0c9c4!important;}
+.hsc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:8px 10px 8px 12px;border-radius:12px;background:var(--rule-bg);font-size:14px;font-weight:600;line-height:1.4;}
+.he{align-items:center;flex-wrap:wrap;gap:8px;}
+
+/* Các nút từng trông như dòng chữ: làm thành nút bo tròn cho dễ nhận ra */
+.d-t .ed,.w-r .ed,.w-heat .ed,.hb .x,.vb-edit,.cd-all,.note button,.pn-ed,.nh-x,.cl-links button,.ik-mv button,.id-act button,[data-action=d-habit-del],.hh-dd{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;padding:6px 12px!important;min-height:34px;border:1.5px solid var(--line)!important;border-radius:99px!important;background:#fff!important;color:var(--ink)!important;text-decoration:none!important;font-weight:700!important;font-size:13px!important;line-height:1.2;white-space:nowrap;cursor:pointer;}
+.d-t .ed:hover,.w-r .ed:hover,.w-heat .ed:hover,.hb .x:hover,.vb-edit:hover,.cd-all:hover,.note button:hover,.pn-ed:hover,.nh-x:hover,.cl-links button:hover,.ik-mv button:hover,.id-act button:hover,[data-action=d-habit-del]:hover,.hh-dd:hover{border-color:var(--rule)!important;background:var(--rule-bg)!important;text-decoration:none!important;}
+.note button{background:rgba(255,255,255,.75)!important;border-color:rgba(0,0,0,.12)!important;}
+.d-t .ed.del,.w-r .ed.del,.id-act .del,.ik-mv .del,[data-action=d-habit-del],.hb .x{color:#b4413a!important;border-color:#f0c9c4!important;}
+.d-t .ed+.ed,.w-r .ed+.ed{margin-left:6px;}
+.id-act,.ik-mv{gap:6px;flex-wrap:wrap;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -3262,7 +3276,7 @@ const hDaily=m=>hFreq(m).f!=='prn', hWeekGot=(m,d)=>hWeekDays(d).filter(x=>hTake
 /* Ngày này có cần dùng không: đủ 7 ngày, đúng thứ đã chọn, đã bắt đầu dùng, hoặc chỉ còn vừa đủ ngày trong tuần */
 function hDue(m,d){ const q=hFreq(m); if(q.f==='prn'||!hMedOn(m,d)||hOff(m,d)&&!hTaken(m,d).length||hStop(m)?.a===d) return false; if(q.wk>=7||hTaken(m,d).length) return true; if((m.dw||[]).length) return m.dw.includes(hWd(d)); const left=q.wk-hWeekGot(m,d); return left>0&&left>=7-hWd(d); }
 const hLeft=(m,d)=>{ const g=hGot(m,d); return hDue(m,d)?Math.max(0,g.need-g.got):0; };
-const hSched=m=>{ const q=hFreq(m), g=Number(m.gap)?`, cách nhau ít nhất ${num1(Number(m.gap))} giờ`:'', w=`, ${q.wk} ngày/tuần${(m.dw||[]).length?' ('+m.dw.map(i=>H_D[i]).join(', ')+')':''}`; const sl=hSlotTxt(m); if(sl&&q.f==='count') return `${sl} (${q.n} lần/ngày)${w}`; return q.none?'Chưa đặt số lần dùng':q.f==='prn'?'Chỉ dùng khi cần'+g:`${q.n} lần/ngày${q.f==='times'?' lúc '+m.times.join(', '):''}${w}${g}`; };
+const hSched=m=>{ const q=hFreq(m), g=Number(m.gap)?`, cách nhau ít nhất ${num1(Number(m.gap))} giờ`:'', w=`, ${q.wk} ngày/tuần${(m.dw||[]).length?' ('+m.dw.map(i=>H_D[i]).join(', ')+')':''}`; const sl=hSlotTxt(m); if(sl&&q.f==='count') return `${sl} (${q.n} lần/ngày)${w}`; return q.none?'Chưa đặt số lần dùng':q.f==='prn'?'Dùng khi cần, không giới hạn số lần'+g:`${q.n} lần/ngày${q.f==='times'?' lúc '+m.times.join(', '):''}${w}${g}`; };
 /* Lần dùng gần nhất và giờ sớm nhất của lần tới, theo khoảng cách người dùng ghi */
 function hLast(m){ const n=isoDate(new Date())+'|'+hNow(), k=Object.keys(m.on||{}).filter(x=>x<=n).sort().pop(); return k?{d:k.slice(0,10),t:k.slice(11),at:new Date(k.replace('|','T')+':00').getTime()}:null; }
 function hWait(m){ const l=hLast(m), g=Number(m.gap)||0; if(!l||!g) return null; const x=l.at+g*36e5; return x>Date.now()?{last:l,next:new Date(x)}:null; }
@@ -3305,7 +3319,7 @@ function hMedRow(m,d){
   const sub=w?`Lần tới từ ${hHM(w.next)}${isoDate(w.next)!==t?' ngày mai':''}, theo khoảng cách bạn ghi`:l&&!on.length?`Lần gần nhất: ${l.d===t?'hôm nay':fmtDate(l.d)} lúc ${l.t}`:'';
   const week=`<div class="hw" role="group" aria-label="Các ngày trong tuần">${hWeekDays(d).map(([a,x],i)=>{ const n=hTaken(m,x).length, full=n&&(q.f==='prn'||hGot(m,x).got>=q.n); return `<button data-action="h-goto" data-id="${m.id}" data-d="${x}" class="${full?'ok':n?'half':''}${x===d?' now':''}${(m.dw||[]).includes(i)?' plan':''}" aria-label="${a} ${fmtDate(x)}, đã dùng ${n} lần">${a}${full?feeIcon('check',14)+(q.n>1||q.f==='prn'?'':''):n?`<em>${n}/${q.n}</em>`:'<em></em>'}</button>`; }).join('')}</div>`;
   const opt=(a,b,v,u)=>Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<option value="${n}"${n===v?' selected':''}>${n} ${u}</option>`).join('');
-  const foot=q.none?`<form class="hq" data-hq="${m.id}"><label>Số lần mỗi ngày<select class="c-in" name="n" required><option value="">Chọn</option>${opt(1,12,0,'lần')}</select></label><label>Số ngày mỗi tuần<select class="c-in" name="wk">${opt(1,7,7,'ngày')}</select></label><button class="btn btn-primary btn-sm">Lưu</button></form>`:`<button class="hset" data-action="h-edit" data-kind="med" data-id="${m.id}">${hSched(m)}${q.guess?', sổ đọc từ liều bạn ghi':''}. Sửa</button>`, off=hStop(m), end=`<div class="he"><span>${hTotalText(m)}</span>${off?`<span>Ngừng sau ngày ${fmtDate(off.a)}</span><button class="hset" data-action="h-resume" data-id="${m.id}">Uống lại</button>`:`<button class="hset" data-action="h-stop" data-id="${m.id}">Ngừng thuốc</button>`}</div>`;
+  const foot=q.none?`<form class="hq" data-hq="${m.id}"><label>Số lần mỗi ngày<select class="c-in" name="n" required><option value="">Chọn</option>${opt(1,12,0,'lần')}<option value="prn">Nhiều lần, không cố định</option></select></label><label>Số ngày mỗi tuần<select class="c-in" name="wk">${opt(1,7,7,'ngày')}</select></label><button class="btn btn-primary btn-sm">Lưu</button></form>`:`<div class="hsc"><span>🗓️ ${hSched(m)}${q.guess?', sổ đọc từ liều bạn ghi':''}</span><button class="hset" data-action="h-edit" data-kind="med" data-id="${m.id}">✏️ Sửa lịch</button></div>`, off=hStop(m), end=`<div class="he"><span>${hTotalText(m)}</span>${off?`<span>${escapeHtml(hEndTxt(off))}</span><button class="hset" data-action="h-resume" data-id="${m.id}">↩ Uống lại</button>`:`<button class="hset hset-stop" data-action="h-stop" data-id="${m.id}">⏹ Đánh dấu đã ngừng</button>`}</div>`;
   return `<div class="hm hm2"><div>${hTitle(m)}<small>${escapeHtml(hLines([m.dose,m.note,hName(m.cond)]))}</small></div><p class="ht">${st}${sub?`<span>${sub}</span>`:''}${hRemTimes(m).length&&!off?`<span class="hrm">Nhắc lúc ${hRemTimes(m).join(', ')}</span>`:''}</p>${week}<div class="hd">${bt}</div>${off?'':fxChip(m,d)}${off?'':foot}${end}</div>`;
 }
 const hShort=m=>{ const i=m.name.indexOf('('); return i>1&&m.name.length>38?m.name.slice(0,i).trim():m.name; };
@@ -3321,7 +3335,7 @@ const H_SL=[['sang','☀️','Sáng','07:00'],['trua','🌤️','Trưa','12:00']
 const hSlotTxt=m=>(m.slots||[]).map(x=>{ const a=H_SL.find(y=>y[0]===x.k), l=H_ML.find(y=>y[0]===x.m); return a?a[2]+(x.m&&l?' '+l[1].toLowerCase():''):''; }).filter(Boolean).map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join(', ');
 function hMedForm(x){
   const v=x||{from:hDate,times:[]}, q0=x?hFreq(x):{f:'count',n:0,wk:7}, md0=x?((x.slots||[]).length&&x.freq==='count'?'slot':q0.none?'slot':q0.f):'slot', q=q0.none?{...q0,f:'count'}:q0, SL=x?.slots||[];
-  const MD=[['slot','🍚','Theo buổi','Sáng, tối, trước hay sau ăn'],['times','⏰','Giờ cố định','Ví dụ 7:00 và 19:00'],['count','🔢','Số lần/ngày','Giờ nào cũng được'],['prn','🆘','Khi cần','Đau, sốt thì dùng']];
+  const MD=[['slot','🍚','Theo buổi','Sáng, tối, trước hay sau ăn'],['times','⏰','Giờ cố định','Ví dụ 7:00 và 19:00'],['count','🔢','Số lần/ngày','Giờ nào cũng được'],['prn','💧','Khi cần, nhiều lần','Không giới hạn số lần']];
   const sec=(ic,t,b)=>`<section class="mf-sec"><h4>${ic} ${t}</h4>${b}</section>`;
   openModal((x?'Sửa ':'Thêm ')+'thuốc',`<form id="modalForm" class="mf" novalidate>
   ${sec('💊','Thuốc',`<div class="field"><label>Tên thuốc, ghi đúng như trên đơn<input name="name" type="text" autocomplete="off" value="${escapeHtml(v.name||'')}"></label></div>
@@ -3364,7 +3378,7 @@ function hMedForm(x){
   fm.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{ const i=fm.elements.times, L=hTimes(i.value); if(!L) return toast('Giờ dùng cần có dạng 7:00, 19:00'); const h=b.dataset.hp; i.value=(L.includes(h)?L.filter(y=>y!==h):[...L,h].sort()).join(', '); });
   sync();
 }
-function hQuick(f){ const m=state.hMeds.find(x=>x.id===f.dataset.hq), n=Number(f.elements.n.value); if(!m) return; if(!n) return toast('Hãy chọn số lần mỗi ngày'); Object.assign(m,{freq:'count',n,wk:Number(f.elements.wk.value),dw:[],times:[],since:isoDate(new Date())}); scheduleSave(); renderView(); toast('Đã đặt '+hSched(m)); }
+function hQuick(f){ const m=state.hMeds.find(x=>x.id===f.dataset.hq), n=Number(f.elements.n.value); if(!m) return; if(f.elements.n.value==='prn'){ Object.assign(m,{freq:'prn',n:0,wk:7,dw:[],times:[],slots:[],since:isoDate(new Date())}); scheduleSave(); renderView(); return toast('Đã đặt: dùng khi cần, không giới hạn số lần'); } if(!n) return toast('Hãy chọn số lần mỗi ngày'); Object.assign(m,{freq:'count',n,wk:Number(f.elements.wk.value),dw:[],times:[],since:isoDate(new Date())}); scheduleSave(); renderView(); toast('Đã đặt '+hSched(m)); }
 /* Ghi hoặc sửa giờ của một lần dùng */
 function hDoseForm(m,tm){
   openModal(tm?'Sửa lần dùng':'Ghi một lần dùng',`<form id="modalForm" class="c-stack"><p style="margin:0;line-height:1.5;"><b>${escapeHtml(hShort(m))}</b><br>${fmtDateFull(hDate)}</p><label class="c-lb">Dùng lúc<input class="c-in" type="time" name="time" required value="${tm||''}"></label><div class="modal-foot" style="padding:0;">${tm?`<button type="button" class="btn btn-danger" data-action="h-undose" data-id="${m.id}" data-t="${tm}">Xoá lần này</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{
