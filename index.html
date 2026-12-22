@@ -1313,6 +1313,315 @@ body:has(#modal-root.open){overflow:hidden;}
 .d-t .ed.del,.w-r .ed.del,.id-act .del,.ik-mv .del,[data-action=d-habit-del],.hb .x{color:#b4413a!important;border-color:#f0c9c4!important;}
 .d-t .ed+.ed,.w-r .ed+.ed{margin-left:6px;}
 .id-act,.ik-mv{gap:6px;flex-wrap:wrap;}
+
+/* Giấy note dễ thương (web Sóc) */
+.pn-grid{gap:20px!important;padding:14px 4px 8px!important;}
+.pk{padding:24px 16px 22px!important;border-radius:6px!important;min-height:160px;gap:10px!important;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%),var(--c)!important;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 18px -12px rgba(60,40,10,.45)!important;transition:transform .15s ease;}
+.pk:hover{transform:rotate(0deg) translateY(-2px)!important;}
+.pk::before{top:-11px!important;left:50%!important;width:78px!important;height:24px!important;margin-left:-39px!important;border-radius:2px!important;background:rgba(255,255,255,.6)!important;box-shadow:0 1px 3px rgba(0,0,0,.1)!important;transform:rotate(-3deg);border-left:3px dotted rgba(0,0,0,.06);border-right:3px dotted rgba(0,0,0,.06);}
+.pk::after{content:'';position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(-45deg,var(--bg,#EEF4FB) 50%,rgba(0,0,0,.13) 50%);border-radius:0 0 0 6px;}
+.pk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;}
+.pk-date{font-size:12.5px;font-weight:700;color:#5C4A2E;background:rgba(255,255,255,.6);border-radius:99px;padding:4px 10px;}
+.pk p{font-size:16.5px!important;line-height:1.5!important;font-weight:600;color:#2B2620;}
+.pk-act{display:flex!important;flex-wrap:nowrap!important;gap:8px;align-items:stretch;padding-right:10px;}
+.pk-done,.pk-ed{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border-radius:99px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .1s,box-shadow .1s,filter .1s;}
+.pk-done{flex:1 1 0;min-width:0;white-space:nowrap;border:0;background:#BDEBCB;color:#1F5A3A;box-shadow:0 3px 0 #94CFA6;}
+.pk-ed{flex:0 0 auto;min-height:34px!important;padding:0 12px;font-size:13px!important;border:0;background:rgba(255,255,255,.85);color:#4A3F33;box-shadow:0 3px 0 rgba(0,0,0,.1);}
+.pk-done:hover,.pk-ed:hover{filter:brightness(1.04);transform:translateY(-1px);}
+.pk-done:active,.pk-ed:active{transform:translateY(2px);box-shadow:none;}
+.pn-col{flex-wrap:wrap;}
+
+.tf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+.tf-st{display:flex;gap:12px;align-items:center;background:var(--tc);border-radius:18px;padding:14px 16px;}
+.tf-st i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;flex:0 0 46px;}
+.tf-st small{display:block;font-size:12.5px;font-weight:700;color:#5b5348;}
+.tf-st b{display:block;font-size:18px;color:#2B2620;line-height:1.3;}
+.tf-bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.tf-chips,.tf-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.tf-chip{padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.tf-chip[aria-pressed=true]{background:var(--rule);border-color:var(--rule);color:#fff;}
+.tf-sel{padding:7px 12px!important;border-radius:99px!important;font-size:13.5px!important;font-weight:700;}
+.tf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.tf-c{background:var(--panel,#fff);border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.tf-c.un{border-color:#F6C9C9;}.tf-c.part{border-color:#F3DC9A;}.tf-c.done{border-color:#BFE6CB;}
+.tf-c header{display:flex;align-items:center;gap:10px;}
+.tf-av{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--rule-bg);color:var(--rule-dark,#1F4F8F);}
+.tf-who{flex:1;min-width:0;}.tf-who b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.tf-who small{color:var(--ink-soft);font-size:13px;font-weight:600;}
+.tf-badge{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap;}
+.un .tf-badge{background:#FFE1E1;color:#A13B3B;}.part .tf-badge{background:#FFF1C9;color:#8A6200;}.done .tf-badge{background:#D9F3E1;color:#1F6B42;}
+.tf-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);}
+.tf-sum strong{font-size:20px;color:var(--ink);}
+.tf-bar{height:8px;border-radius:99px;background:#EEF0F3;overflow:hidden;}.tf-bar i{display:block;height:100%;border-radius:99px;background:#8FD3A8;}
+.tf-line{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft);}.tf-line b{color:var(--ink);}.tf-left{color:#A13B3B!important;}
+.tf-ps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.tf-ps li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F6F8FB;border-radius:12px;padding:6px 6px 6px 10px;font-size:13px;}
+.tf-x{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1.5px solid #f0c9c4;background:#fff;color:#b4413a;cursor:pointer;font-size:12px;}
+.tf-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+.tf-b{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;}
+.tf-b:hover{border-color:var(--rule);background:var(--rule-bg);}
+.tf-pay{background:#D9F3E1;border-color:#BFE6CB;color:#1F5A3A;}.tf-full{background:#FFF1C9;border-color:#F3DC9A;color:#6B4A00;}
+.tf-del{color:#b4413a;border-color:#f0c9c4;margin-left:auto;}
+.tf-empty{padding:28px;text-align:center;border:2px dashed var(--line);border-radius:20px;color:var(--ink-soft);font-weight:600;}
+.tf-loose{margin-top:18px;background:var(--panel,#fff);border:2px solid var(--line);border-radius:20px;padding:14px 16px;}.tf-loose h3{margin:0 0 10px;font-size:15px;}
+.tf-exp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:var(--ink-soft);font-weight:700;}
+.tf-mh{background:var(--rule-bg);border-radius:14px;padding:10px 14px;margin-bottom:12px;line-height:1.55;}.tf-mh span{font-size:13.5px;color:var(--ink-soft);}
+@media (max-width:900px){.tf-stats{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.tf-grid{grid-template-columns:1fr;}.tf-st{padding:12px;}.tf-st i{width:38px;height:38px;flex-basis:38px;font-size:21px;}.tf-st b{font-size:15.5px;}}
+
+.rm-g{border-bottom:2px dotted var(--line);}
+.rm-g>summary{list-style:none;cursor:pointer;border-bottom:none!important;}
+.rm-g>summary::-webkit-details-marker{display:none;}
+.rm-chev{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:var(--rule-dark,#1F4F8F);background:var(--rule-bg);border-radius:99px;padding:5px 10px;white-space:nowrap;}
+.rm-chev::after{content:' ▾';}
+details[open]>summary .rm-chev::after{content:' ▴';}
+.rm-chev .o{display:none;}details[open]>summary .rm-chev .c{display:none;}details[open]>summary .rm-chev .o{display:inline;}
+.rm-sub{padding:0 0 8px 48px;display:flex;flex-direction:column;}
+.rm-sub .remind{padding:7px 0;font-size:14px;border-bottom:1px dashed var(--line);}
+.rm-sub .remind:last-child{border-bottom:none;}
+.rm-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.rm-sec>summary::-webkit-details-marker{display:none;}
+.rm-sec>summary h4{margin:0;}
+.rm-sec>summary{padding:4px 0 6px;}
+
+.hmc{border:2px solid var(--line);border-left:6px solid var(--mc);border-radius:18px;background:var(--panel,#fff);margin:12px 0;overflow:hidden;box-shadow:0 4px 12px -10px rgba(0,0,0,.35);}
+.hmc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:color-mix(in srgb,var(--mc) 9%,#fff);}
+.hmc>summary::-webkit-details-marker{display:none;}
+.hmc-ic{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mc) 35%,#fff);}
+.hmc-n{flex:1;min-width:0;}
+.hmc-n b{display:block;font-size:17px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere;}
+.hmc-n small{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+.hmc-p{flex:0 0 auto;font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:#FFE9C7;color:#7A4E00;white-space:nowrap;}
+.hmc-p.ok{background:#D9F3E1;color:#1F6B42;}.hmc-p.off{background:#ECEFF3;color:#5E6773;}
+.hmc-cv{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink-soft);font-size:13px;transition:transform .15s;}
+.hmc[open]>summary .hmc-cv{transform:rotate(180deg);}
+.hmc>.hm{border-bottom:0!important;padding:12px 14px 14px!important;}
+.hmc>.hm>div:first-child>b{display:none;}
+.hg .hmc:first-of-type{margin-top:10px;}
+
+.fold-hide{display:none!important;}
+.fold-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;margin:8px 0 2px;border:2px dashed var(--line);border-radius:14px;background:transparent;color:var(--rule-dark,#1F4F8F);font:inherit;font-size:14px;font-weight:800;cursor:pointer;}
+.fold-btn:hover{background:var(--rule-bg);border-style:solid;}
+.fold-btn i{font-style:normal;font-size:18px;line-height:1;}
+.fold-td{padding:4px 8px!important;border:0!important;}
+.fold-wrap{grid-column:1/-1;}
+/* Mũi tên mở rộng chỉ là biểu tượng, không chữ */
+.rm-chev .c,.rm-chev .o{display:none!important;}
+.rm-chev{padding:0!important;width:30px;height:30px;display:inline-flex!important;align-items:center;justify-content:center;}
+.rm-chev::after{content:'▾'!important;transition:transform .15s;display:inline-block;}
+details[open]>summary .rm-chev::after{content:'▾'!important;transform:rotate(180deg);}
+/* Tóm tắt sức khoẻ: bấm tiêu đề để mở rộng / thu gọn */
+.rpd>summary,.rcd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;}
+.rpd>summary::-webkit-details-marker,.rcd>summary::-webkit-details-marker{display:none;}
+.rpd>summary h4{flex:1;margin-bottom:0!important;font-size:18px;line-height:1.3;color:var(--a-health);padding-left:11px;border-left:5px solid var(--a-health);border-radius:3px;}
+.rpd>summary{margin-bottom:10px;}
+.fold-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--rule-bg);color:var(--rule-dark,#1F4F8F);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;transition:transform .15s;}
+.fold-ic::after{content:'▾';}
+details[open]>summary .fold-ic{transform:rotate(180deg);}
+.rcd>summary>div{flex:1;min-width:0;}
+.rcd>summary header{margin:0;}
+.rcd[open]>summary{margin-bottom:6px;}
+@media print{.fold-btn,.fold-ic,.rm-chev{display:none!important;}}
+
+.at-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.at-nav{display:flex;align-items:center;gap:10px;font-size:16px;}
+.at-arrow{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);}
+.at-arrow:hover{background:var(--rule-bg);border-color:var(--rule);}
+.at-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.at-tools input{padding:7px 12px;border:2px solid var(--line);border-radius:99px;font:inherit;}
+.at-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.at-d{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);}
+.at-d small{font-size:12.5px;font-weight:700;color:var(--ink-soft);}.at-d b{font-size:20px;line-height:1.1;}
+.at-d.today b{color:var(--rule);}
+.at-d.on{border-color:var(--rule);background:var(--rule-bg);box-shadow:0 0 0 2px var(--rule-bg);}
+.at-dots{display:flex;gap:3px;min-height:8px;}.at-dots i{width:8px;height:8px;border-radius:50%;}
+.at-d em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#EEF1F5;color:var(--ink-soft);white-space:nowrap;}
+.at-d em.ok{background:#D9F3E1;color:#1F6B42;}.at-d em.warn{background:#FFE9C7;color:#7A4E00;}.at-d em.no{background:none;}
+.at-warn{background:#FFF4DA;border:1.5px solid #F3DC9A;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px;line-height:1.7;}
+.at-link{border:0;background:#fff;border-radius:99px;padding:3px 10px;margin-left:4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#7A4E00;}
+.at-day{font-size:19px;margin:4px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.at-day span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--rule-bg);color:var(--rule-dark,#1F4F8F);}
+.at-c{background:var(--panel,#fff);border:2px solid var(--line);border-left:7px solid var(--cc);border-radius:20px;padding:14px 16px;margin-bottom:14px;}
+.at-c header{display:flex;gap:14px;align-items:flex-start;}
+.at-time{flex:0 0 auto;text-align:center;background:color-mix(in srgb,var(--cc) 14%,#fff);border-radius:14px;padding:8px 10px;min-width:64px;}
+.at-time b{display:block;font-size:18px;}.at-time small{font-size:12.5px;color:var(--ink-soft);font-weight:700;}
+.at-h{flex:1;min-width:0;}.at-h h3{margin:2px 0 4px;font-size:17px;}.at-h p{margin:0 0 4px;font-size:13.5px;color:var(--ink-soft);}
+.at-h .g{color:#1F6B42;font-weight:700;}.at-h .y{color:#8C6200;font-weight:700;}.at-h .r{color:#B83434;font-weight:700;}
+.at-badge{flex:0 0 auto;font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:#FFE9C7;color:#7A4E00;}.at-badge:empty{display:none;}.at-badge.ok{background:#D9F3E1;color:#1F6B42;}
+.at-bar{height:7px;border-radius:99px;background:#EEF1F5;margin:12px 0 4px;overflow:hidden;}.at-bar i{display:block;height:100%;background:#8FD3A8;border-radius:99px;}
+.at-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1.5px dashed var(--line);}
+.at-row>b{flex:1 1 140px;font-size:15px;}
+.at-av{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:color-mix(in srgb,var(--cc) 18%,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+.at-row .att-btns{display:flex!important;gap:6px;grid-column:auto;grid-row:auto;}
+.at-row .att-btns button{padding:7px 12px;font-size:13.5px;}
+.at-row .att-btns [data-st=present][aria-pressed=true]{background:#BDEBCB;color:#1F5A3A;}
+.at-row .att-btns [data-st=late][aria-pressed=true]{background:#FFE3A6;color:#6B4A00;}
+.at-row .att-btns [data-st=absent][aria-pressed=true]{background:#FFC9C9;color:#8E2B2B;}
+.at-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.at-empty{background:var(--panel,#fff);border:2px solid var(--line);border-radius:20px;padding:10px 16px 20px;text-align:center;}
+.at-next{max-width:420px;margin:0 auto 14px;text-align:left;}.at-next p{font-weight:800;margin:0 0 8px;color:var(--ink-soft);font-size:14px;}
+.at-nx{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;margin-bottom:8px;border:2px solid var(--line);border-left:6px solid var(--cc);border-radius:14px;background:#fff;font:inherit;cursor:pointer;color:var(--ink);}
+.at-nx span{color:var(--ink-soft);font-size:13.5px;}
+.at-box{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--rule-bg);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:700;font-size:14px;}
+.week-block .wb-att{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.85);color:#2B2620;border-radius:99px;padding:0 6px;}
+@media (max-width:640px){.at-strip{gap:4px;}.at-d{padding:8px 2px;border-radius:12px;}.at-d b{font-size:16px;}.at-d em{font-size:10px;padding:1px 4px;}.at-c header{flex-wrap:wrap;}.at-row .att-btns{width:100%;}.at-row .att-btns button{flex:1;}}
+
+.rf-log{display:flex;flex-direction:column;gap:6px;}
+.rf-day h4{margin:14px 0 8px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px;}
+.rf-day h4::after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px;}
+.rf-day h4 span{background:var(--rule-bg);color:var(--rule-dark,#1F4F8F);padding:4px 12px;border-radius:99px;font-weight:800;}
+.rf-i{display:flex;gap:12px;align-items:flex-start;background:var(--panel,#fff);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;}
+.rf-i.req.st0{border-left:6px solid #F2A7A7;}.rf-i.req.st1{border-left:6px solid #F3CF73;}.rf-i.req.st2{border-left:6px solid #8FD3A8;}.rf-i.fb{border-left:6px solid #BFA8F5;}
+.rf-ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#F4F6FA;}
+.rf-b{flex:1;min-width:0;}.rf-b p{margin:4px 0 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;}
+.rf-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}.rf-top b{font-size:15.5px;}
+.rf-tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:#E3EEFF;color:#2D4B8E;}.rf-tag.fbt{background:#EDE6FF;color:#5B3FA8;}
+.rf-stars{color:#E0A800;font-size:15px;letter-spacing:1px;}.rf-stars i{font-style:normal;color:#E3E6EB;}
+.rf-steps{display:flex;gap:6px;flex-wrap:wrap;}
+.rf-steps button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.rf-steps [data-st="Mới"][aria-pressed=true]{background:#FFE1E1;border-color:#F2A7A7;color:#A13B3B;}
+.rf-steps [data-st="Đang xử lý"][aria-pressed=true]{background:#FFF1C9;border-color:#F3CF73;color:#7A4E00;}
+.rf-steps [data-st="Hoàn tất"][aria-pressed=true]{background:#D9F3E1;border-color:#8FD3A8;color:#1F6B42;}
+.rf-act{display:flex;flex-direction:column;gap:6px;}
+.rf-sm{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;}
+.rf-sm:hover{background:var(--rule-bg);}.rf-sm.del{border-color:#f0c9c4;}
+.rf-i{position:relative;}
+@media (max-width:520px){.rf-ic{display:none;}.rf-act{position:absolute;top:10px;right:10px;flex-direction:row;}.rf-top{padding-right:84px;}}
+
+.jgs-box{border-radius:20px;padding:10px 8px 8px;margin:10px 0 12px;border:1.5px solid var(--jb);background:var(--jbg);}
+.jgs-box.f{--jc:#2F5E9E;--jb:#C9DDF8;--jbg:#F0F6FF;--jt:#C7DEFF;}
+.jgs-box.p{--jc:#6A4BB5;--jb:#DCCFF7;--jbg:#F7F3FF;--jt:#E2D6FF;}
+.jgs-h{display:flex;align-items:baseline;gap:6px;padding:0 6px 8px;}
+.jgs-h span{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--jc);background:var(--jt);padding:3px 10px;border-radius:99px;}
+.jgs-h small{font-size:12.5px;font-weight:700;color:var(--jc);}
+.jgs-box .jg-job{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--jb)!important;border-radius:14px!important;font-size:15.5px!important;font-weight:800!important;padding:11px 12px!important;margin-bottom:6px;}
+.jgs-box .jg-job.open,.jgs-box .jg-job.active{background:var(--jt)!important;border-color:var(--jt)!important;color:var(--jc)!important;}
+.jgs-e{font-style:normal;font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+.jgs-subs{margin:2px 0 8px 14px;padding:4px 0 4px 10px;border-left:3px solid var(--jt);}
+.jgs-subs .nav-sub{margin-left:0!important;border-radius:12px!important;padding:8px 10px!important;font-size:14.5px!important;font-weight:600!important;color:var(--ink)!important;background:transparent!important;margin-bottom:2px;}
+.jgs-subs .nav-sub:hover{background:#fff!important;}
+.jgs-subs .nav-sub.active{background:#fff!important;color:var(--jc)!important;font-weight:800!important;box-shadow:inset 4px 0 0 var(--jt),0 1px 3px rgba(0,0,0,.08);}
+.jgs-subs .nav-sub.active svg{opacity:1;}
+.jgs-subs .jg-sub-l{margin:10px 0 4px 10px!important;color:var(--jc)!important;opacity:.85;}
+.jgs-subs .jg-sub-l:first-child{margin-top:2px!important;}
+.jgs-ov.active{background:var(--ink)!important;color:#fff!important;}
+
+.jg-f{background:#EAF3FF!important;}.jg-p{background:#F4EFFF!important;}
+.jg-f .jg-l{color:#2F5E9E!important;}.jg-p .jg-l{color:#6A4BB5!important;}
+.jg-f .jg-b[aria-pressed=true]{background:#C7DEFF!important;border-color:#C7DEFF!important;color:#1F4F8F!important;}
+.jg-p .jg-b[aria-pressed=true]{background:#E2D6FF!important;border-color:#E2D6FF!important;color:#4E3394!important;}
+.jg-b[aria-pressed=true] small{color:inherit!important;opacity:.75;}
+.jg-sl.f::before{background:#9DC2F2!important;}.jg-sl.p::before{background:#BCA5F0!important;}
+.jg-subs .active{background:#E2D6FF!important;border-color:#E2D6FF!important;color:#4E3394!important;}
+
+.jg-job>span{display:flex;align-items:center;gap:6px;flex:1;}
+.jgs-cv{display:none;margin-left:auto;font-style:normal;font-size:12px;transition:transform .15s;}
+.jg-job.open .jgs-cv{display:inline-block;}
+.jgs-cv::after{content:'▾';}
+.jg-job.open.col .jgs-cv{transform:rotate(-90deg);}
+
+/* Tông pastel: xanh dương và tím */
+.d-card{--pb:#D6E7FF;--pt:#1F4F8F;}
+.d-card[style*="a-me"],.d-card[style*="a-diary"],.d-card[style*="a-idea"],.d-card[style*="a-lazy"],.d-card[style*="a-wlog"]{--pb:#E6DCFF;--pt:#4E3394;}
+.d-head{background:var(--pb)!important;color:var(--pt)!important;}
+.d-head svg{color:var(--pt);}
+.d-head span{background:#ffffffb0;border-radius:99px;padding:3px 10px;font-size:14px;}
+.d-head span:empty{display:none;}
+.d-head button{border-color:var(--pt)!important;color:var(--pt)!important;background:#ffffffa0!important;}
+.d-head button:hover{background:#fff!important;}
+/* Trang nhật ký: tím pastel */
+.nk-page{background:#FBF8FF!important;color:#2E2450!important;border-color:#DCCFF7!important;box-shadow:0 4px 0 #DCCFF7!important;}
+.nk-page .c-lb,.nk-page .nk-l{color:#5B3FA8!important;}
+.nk-page input,.nk-page textarea{color:#2E2450!important;border-color:#DCCFF7!important;}
+.nk-pick button{border-color:#DCCFF7!important;color:#2E2450!important;}
+.nk-pick [aria-pressed=true]{border-color:#A88BE8!important;background:#E6DCFF!important;}
+.nk-page textarea.nk-text{background:#fff repeating-linear-gradient(to bottom,#fff 0 31px,#E9E1FA 31px 32px) local!important;}
+/* Gợi ý ý tưởng cũ: xanh pastel */
+.id-old{background:#E3EFFF!important;border:1.5px solid #C9DDF8;color:#1F3B66;}
+/* Nút Ghi ý tưởng: tím pastel */
+#ideaFab{background:#E2D6FF!important;color:#4E3394!important;border-color:#fff!important;}
+#ideaFab svg{color:#4E3394;}
+
+/* Mục đang chọn, nhãn khu vực: pastel xanh dương hoặc tím */
+#app{--pb:#D6E7FF;--pt:#1F4F8F;}
+#app[data-area=me],#app[data-area=diary],#app[data-area=idea],#app[data-area=lazy],#app[data-area=wlog]{--pb:#E6DCFF;--pt:#4E3394;}
+#app .nav-item.active:not(.jg-job),#app #subnav .active{background:var(--pb)!important;border-color:var(--pb)!important;color:var(--pt)!important;}
+#app #areaTag{background:var(--pb)!important;color:var(--pt)!important;}
+#areaNav [aria-current=true]{background:var(--pb)!important;color:var(--pt)!important;border-color:var(--pt)!important;}
+
+.vs-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.vs-chips label{cursor:pointer;}.vs-chips input{position:absolute;opacity:0;pointer-events:none;}
+.vs-chips span{display:inline-block;padding:7px 13px;border:2px solid var(--line);border-radius:99px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink-soft);}
+.vs-chips input:checked+span{background:#D6E7FF;border-color:#9DC2F2;color:#1F4F8F;}
+.vs-chips.sq input:checked+span::before{content:'✓ ';}
+.vs-chips input:focus-visible+span{outline:3px solid var(--rule-bg);}
+.vs-ck{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;margin-bottom:12px;font-size:14.5px;}
+.vs-ck input{width:20px;height:20px;accent-color:#6A4BB5;}
+.vs-after{background:#FBF8FF!important;border-color:#DCCFF7!important;}
+.vs-h{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:18px;}
+.vs-h span{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--rule-bg);color:var(--rule-dark,#1F4F8F);}
+.vs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;}
+.vs-c{display:flex;gap:14px;background:var(--panel,#fff);border:2px solid var(--line);border-radius:20px;padding:14px;}
+.vs-c.up{border-color:#C9DDF8;}.vs-c.late{border-color:#F3DC9A;}.vs-c.done{opacity:.92;}
+.vs-date{flex:0 0 64px;height:78px;border-radius:16px;background:#D6E7FF;color:#1F4F8F;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.vs-c.done .vs-date{background:#E7F5EC;color:#1F6B42;}.vs-c.late .vs-date{background:#FFF1C9;color:#7A4E00;}
+.vs-date b{font-size:26px;}.vs-date small{font-size:12px;font-weight:800;}
+.vs-b{flex:1;min-width:0;}.vs-b h3{margin:6px 0 4px;font-size:17px;}
+.vs-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.vs-when{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:#E6DCFF;color:#4E3394;}.vs-when.ok{background:#D9F3E1;color:#1F6B42;}.vs-when.warn{background:#FFF1C9;color:#7A4E00;}
+.vs-tm,.vs-ty{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#F1F4F8;color:var(--ink-soft);}
+.vs-m{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-soft);}
+.vs-links{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0;font-size:13.5px;font-weight:700;}.vs-links a{color:var(--rule-dark,#1F4F8F);}
+.vs-fast{margin-top:8px;padding:6px 10px;border-radius:12px;background:#FFF1C9;color:#6B4A00;font-size:13.5px;font-weight:700;}
+.vs-bring{margin-top:8px;}.vs-bring small{display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-bottom:5px;}
+.vs-bring>div{display:flex;flex-wrap:wrap;gap:6px;}
+.vs-bi{padding:5px 11px;border-radius:99px;border:1.5px dashed var(--line);background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.vs-bi[aria-pressed=true]{border-style:solid;border-color:#8FD3A8;background:#D9F3E1;color:#1F5A3A;}
+.vs-q{margin-top:8px;font-size:13.5px;}.vs-q summary{cursor:pointer;font-weight:700;color:#4E3394;}.vs-q ol{margin:6px 0 0;padding-left:20px;line-height:1.6;}
+.vs-res{margin-top:8px;padding:8px 10px;border-radius:12px;background:#F6F8FB;font-size:13.5px;}.vs-res p{margin:2px 0;}
+.vs-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+@media (max-width:520px){.vs-g{grid-template-columns:1fr;}.vs-date{flex-basis:54px;height:68px;}.vs-date b{font-size:22px;}}
+
+.mc{background:var(--panel,#fff);border:2px solid var(--line);border-radius:22px;padding:14px;margin-bottom:16px;}
+.mc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:17px;}
+.mc-leg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);font-weight:700;}.mc-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:6px;}.mc-leg .g{background:#8FD3A8;}.mc-leg .r{background:#F2A7A7;}
+.mc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.mc-w{text-align:center;font-size:12.5px;font-weight:800;color:var(--ink-soft);padding:2px 0;}
+.mc-d{position:relative;min-height:74px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 7px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer;color:var(--ink);overflow:hidden;text-align:left;}
+.mc-d::before{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--h,0);background:#FFE8E8;z-index:0;opacity:.8;}
+.mc-d>*{position:relative;z-index:1;}
+.mc-d b{font-size:14px;}
+.mc-d.out{opacity:.35;pointer-events:none;}
+.mc-d.today{border-color:#9DC2F2;box-shadow:inset 0 0 0 1.5px #9DC2F2;}.mc-d.today b{color:#1F4F8F;}
+.mc-d.on{border-color:#A88BE8;box-shadow:0 0 0 3px #E6DCFF;}
+.mc-d:hover{border-color:#9DC2F2;}
+.mc-i,.mc-o{font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap;}
+.mc-i{color:#1F7A4D;}.mc-o{color:#B3404A;}
+.mc-day{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px;}
+.mc-dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}.mc-dh>span{font-size:14px;color:var(--ink-soft);flex:1;}
+.mc-hint{margin:10px 2px 0;font-size:13px;color:var(--ink-soft);}
+@media (max-width:560px){.mc{padding:10px;}.mc-g{gap:3px;}.mc-d{min-height:56px;padding:4px;border-radius:9px;}.mc-d b{font-size:12.5px;}.mc-i,.mc-o{font-size:10px;}.mc-leg{display:none;}}
+
+/* Bảng mục tiêu gọn hơn: ảnh nhỏ, nội dung là chính */
+.vb-cols{columns:5 200px!important;column-gap:16px!important;}
+.vb-cols.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))!important;gap:0 16px!important;}
+.vb-card{padding:12px 12px 10px!important;margin:10px 0 18px!important;}
+.vb-card::after{content:'';display:table;clear:both;}
+.vb-pic{float:left;width:58px!important;height:58px;aspect-ratio:auto!important;margin:2px 10px 6px 0;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+.vb-pic svg{width:100%;height:100%;}
+.vb-cat{font-size:11.5px!important;padding:2px 9px!important;margin:2px 0 4px!important;}
+.vb-card h3{font-size:16.5px!important;line-height:1.25!important;}
+.vb-card p{font-size:13.5px!important;line-height:1.4!important;}
+.vb-steps{clear:both;margin-top:8px!important;}
+.vb-steps label{font-size:13.5px!important;padding:4px 0!important;}
+.vb-steps input{width:18px!important;height:18px!important;}
+.vb-foot{clear:both;margin-top:8px!important;}
+.vb-tick{min-height:38px!important;font-size:13.5px!important;padding:5px 10px!important;}
+.vb-tick i{width:17px!important;height:17px!important;}
+.vb-more{margin:6px 0 -2px!important;}
+.vb-word{padding:16px 12px 14px!important;}
+.vb-word b{font-size:44px!important;}
+.vb-word h3{font-size:19px!important;margin-top:4px!important;}
+.vb-word .vb-pic{display:none;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -2082,11 +2391,9 @@ const NAV = [
   {key:'classes', label:'Lớp học', group:'Dạy học: lớp và người'},
   {key:'students', label:'Học sinh', group:'Dạy học: lớp và người'},
   {key:'assistants', label:'Trợ giảng', group:'Dạy học: lớp và người'},
-  {key:'tuition', label:'Học phí', group:'Dạy học: học phí'},
-  {key:'payments', label:'Thanh toán', group:'Dạy học: học phí'},
+  {key:'tuition', label:'Học phí & thu tiền', group:'Dạy học: học phí'},
   {key:'reports', label:'Báo cáo', group:'Dạy học: học phí'},
-  {key:'requests', label:'Yêu cầu', group:'Dạy học: khác'},
-  {key:'feedback', label:'Góp ý', group:'Dạy học: khác'},
+  {key:'requests', label:'Yêu cầu & góp ý', group:'Dạy học: khác'},
 ];
 const NAV_ICONS = {
   overview:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
@@ -2126,16 +2433,18 @@ function jgBar(){
   <div class="jg-sec jg-p"><span class="jg-l">PART TIME · phụ</span><div>${it('teach','Dạy học',(()=>{ const n=state.sessions.filter(s=>s.date===isoDate(new Date())).length; return n?`hôm nay ${n} buổi`:'lớp, lịch, học phí'; })(),'')}${P.map(j=>it('job:'+j.id,escapeHtml(j.name),'','')).join('')}</div></div>
   <button class="jg-add" data-action="jb-add" data-kind="part" aria-label="Thêm công việc">+</button></nav>${g==='teach'?`<div class="jg-subs" role="group" aria-label="Mục của Dạy học">${jgTeachNav().map(n=>`<button data-action="nav" data-view="${n.key}" class="${n.key===currentView?'active':''}">${n.key==='overview'?'Tổng quan':n.label}</button>`).join('')}</div>`:''}`;
 }
+const jgsCol={};
+document.addEventListener('click',e=>{ const el=e.target.closest&&e.target.closest('.jg-job[data-jgs]'); if(!el) return; const k=el.dataset.jgs; if(jgNow()===k){ e.preventDefault(); e.stopImmediatePropagation(); jgsCol[k]=!jgsCol[k]; renderSidebar(); } else jgsCol[k]=false; },true);
 function jgSidebar(){
   const g=jgNow(), it=(view,label,on,extra,ic,cls='')=>`<div class="nav-item ${cls} ${on?'active':''}" data-view="${view}"${extra||''}>${ic||''}<span>${label}</span></div>`;
-  let h=`<div class="nav-group-label">Công việc</div>`+it('work','Tổng quan công việc',g==='all','',NAV_ICONS.work||'');
-  h+=`<div class="nav-group-label jg-sl f">Full time · cố định</div>`+it('center','Trợ lý trung tâm',false,' data-ctab="day"',feeIcon('check',24),'jg-job'+(g==='center'?' open':''));
-  if(g==='center') h+=C_TABS.map(([k,l])=>it('center',k==='day'?'Việc mỗi ngày':l,cTab===k,` data-ctab="${k}"`,C_TAB_ICONS[k],'nav-sub')).join('');
-  h+=state.jobs.filter(j=>j.kind==='full').map(j=>it('job',escapeHtml(j.name),g==='job:'+j.id,` data-job="${j.id}"`,feeIcon('check',24),'jg-job')).join('');
-  h+=`<div class="nav-group-label jg-sl p">Part time · phụ</div>`+it('overview','Dạy học',false,'',NAV_ICONS.overview||'','jg-job'+(g==='teach'?' open':''));
-  if(g==='teach'){ let last=''; jgTeachNav().forEach(n=>{ const t=JG_T[n.group]||n.group; if(t!==last){ h+=`<div class="jg-sub-l">${t}</div>`; last=t; } h+=it(n.key,n.key==='overview'?'Tổng quan':n.label,currentView===n.key,'',NAV_ICONS[n.key]||'','nav-sub'); }); }
-  h+=state.jobs.filter(j=>j.kind==='part').map(j=>it('job',escapeHtml(j.name),g==='job:'+j.id,` data-job="${j.id}"`,feeIcon('check',24),'jg-job')).join('');
-  return h;
+  let h=`<div class="nav-group-label">Công việc</div>`+it('work','Tổng quan công việc',g==='all','',NAV_ICONS.work||'','jgs-ov');
+  let f=it('center','Trợ lý trung tâm<i class="jgs-cv"></i>',g==='center',' data-ctab="day" data-jgs="center"','<i class="jgs-e">🏢</i>','jg-job'+(g==='center'?' open':'')+(jgsCol.center?' col':''));
+  if(g==='center'&&!jgsCol.center) f+=`<div class="jgs-subs">${C_TABS.map(([k,l])=>it('center',k==='day'?'Việc mỗi ngày':l,cTab===k,` data-ctab="${k}"`,C_TAB_ICONS[k],'nav-sub')).join('')}</div>`;
+  f+=state.jobs.filter(j=>j.kind==='full').map(j=>it('job',escapeHtml(j.name),g==='job:'+j.id,` data-job="${j.id}"`,'<i class="jgs-e">💼</i>','jg-job'+(g==='job:'+j.id?' open':''))).join('');
+  let p=it('overview','Dạy học<i class="jgs-cv"></i>',g==='teach',' data-jgs="teach"','<i class="jgs-e">📚</i>','jg-job'+(g==='teach'?' open':'')+(jgsCol.teach?' col':''));
+  if(g==='teach'&&!jgsCol.teach){ let last='', sub=''; jgTeachNav().forEach(n=>{ const t=JG_T[n.group]||n.group; if(t!==last){ sub+=`<div class="jg-sub-l">${t}</div>`; last=t; } sub+=it(n.key,n.key==='overview'?'Tổng quan':n.label,currentView===n.key,'',NAV_ICONS[n.key]||'','nav-sub'); }); p+=`<div class="jgs-subs">${sub}</div>`; }
+  p+=state.jobs.filter(j=>j.kind==='part').map(j=>it('job',escapeHtml(j.name),g==='job:'+j.id,` data-job="${j.id}"`,'<i class="jgs-e">💼</i>','jg-job'+(g==='job:'+j.id?' open':''))).join('');
+  return h+`<div class="jgs-box f"><div class="jgs-h"><span>Full time</span><small>cố định</small></div>${f}</div><div class="jgs-box p"><div class="jgs-h"><span>Part time</span><small>việc phụ</small></div>${p}</div>`;
 }
 function renderSidebar(){
   const scroll = document.getElementById('navScroll');
@@ -2221,10 +2530,10 @@ const PAGE_META = {
   assistants:['Trợ giảng','Danh sách trợ giảng hỗ trợ các lớp'],
   studylog:['Nhật ký học tập','Ghi chép nội dung, ý thức và bài tập về nhà từng buổi'],
   grades:['Điểm số','Theo dõi kết quả kiểm tra của học sinh'],
-  tuition:['Học phí','Tạo và quản lý phiếu học phí hàng tháng'],
-  requests:['Yêu cầu','Các yêu cầu từ phụ huynh và học sinh'],
-  feedback:['Góp ý','Phản hồi từ phụ huynh và học sinh'],
-  payments:['Thanh toán','Ghi nhận các khoản học phí đã thu'],
+  tuition:['Học phí & thu tiền','Phiếu học phí hàng tháng và các lần phụ huynh đóng tiền'],
+  requests:['Yêu cầu & góp ý','Nhật ký yêu cầu và góp ý của phụ huynh, học sinh'],
+  feedback:['Yêu cầu & góp ý','Nhật ký yêu cầu và góp ý của phụ huynh, học sinh'],
+  payments:['Học phí & thu tiền','Phiếu học phí hàng tháng và các lần phụ huynh đóng tiền'],
   settings:['Cài đặt','Thông tin giáo viên và cấu hình sổ lớp'],
 
 };
@@ -2476,7 +2785,7 @@ function attStudents(s){ return state.students.filter(x=>(x.classId===s.classId&
 function attendedCount(studentId,month){
   return state.attendance.filter(a=>{ if(a.studentId!==studentId||a.status==='absent') return false; const s=state.sessions.find(x=>x.id===a.sessionId); return s && monthKey(s.date)===month; }).length;
 }
-function renderAttendance(){
+function renderAttendanceOld(){
   const list = state.sessions.filter(s=>s.date===attDate).sort((a,b)=>a.startTime.localeCompare(b.startTime));
   return `<div class="day-nav"><button class="btn btn-secondary" data-action="att-day" data-step="-1">Hôm trước</button><input type="date" id="attDate" value="${attDate}" aria-label="Ngày điểm danh"><button class="btn btn-secondary" data-action="att-day" data-step="1">Hôm sau</button>${attDate!==isoDate(new Date())?'<button class="btn btn-secondary" data-action="att-day" data-step="0">Về hôm nay</button>':''}</div>` +
   (list.map(s=>{
@@ -2562,7 +2871,7 @@ function remindersHtml(){
 const NOTE_COLORS=['#FFE58A','#FFCFDA','#C9EBD3','#D6E6FF','#E3D8FF'];
 function notesHtml(){
   const mine=state.notes.slice().reverse();
-  return `<div class="panel panel-pad"><div class="panel-title">Giấy nhớ của bạn</div><form id="noteForm" class="note-form"><input name="text" maxlength="300" required autocomplete="off" aria-label="Nội dung giấy nhớ" placeholder="Ví dụ: in phiếu từ vựng cho lớp tối"><button class="btn btn-primary">Dán</button></form>${mine.length?`<div class="notes">${mine.map(n=>`<div class="note" style="background:${NOTE_COLORS[(n.color||0)%NOTE_COLORS.length]}"><p>${escapeHtml(n.text)}</p><button data-action="delete-note" data-id="${n.id}">Xong, gỡ xuống</button></div>`).join('')}</div>`:''}</div>`;
+  return `<div class="panel panel-pad"><div class="panel-title">Giấy nhớ của bạn</div><form id="noteForm" class="note-form"><input name="text" maxlength="300" required autocomplete="off" aria-label="Nội dung giấy nhớ" placeholder="Ví dụ: in phiếu từ vựng cho lớp tối"><button class="btn btn-primary">Dán</button></form>${mine.length?`<div class="pn-grid">${mine.map((n,i)=>`<article class="pn-n pk" style="--c:${NOTE_COLORS[(n.color||0)%NOTE_COLORS.length]};--r:${[-1.5,1.2,-.8,1.6][i%4]}deg"><div class="pk-top"><span></span><button class="pk-ed" data-action="note-edit" data-id="${n.id}" aria-label="Sửa giấy nhớ">✏️ Sửa</button></div><p>${escapeHtml(n.text)}</p><div class="pk-act"><button class="pk-done" data-action="delete-note" data-id="${n.id}">✓ Xong</button></div></article>`).join('')}</div>`:''}</div>`;
 }
 
 /* ---- Sao lưu (không kèm tài khoản và mật khẩu) ---- */
@@ -2782,7 +3091,8 @@ function centerReminders(item){
   if(left) item('book',`Việc trợ lý hôm nay còn <b>${left}/${A.length}</b>`,'center');
   const ml=cOpen('mail').filter(x=>x.status==='Cần trả lời').length; if(ml) item('plane',`<b>${ml} mail</b> cần trả lời`,'center');
   const ld=cOpen('lead').filter(x=>x.status==='Chưa trả lời'||(x.due&&x.due<=t)).length; if(ld) item('people',`<b>${ld} tin nhắn, bình luận</b> cần phản hồi`,'center');
-  cOpen('ppt').filter(x=>x.due&&x.due<=tm).forEach(x=>item('laptop',`PPT <b>${escapeHtml(x.title)}</b> ${x.due<t?'đã quá hạn':x.due===t?'đến hạn hôm nay':'đến hạn ngày mai'}`,'center'));
+  const PP=cOpen('ppt').filter(x=>x.due&&x.due<=tm).sort((a,b)=>a.due.localeCompare(b.due)), pt=x=>`PPT <b>${escapeHtml(x.title)}</b> ${x.due<t?'đã quá hạn':x.due===t?'đến hạn hôm nay':'đến hạn ngày mai'}`;
+  if(PP.length===1) item('laptop',pt(PP[0]),'center'); else if(PP.length){ const od=PP.filter(x=>x.due<t).length; item('laptop',`<b>${PP.length} PPT</b> cần làm${od?`, ${od} bài đã quá hạn`:''}`,'center',PP.map(pt)); }
 }
 
 /* =========================================================
@@ -2832,18 +3142,19 @@ const moodSvg=(i,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-h
 function dDay(d,make){ let x=mine('dDays').find(y=>y.date===d); if(!x){ x={id:uid(),userId:currentUser.id,date:d,mood:null,diary:''}; if(make) state.dDays.push(x); } return x; }
 
 /* ---- Hôm nay ---- */
+let rmSecOpen=true;
 function renderToday(){
   const t=isoDate(new Date()), now=dDate===t, ses=state.sessions.filter(s=>s.date===dDate).sort((a,b)=>a.startTime.localeCompare(b.startTime)), all=Object.keys(D_AREAS).flatMap(a=>dTasksOf(dDate,a)), left=all.filter(x=>!dDone(x,dDate)).length;
   const h=new Date().getHours(), hello=h<11?'Chào buổi sáng':h<14?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối';
   const line=[all.length?(left?`còn ${left} việc cần làm`:`đã xong cả ${all.length} việc`):'chưa ghi việc nào',ses.length?`có ${ses.length} buổi dạy`:''].filter(Boolean).join(', ');
-  const work=[]; if(now) centerReminders((ic,txt)=>work.push(`<button class="remind" data-action="nav" data-view="center"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></button>`));
+  const work=[]; if(now) centerReminders((ic,txt,v,sub)=>work.push(sub?`<details class="rm-g"><summary class="remind"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span><i class="rm-chev"><span class="c">Xem</span><span class="o">Thu gọn</span></i></summary><div class="rm-sub">${sub.map(x=>`<button class="remind" data-action="nav" data-view="center"><span>${x}</span></button>`).join('')}</div></details>`:`<button class="remind" data-action="nav" data-view="center"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></button>`));
   const hs=mine('dHabits'), mins=mine('dStudy').filter(x=>x.date===dDate).reduce((n,x)=>n+x.minutes,0);
   return `<div class="hello"><div class="hello-text"><h2>${now?`${hello}, ${escapeHtml(currentUser.name)}!`:dName(dDate).replace(/^./,c=>c.toUpperCase())}</h2><p>${now?'Hôm nay':'Ngày này'} ${line}.</p>${dNav().replace('class="day-nav"','class="day-nav" style="margin:0;"')}</div>${squirrelScene()}</div>
   ${healthStrip()}${moneyStrip()}${visionMini()}${now?`<div class="mb16">${ftCard()}</div>`:''}<div class="panel panel-pad mb16">${dAdd('')}</div>${dLateHtml('')}
   <div class="d-3">
    ${dCard('var(--a-life)','Sinh hoạt','life',dCount('life'),'life',dList(dDate,'life')+(hs.length?`<h4>Thói quen</h4><div class="hchips">${hs.map(x=>`<button data-action="d-habit" data-id="${x.id}" data-d="${dDate}" aria-pressed="${!!x.on[dDate]}">${escapeHtml(x.name)}</button>`).join('')}</div>`:''))}
    ${dCard('var(--a-me)','Học hành','me',dCount('study'),'study',`${mins?`<h4>Đã học ${mins} phút</h4>`:''}${dList(dDate,'study')}`)}
-   ${dCard('var(--a-teach)','Công việc','teach',dCount('work','teach'),'work',`<h4>Trợ lý trung tâm</h4>${work.join('')||'<div class="d-none">Việc trợ lý hôm nay đã xong hết.</div>'}${state.jobs.map(j=>{const p=jbProg(j,dDate);return p[1]?`<button class="remind" data-action="jb-open" data-id="${j.id}"><span class="ic">${feeIcon('check',19)}</span><span>${escapeHtml(j.name)}: xong ${p[0]}/${p[1]} việc</span></button>`:'';}).join('')}<h4>Việc cần làm</h4>${dList(dDate,'work')}<h4>Dạy học</h4>${ses.map(s=>{const cl=classById(s.classId);return `<div class="sess-row"><div class="sess-time" style="background:${cl?cl.color:'#777'}">${s.startTime}<small>${s.endTime}</small></div><div class="mid"><b>${cl?escapeHtml(cl.name):'Lớp đã xoá'}</b>${cl?studentsOfClass(cl.id).length:0} học sinh${sesOnl(s)?'<br>'+sesOnl(s):''}</div>${cl?lessonBtn(s):''}</div>`;}).join('')||'<div class="d-none">Không có buổi dạy.</div>'}${now?lessonToday():''}<h4>Việc chuẩn bị</h4>${dList(dDate,'teach')}`)}
+   ${dCard('var(--a-teach)','Công việc','teach',dCount('work','teach'),'work',`<details class="rm-sec"${rmSecOpen?' open':''} ontoggle="rmSecOpen=this.open"><summary><h4>Trợ lý trung tâm</h4>${work.length?`<i class="rm-chev" aria-hidden="true"></i>`:''}</summary>${work.join('')||'<div class="d-none">Việc trợ lý hôm nay đã xong hết.</div>'}</details>`+`${state.jobs.map(j=>{const p=jbProg(j,dDate);return p[1]?`<button class="remind" data-action="jb-open" data-id="${j.id}"><span class="ic">${feeIcon('check',19)}</span><span>${escapeHtml(j.name)}: xong ${p[0]}/${p[1]} việc</span></button>`:'';}).join('')}<h4>Việc cần làm</h4>${dList(dDate,'work')}<h4>Dạy học</h4>${ses.map(s=>{const cl=classById(s.classId);return `<div class="sess-row"><div class="sess-time" style="background:${cl?cl.color:'#777'}">${s.startTime}<small>${s.endTime}</small></div><div class="mid"><b>${cl?escapeHtml(cl.name):'Lớp đã xoá'}</b>${cl?studentsOfClass(cl.id).length:0} học sinh${sesOnl(s)?'<br>'+sesOnl(s):''}</div>${cl?lessonBtn(s):''}</div>`;}).join('')||'<div class="d-none">Không có buổi dạy.</div>'}${now?lessonToday():''}<h4>Việc chuẩn bị</h4>${dList(dDate,'teach')}`)}
   </div>${diaryMini(dDate)}`;
 }
 
@@ -2872,7 +3183,7 @@ const jbBar=([n,m])=>m?`<div class="grow jb-g"><i style="width:${n/m*100}%"></i>
 function jbCard(j){ return `<div class="jb-card"><div class="jb-h"><b>${escapeHtml(j.name)}</b>${j.kind==='full'?'<span class="jb-b f">Full time</span>':'<span class="jb-b p">Part time</span>'}</div><p>${escapeHtml([j.place,j.sched].filter(Boolean).join(' · ')||'Chưa ghi nơi làm và giờ làm')}</p>${(j.tasks||[]).length?jbBar(jbProg(j,isoDate(new Date()))):'<small class="jb-p">Chưa có danh sách việc mỗi ngày</small>'}<div class="jb-a"><button class="btn btn-primary btn-sm" data-action="jb-open" data-id="${j.id}">Mở</button><button class="btn btn-secondary btn-sm" data-action="jb-edit" data-id="${j.id}">Sửa</button></div>${payLine(j.id)}</div>`; }
 const jbNav=k=>state.jobs.filter(j=>j.kind===k).map(j=>`<div class="nav-item ${currentView==='job'&&jbCur===j.id?'active':''}" data-view="job" data-job="${j.id}">${feeIcon('check',24)}<span>${escapeHtml(j.name)}</span></div>`).join('');
 function renderWork(){
-  const t=isoDate(new Date()), out=[]; centerReminders((ic,txt)=>out.push(`<div class="remind"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></div>`));
+  const t=isoDate(new Date()), out=[]; centerReminders((ic,txt,v,sub)=>out.push(sub?`<details class="rm-g"><summary class="remind"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span><i class="rm-chev"><span class="c">Xem</span><span class="o">Thu gọn</span></i></summary><div class="rm-sub">${sub.map(x=>`<div class="remind"><span>${x}</span></div>`).join('')}</div></details>`:`<div class="remind"><span class="ic">${feeIcon(ic,19)}</span><span>${txt}</span></div>`));
   const ses=state.sessions.filter(s=>s.date===t), cls=state.classes.filter(c=>!c.archived&&!clsEnded(c)).length;
   const center=`<div class="jb-card jb-main"><div class="jb-h"><b>Trợ lý trung tâm</b><span class="jb-b f">Full time</span></div><p>Mail, CV, tin nhắn tuyển sinh, check lớp, PPT, báo cáo gửi sếp</p>${jbBar(jbCenterProg(t))}${out.filter(x=>!x.includes('Việc trợ lý hôm nay')).slice(0,3).join('')}<div class="jb-a"><button class="btn btn-primary btn-sm" data-action="c-tab" data-tab="day">Việc trợ lý hôm nay</button><button class="btn btn-secondary btn-sm" data-action="c-tab" data-tab="report">Báo cáo gửi sếp</button></div>${payLine('center')}</div>`;
   const teach=`<div class="jb-card jb-main"><div class="jb-h"><b>Dạy học</b><span class="jb-b p">Part time</span></div><p>${ses.length?`Hôm nay có ${ses.length} buổi dạy`:'Hôm nay không có buổi dạy'}${cls?`, đang dạy ${cls} lớp`:''}</p><div class="hchips">${[['overview','Tổng quan'],['schedule','Lịch dạy'],['plans','Giáo án'],['hw','Bài tập'],['attendance','Điểm danh'],['students','Học sinh'],['tuition','Học phí']].map(([v,l])=>`<button data-action="nav" data-view="${v}">${l}</button>`).join('')}</div>${payLine('teach')}</div>`;
@@ -3219,7 +3530,7 @@ function hChart(P,unit,fix){
 
 /* ---- Theo dõi mỗi ngày ---- */
 /* Phân loại và lịch dùng thuốc. Số lần dùng luôn do người dùng ghi theo đơn, sổ không tự gợi ý liều. */
-const H_T={uong:['Thuốc uống','#1F6FC4'],vita:['Vitamin, bổ sung','#C77700'],mat:['Nhỏ mắt, mũi, tai','#0E7C86'],boi:['Bôi ngoài da','#B4487A'],goi:['Dầu gội, sữa tắm','#7A6AC2'],xit:['Xịt, hít, súc họng','#3F7A5C'],tiem:['Tiêm, miếng dán','#D6453F'],khac:['Loại khác','#6B7785']};
+const H_T={uong:['Thuốc uống','#1F6FC4','💊'],vita:['Vitamin, bổ sung','#C77700','🍊'],mat:['Nhỏ mắt, mũi, tai','#0E7C86','💧'],boi:['Bôi ngoài da','#B4487A','🧴'],goi:['Dầu gội, sữa tắm','#7A6AC2','🫧'],xit:['Xịt, hít, súc họng','#3F7A5C','🌬️'],tiem:['Tiêm, miếng dán','#D6453F','💉'],khac:['Loại khác','#6B7785','🩹']};
 function hType(m){
   if(H_T[m.type]) return m.type; const s=[m.name,m.dose,m.note].filter(Boolean).join(' ').normalize('NFC').toLowerCase(), p=plainText(s);
   const R=[['goi',/gội|sữa tắm|shampoo/,/dau goi|sua tam/],['mat',/nhỏ mắt|nhỏ mũi|nhỏ tai|rohto|nước mắt nhân tạo/,/nho mat|nho mui|nho tai/],['xit',/xịt|khí dung|hít|súc họng|súc miệng|spray/,/xit mui|xit hong|suc hong|suc mieng/],['tiem',/tiêm|miếng dán|insulin/,/mieng dan/],['boi',/bôi|thoa|thuốc mỡ|cream|lotion|ointment|(^|\s)kem(\s|$)|(^|\W)gel(\W|$)/,/boi ngoai|thuoc mo/],['vita',/vitamin|vimin|calci|canxi|omega|biotin|collagen|men vi sinh|probiotic|kẽm|zinc|bổ sung/,/bo sung/],['uong',/viên|uống|ống|gói|siro|viên nang|\d\s*mg/,/uong|vien/]];
@@ -3307,6 +3618,7 @@ const fxRange=(m,a,b)=>Object.entries(m.fx||{}).filter(([d])=>d>=a&&d<=b).sort((
 function hLogHist(){ const L=state.hLogs.filter(x=>x.date!==hDate&&x.date>=dShift(isoDate(new Date()),-30)).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))); if(!L.length) return '';
   const by=[]; L.forEach(x=>{ const g=by.at(-1); g&&g[0]===x.date?g[1].push(x):by.push([x.date,[x]]); });
   return `<div class="panel panel-pad"><div class="panel-title">Triệu chứng đã ghi 30 ngày gần đây</div>${by.map(([d,X])=>`<div class="hh-d"><button class="hh-dd" data-action="h-goto" data-d="${d}">${dName(d).replace(/^./,c=>c.toUpperCase())}${/^Hôm/.test(dName(d))?'':''}, ${fmtDate(d)}</button>${X.map(x=>`<div class="hm"><div><b>${escapeHtml(x.sym)}</b> ${hLvl(x.level)}<small>${escapeHtml([x.time,hName(x.cond),x.note].filter(Boolean).join(', '))}${typeof hAfterText==='function'&&hAfterText(x)?`<span class="sy-a">💊 ${escapeHtml(hAfterText(x))}</span>`:''}</small></div><div class="sy-btn"><button class="btn btn-secondary btn-sm" data-action="h-edit" data-kind="log" data-id="${x.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="h-del" data-kind="log" data-id="${x.id}">Xoá</button></div></div>`).join('')}</div>`).join('')}</div>`; }
+const hMcOpen={};
 function hMedRow(m,d){
   const q=hFreq(m), on=hTaken(m,d), t=isoDate(new Date()), g=hGot(m,d), w=d===t?hWait(m):null, l=d===t&&q.f!=='times'?hLast(m):null, nm=escapeHtml(hShort(m));
   const chip=x=>`<button data-action="h-dose" data-id="${m.id}" data-t="${x}" class="ok" aria-label="${nm}, đã dùng lúc ${x}, bấm để sửa">${feeIcon('check',18)}${x}</button>`;
@@ -3320,7 +3632,9 @@ function hMedRow(m,d){
   const week=`<div class="hw" role="group" aria-label="Các ngày trong tuần">${hWeekDays(d).map(([a,x],i)=>{ const n=hTaken(m,x).length, full=n&&(q.f==='prn'||hGot(m,x).got>=q.n); return `<button data-action="h-goto" data-id="${m.id}" data-d="${x}" class="${full?'ok':n?'half':''}${x===d?' now':''}${(m.dw||[]).includes(i)?' plan':''}" aria-label="${a} ${fmtDate(x)}, đã dùng ${n} lần">${a}${full?feeIcon('check',14)+(q.n>1||q.f==='prn'?'':''):n?`<em>${n}/${q.n}</em>`:'<em></em>'}</button>`; }).join('')}</div>`;
   const opt=(a,b,v,u)=>Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<option value="${n}"${n===v?' selected':''}>${n} ${u}</option>`).join('');
   const foot=q.none?`<form class="hq" data-hq="${m.id}"><label>Số lần mỗi ngày<select class="c-in" name="n" required><option value="">Chọn</option>${opt(1,12,0,'lần')}<option value="prn">Nhiều lần, không cố định</option></select></label><label>Số ngày mỗi tuần<select class="c-in" name="wk">${opt(1,7,7,'ngày')}</select></label><button class="btn btn-primary btn-sm">Lưu</button></form>`:`<div class="hsc"><span>🗓️ ${hSched(m)}${q.guess?', sổ đọc từ liều bạn ghi':''}</span><button class="hset" data-action="h-edit" data-kind="med" data-id="${m.id}">✏️ Sửa lịch</button></div>`, off=hStop(m), end=`<div class="he"><span>${hTotalText(m)}</span>${off?`<span>${escapeHtml(hEndTxt(off))}</span><button class="hset" data-action="h-resume" data-id="${m.id}">↩ Uống lại</button>`:`<button class="hset hset-stop" data-action="h-stop" data-id="${m.id}">⏹ Đánh dấu đã ngừng</button>`}</div>`;
-  return `<div class="hm hm2"><div>${hTitle(m)}<small>${escapeHtml(hLines([m.dose,m.note,hName(m.cond)]))}</small></div><p class="ht">${st}${sub?`<span>${sub}</span>`:''}${hRemTimes(m).length&&!off?`<span class="hrm">Nhắc lúc ${hRemTimes(m).join(', ')}</span>`:''}</p>${week}<div class="hd">${bt}</div>${off?'':fxChip(m,d)}${off?'':foot}${end}</div>`;
+  const body=`<div class="hm hm2"><div>${hTitle(m)}<small>${escapeHtml(hLines([m.dose,m.note,hName(m.cond)]))}</small></div><p class="ht">${st}${sub?`<span>${sub}</span>`:''}${hRemTimes(m).length&&!off?`<span class="hrm">Nhắc lúc ${hRemTimes(m).join(', ')}</span>`:''}</p>${week}<div class="hd">${bt}</div>${off?'':fxChip(m,d)}${off?'':foot}${end}</div>`;
+  const done=q.f==='prn'?false:g.got>=g.need&&g.need>0, op=hMcOpen[m.id+'|'+d]??!done, pill=off?'<span class="hmc-p off">Đã ngừng</span>':q.f==='prn'?`<span class="hmc-p">${on.length} lần</span>`:`<span class="hmc-p${done?' ok':''}">${done?'✓ ':''}${g.got}/${g.need} lần</span>`;
+  return `<details class="hmc" style="--mc:${H_T[hType(m)][1]}"${op?' open':''} data-hmc="${m.id}|${d}"><summary onclick="hMcOpen[this.parentElement.dataset.hmc]=!this.parentElement.open"><span class="hmc-ic">${H_T[hType(m)][2]||'💊'}</span><span class="hmc-n"><b>${nm}</b><small>${escapeHtml(hSlotTxt(m)||(q.f==='prn'?'Dùng khi cần':q.f==='times'?'Lúc '+m.times.join(', '):q.none?'Chưa đặt lịch':q.n+' lần/ngày'))}</small></span>${pill}<span class="hmc-cv" aria-hidden="true">▾</span></summary>${body}</details>`;
 }
 const hShort=m=>{ const i=m.name.indexOf('('); return i>1&&m.name.length>38?m.name.slice(0,i).trim():m.name; };
 const hGroup=(M,row)=>Object.keys(H_T).map(k=>[k,M.filter(m=>hType(m)===k)]).filter(x=>x[1].length).map(([k,L])=>`<div class="hg"><h4><i style="background:${H_T[k][1]}"></i>${H_T[k][0]}<span>${L.length} loại</span></h4>${L.map(row).join('')}</div>`).join('');
@@ -3410,7 +3724,7 @@ const hMonDay=d=>`${H_D[(dObj(d).getDay()+6)%7]}, ${fmtDateFull(d)}`;
 function hByDay(L,row){ const D=[...new Set(L.map(x=>x.date))].reverse(); return D.map(d=>`<div class="rd"><h5>${hMonDay(d)}</h5>${L.filter(x=>x.date===d).map(row).join('')}</div>`).join(''); }
 function hPaper(r){
   const rich={
-    'Bệnh đang theo dõi':()=>r.C.map(c=>`<article class="rc"><header><b>${escapeHtml(c.name)}</b><span class="badge ${c.status==='Đã khỏi'?'badge-good':c.status==='Đang điều trị'?'badge-warn':'badge-neutral'}">${escapeHtml(c.status)}</span></header>${c.since||c.doctor?`<p class="rs">${escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor].filter(Boolean).join(', '))}</p>`:''}${c.allergy?`<p class="ra"><b>Cần tránh:</b> ${escapeHtml(c.allergy)}</p>`:''}${hRich(c.note)}</article>`).join(''),
+    'Bệnh đang theo dõi':()=>r.C.map(c=>{ const body=`${c.allergy?`<p class="ra"><b>Cần tránh:</b> ${escapeHtml(c.allergy)}</p>`:''}${hRich(c.note)}`, top=`<header><b>${escapeHtml(c.name)}</b><span class="badge ${c.status==='Đã khỏi'?'badge-good':c.status==='Đang điều trị'?'badge-warn':'badge-neutral'}">${escapeHtml(c.status)}</span></header>${c.since||c.doctor?`<p class="rs">${escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor].filter(Boolean).join(', '))}</p>`:''}`; return body.trim()?`<details class="rc rcd" open><summary><div>${top}</div><i class="fold-ic" aria-hidden="true"></i></summary>${body}</details>`:`<article class="rc">${top}</article>`; }).join(''),
     'Thuốc trong thời gian này':()=>hGroup(r.M,m=>{ const s=hMedStat(m,hFrom,hTo), q=hFreq(m); return `<div class="rm"><div>${hTitle(m)}${hLines([m.dose,m.note])?`<small>${escapeHtml(hLines([m.dose,m.note]))}</small>`:''}${hEnd(m)?`<em class="end">⏹ ${escapeHtml(hEndTxt(hEnd(m)))}</em>`:`<em class="${q.none?'no':''}">${escapeHtml(hSched(m))}</em>`}${fxRange(m,hFrom,hTo).map(([d,x])=>`<small class="rfx">💬 ${fmtDate(d)}: ${escapeHtml(fxLine(x))}</small>`).join('')}</div><div class="rk">${hEnd(m)&&!s.got?`<b class="rk-end">Đã ngừng</b>`:`<b>${s.need&&!hEnd(m)?`${s.got}/${s.need}`:s.got}</b><small>lần đã ghi${s.got?`<br>${s.days} ngày dùng`:''}${s.from?`<br>từ ${fmtDate(s.from)}`:''}</small>`}</div></div>`; }),
     'Triệu chứng, tóm tắt':()=>r.Y.map(L=>{ const v=L.reduce((n,x)=>n+x.level,0)/L.length, mx=L.reduce((m,x)=>x.level>m.level?x:m); return `<div class="ry"><div><b>${escapeHtml(L[0].sym)}</b><span>${L.length} lần</span></div><div class="rb" role="img" aria-label="Mức trung bình ${num1(v)} trên 10"><i style="width:${Math.max(2,v*10)}%"></i></div><small>Trung bình <b>${num1(v)}/10</b>, nặng nhất <b>${mx.level}/10</b> ngày ${fmtDate(mx.date)}</small></div>`; }).join(''),
     'Triệu chứng, từng lần':()=>hByDay(r.G,x=>`<div class="rl"><time>${x.time||''}</time><div><b>${escapeHtml(x.sym)}</b>${x.note?`<small>${escapeHtml(x.note)}</small>`:''}${hAfterText(x)?`<small class="sy-a">💊 ${escapeHtml(hAfterText(x))}</small>`:''}</div>${hLvl(x.level)}</div>`),
@@ -3418,7 +3732,7 @@ function hPaper(r){
     'Điều muốn hỏi bác sĩ':()=>`<div class="rq"><ul>${r.S.find(s=>s.h==='Điều muốn hỏi bác sĩ').L.flatMap(hClean).map(x=>`<li>${escapeHtml(x.replace(/^(\d{1,2}[.)]|[-•*])\s+/,''))}</li>`).join('')}</ul></div>`
   };
   const n=[[r.C.length,'bệnh'],[r.M.length,'thuốc'],[r.G.length,'lần ghi triệu chứng'],[r.E.length,'lần đo']].filter(x=>x[0]);
-  return `<div class="rp"><div class="rh"><h3>Tóm tắt sức khoẻ</h3><p>${fmtDateFull(hFrom)} – ${fmtDateFull(hTo)}</p><p>${escapeHtml(r.who.join('. '))}</p><div>${n.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></div>${r.S.map(s=>`<section><h4>${escapeHtml(s.h)}</h4>${rich[s.h]?rich[s.h]():`<ul class="rg">${s.L.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`}</section>`).join('')}</div>`;
+  return `<div class="rp"><div class="rh"><h3>Tóm tắt sức khoẻ</h3><p>${fmtDateFull(hFrom)} – ${fmtDateFull(hTo)}</p><p>${escapeHtml(r.who.join('. '))}</p><div>${n.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></div>${r.S.map(s=>`<section><details class="rpd" open><summary><h4>${escapeHtml(s.h)}</h4><i class="fold-ic" aria-hidden="true"></i></summary>${rich[s.h]?rich[s.h]():`<ul class="rg">${s.L.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`}</details></section>`).join('')}</div>`;
 }
 /* ---- Hồ sơ sức khoẻ: chiều cao, cân nặng, BMI, nhóm máu… ---- */
 const HP_BL=['A','B','AB','O'];
@@ -3541,6 +3855,7 @@ const HS={
 function hTimes(s){ const out=[]; for(const p of String(s||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean)){ const m=p.match(/^(\d{1,2})(?:\s*[:hg]\s*(\d{1,2})?)?$/i); if(!m||+m[1]>23||+(m[2]||0)>59) return null; out.push(m[1].padStart(2,'0')+':'+(m[2]||'0').padStart(2,'0')); } return [...new Set(out)].sort(); }
 function hOpen(k,x){
   if(k==='med') return hMedForm(x);
+  if(k==='visit') return hVisitForm(x);
   const S=HS[k], v=x||{from:hDate,date:k==='visit'?isoDate(new Date()):'',since:isoDate(new Date())}, val=f=>f==='times'?(v.times||[]).join(', '):v[f]||'';
   const one=([f,l,t,o])=>`<div class="field"><label>${l}${t==='a'?`<textarea name="${f}" rows="3">${escapeHtml(val(f))}</textarea>`:t==='s'?`<select name="${f}">${o.map(q=>`<option${q===val(f)?' selected':''}>${q}</option>`).join('')}</select>`:t==='c'?`<select name="${f}">${hCondOpts(val(f))}</select>`:`<input name="${f}" type="${t==='d'?'date':t==='h'?'time':'text'}" autocomplete="off" ${o===1?'required':''} value="${escapeHtml(val(f))}"${f==='times'?' placeholder="7:00, 19:00"':''}>`}</label></div>`;
   openModal((x?'Sửa ':'Thêm ')+S.name,`<form id="modalForm">${S.f.map(one).join('')}${k==='visit'?`<label class="check-chip" style="display:inline-flex;margin-bottom:14px;"><input type="checkbox" name="done" value="1" ${v.done?'checked':''}> Đã khám xong</label>`:''}<div class="modal-foot" style="padding:0;">${x?`<button type="button" class="btn btn-danger" data-action="h-del" data-kind="${k}" data-id="${x.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{
@@ -3553,7 +3868,7 @@ function renderHMeds(){
   return `${H_NOTE}<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Bệnh đang theo dõi</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="cond">Thêm bệnh</button></div>${C.map(c=>`<div class="hm"><div><b>${escapeHtml(c.name)}</b> <span class="badge ${c.status==='Đã khỏi'?'badge-good':c.status==='Đang điều trị'?'badge-warn':'badge-neutral'}">${escapeHtml(c.status)}</span><small>${escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor,c.allergy&&'Cần tránh: '+c.allergy,c.note].filter(Boolean).join('\n'))}</small></div>${hEditBtns('cond',c)}</div>`).join('')||cuteEmpty('Thêm bệnh hoặc vấn đề bạn muốn theo dõi.')}</div>
   <div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Thuốc</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="med">Thêm thuốc</button></div>${hGroup(M.filter(m=>hMedOn(m,t)&&!hOff(m,t)),hRow)||(M.length?'':cuteEmpty('Chưa có thuốc nào.'))}${[['Chưa tới ngày dùng',M.filter(m=>m.from>t)],['Đã ngừng',M.filter(m=>m.from<=t&&(!hMedOn(m,t)||hOff(m,t)))]].map(([l,L])=>L.length?`<div class="hg"><h4>${l}<span>${L.length} loại</span></h4>${L.map(hRow).join('')}</div>`:'').join('')}<p class="panel-sub" style="margin:10px 0 0;line-height:1.5;">Nếu quên uống hoặc muốn ngừng thuốc, hãy hỏi bác sĩ hoặc dược sĩ, đừng tự uống bù gấp đôi.</p></div></div>`;
 }
-function renderHVisits(){
+function renderHVisitsOld(){
   const t=isoDate(new Date()), U=hNext(), P=state.hVisits.filter(v=>!U.includes(v)).sort((a,b)=>b.date.localeCompare(a.date)), row=v=>`<div class="hm"><div><b>${fmtDateFull(v.date)}${v.time?', '+v.time:''}</b> ${v.done?'<span class="badge badge-good">Đã khám</span>':v.date<t?'<span class="badge badge-warn">Đã qua ngày, chưa ghi kết quả</span>':''}<small>${escapeHtml([[v.place,v.doctor,hName(v.cond)].filter(Boolean).join(', '),v.prep&&'Cần hỏi, cần mang: '+v.prep,v.result&&'Kết quả: '+v.result].filter(Boolean).join('\n'))}</small></div>${hEditBtns('visit',v)}</div>`;
   return `<div class="row mb16"><button class="btn btn-primary" data-action="h-add" data-kind="visit">Thêm lịch khám</button></div><div class="c-two"><div class="panel panel-pad"><div class="panel-title">Sắp tới</div>${U.map(row).join('')||cuteEmpty('Chưa có lịch khám sắp tới.')}</div><div class="panel panel-pad"><div class="panel-title">Đã qua</div>${P.map(row).join('')||'<div class="d-none">Chưa có lần khám nào.</div>'}</div></div>`;
 }
@@ -3612,6 +3927,7 @@ async function healthAction(a,id,t){
   if(a==='h-goto'){ hDate=t.getAttribute('data-d'); renderView(); document.querySelector(`[data-action=h-goto][data-id='${id}'][data-d='${hDate}']`)?.focus({preventScroll:true}); }
   if(a==='h-stop'&&m) hStopForm(m); if(a==='h-stopx'&&m) hStopForm(m,1); if(a==='h-resume'&&m) hResume(m);
   if(a==='h-add') hOpen(k,null);
+  if(a==='h-vtick'){ const v=state.hVisits.find(y=>y.id===id), b=v&&(v.bring||[])[Number(t.getAttribute('data-i'))]; if(b){ v.bringOk=(v.bringOk||[]).includes(b)?v.bringOk.filter(z=>z!==b):[...(v.bringOk||[]),b]; scheduleSave(); renderView(); } return; }
   if(a==='h-fx'){ const m=state.hMeds.find(y=>y.id===id); if(m) fxForm(m,hDate); return; }
   if(a==='h-fxdel'){ const m=state.hMeds.find(y=>y.id===id); if(m&&await ask('Xoá ghi chép cảm nhận ngày này?')){ delete (m.fx||{})[hDate]; closeModal(); scheduleSave(); renderView(); } return; }
   if(a==='h-edit'&&k==='log'){ const x=state.hLogs.find(y=>y.id===id); if(x) hLogEdit(x); return; }
@@ -3810,7 +4126,7 @@ function renderPlans(){
 }
 function lpListHtml(){
   const q=plainText(lpQ).trim(), L=state.lPlans.filter(p=>(lpCls==='all'||p.classId===lpCls)&&(!q||plainText([p.title,p.vocab,p.gram,p.goal].join(' ')).includes(q))).sort((a,b)=>(b.date||'9999').localeCompare(a.date||'9999'));
-  return L.length?`<div class="lp-g">${L.map(p=>`<article class="lp-c"><div class="row between gap10" style="align-items:flex-start;"><h3>${escapeHtml(p.title||'Chưa đặt tên')}</h3><span class="badge ${LP_ST[p.st][1]}">${LP_ST[p.st][0]}</span></div><p>${[escapeHtml(clName(p.classId)),p.date?fmtDateFull(p.date):'chưa có ngày'].join(', ')}</p><p>${[p.steps.length+' bước, '+lpMin(p)+' phút',lpVocab(p).length+' từ vựng'].join(', ')}</p><div class="c-act"><button class="btn btn-primary btn-sm" data-action="l-open" data-id="${p.id}">Mở</button><button class="btn btn-secondary btn-sm" data-action="l-hwnew" data-plan="${p.id}">Giao bài tập</button><button class="btn btn-secondary btn-sm" data-action="l-dup" data-id="${p.id}">Nhân bản</button></div></article>`).join('')}</div>`:`<div class="panel panel-pad">${cuteEmpty(state.lPlans.length?'Không có giáo án nào khớp.':'Chưa có giáo án nào. Bấm Soạn giáo án mới để bắt đầu.')}</div>`;
+  return L.length?`<div class="lp-g">${L.map(p=>`<article class="lp-c"><div class="row between gap10" style="align-items:flex-start;"><h3>${escapeHtml(p.title||'Chưa đặt tên')}</h3><span class="badge ${LP_ST[p.st][1]}">${LP_ST[p.st][0]}</span></div><p>${[escapeHtml(clName(p.classId)),p.date?fmtDateFull(p.date):'chưa có ngày'].join(', ')}</p><p>${[p.steps.length+' bước, '+lpMin(p)+' phút',lpVocab(p).length+' từ vựng'].join(', ')}</p><div class="c-act"><button class="btn btn-primary btn-sm" data-action="l-open" data-id="${p.id}">✏️ Mở, sửa</button><button class="btn btn-secondary btn-sm" data-action="l-hwnew" data-plan="${p.id}">Giao bài tập</button><button class="btn btn-secondary btn-sm" data-action="l-dup" data-id="${p.id}">Nhân bản</button><button class="btn btn-danger btn-sm" data-action="l-del" data-id="${p.id}">Xoá</button></div></article>`).join('')}</div>`:`<div class="panel panel-pad">${cuteEmpty(state.lPlans.length?'Không có giáo án nào khớp.':'Chưa có giáo án nào. Bấm Soạn giáo án mới để bắt đầu.')}</div>`;
 }
 /* ---- Bài tập ---- */
 const hwSt=(h,id)=>(h.subs[id]&&h.subs[id].st)||'no', hwIds=h=>Object.keys(h.subs).filter(id=>studentById(id)), hwN=h=>hwIds(h).length, hwDone=h=>hwIds(h).filter(id=>['ok','late'].includes(hwSt(h,id))).length;
@@ -4006,15 +4322,15 @@ setInterval(ftTick,1000);
 document.addEventListener('input',e=>{ if(e.target.matches&&e.target.matches('[data-ft-task]')){ ft.task=e.target.value; ftSave(); } });
 document.addEventListener('visibilitychange',ftTick);
 /* ---- Giấy note ghim theo từng mục: làm xong thì gỡ, vẫn ghim lại được ---- */
-const PN_A={life:'Sinh hoạt',health:'Sức khoẻ',money:'Chi tiêu',me:'Học hành',teach:'Công việc'}, PN_C=[['vang','#FFF0A6'],['hong','#FFD9E2'],['xanh','#D5EBFF'],['la','#D7F3DC']];
+const PN_A={life:'Sinh hoạt',health:'Sức khoẻ',money:'Chi tiêu',me:'Học hành',teach:'Công việc'}, PN_C=[['vang','#FFF1A8','Vàng'],['hong','#FFD6E0','Hồng'],['xanh','#D3E8FF','Xanh dương'],['la','#D4F2DC','Xanh lá'],['tim','#E6DCFF','Tím'],['dao','#FFDCC6','Hồng đào'],['bacha','#CBF0E8','Bạc hà'],['kem','#F5EAD8','Kem']];
 const pnOpen={};
 function pnArea(v){ const a=AREA_OF[v]; if(a) return PN_A[a]?a:''; return NAV.some(n=>n.key===v)?'teach':''; }
 function pnBoard(){
   const a=pnArea(currentView); if(!a||!currentUser) return ''; const L=state.pNotes.filter(x=>x.area===a), on=L.filter(x=>!x.done).sort((x,y)=>(y.at||'').localeCompare(x.at||'')), off=L.filter(x=>x.done).sort((x,y)=>(y.done||'').localeCompare(x.done||'')), open=pnOpen[a]||!on.length&&pnOpen[a]!==false&&false;
   const col=c=>(PN_C.find(x=>x[0]===c)||PN_C[0])[1];
-  const form=`<form id="pnAdd" class="pn-add" data-area="${a}"><label class="pn-lb">Ghi việc cần nhớ<textarea class="c-in" name="text" rows="2" maxlength="300" required placeholder="Ví dụ: mua thêm sữa, gọi phụ huynh bé An"></textarea></label><div class="pn-row"><div class="pn-col" role="radiogroup" aria-label="Màu giấy">${PN_C.map(([k,v],i)=>`<label style="--c:${v}"><input type="radio" name="color" value="${k}"${i?'':' checked'}><span class="sr-only">${['Vàng','Hồng','Xanh dương','Xanh lá'][i]}</span></label>`).join('')}</div><button type="button" class="btn btn-secondary btn-sm" data-action="pn-close" data-area="${a}">Huỷ</button><button class="btn btn-primary btn-sm">Ghim</button></div></form>`;
+  const form=`<form id="pnAdd" class="pn-add" data-area="${a}"><label class="pn-lb">Ghi việc cần nhớ<textarea class="c-in" name="text" rows="2" maxlength="300" required placeholder="Ví dụ: mua thêm sữa, gọi phụ huynh bé An"></textarea></label><div class="pn-row"><div class="pn-col" role="radiogroup" aria-label="Màu giấy">${PN_C.map(([k,v],i)=>`<label style="--c:${v}"><input type="radio" name="color" value="${k}"${i?'':' checked'}><span class="sr-only">${PN_C[i][2]}</span></label>`).join('')}</div><button type="button" class="btn btn-secondary btn-sm" data-action="pn-close" data-area="${a}">Huỷ</button><button class="btn btn-primary btn-sm">Ghim</button></div></form>`;
   return `<section class="pn" aria-label="Giấy note của ${PN_A[a]}"><div class="pn-h"><h3>Giấy note ${PN_A[a]}${on.length?` <span>${on.length}</span>`:''}</h3>${open?'':`<button class="btn btn-secondary btn-sm" data-action="pn-open" data-area="${a}">+ Ghim giấy note</button>`}</div>
-  ${open?form:''}${on.length?`<div class="pn-grid">${on.map((x,i)=>`<article class="pn-n" style="--c:${col(x.color)};--r:${[-1.2,.9,-.6,1.3][i%4]}deg"><p>${escapeHtml(x.text)}</p><small>Ghim ${fmtDate((x.at||'').slice(0,10))}</small><div><button class="pn-done" data-action="pn-done" data-id="${x.id}">${feeIcon('check',16)}Xong, gỡ</button><button class="pn-ed" data-action="pn-edit" data-id="${x.id}" aria-label="Sửa giấy note">Sửa</button></div></article>`).join('')}</div>`:open?'':'<p class="pn-empty">Chưa ghim gì. Ghim những việc cần nhớ ở mục này, làm xong thì gỡ.</p>'}
+  ${open?form:''}${on.length?`<div class="pn-grid">${on.map((x,i)=>`<article class="pn-n pk" style="--c:${col(x.color)};--r:${[-1.5,1.2,-.8,1.6][i%4]}deg"><div class="pk-top"><span class="pk-date">📌 ${fmtDate((x.at||'').slice(0,10))}</span><button class="pk-ed" data-action="pn-edit" data-id="${x.id}" aria-label="Sửa giấy note">✏️ Sửa</button></div><p>${escapeHtml(x.text)}</p><div class="pk-act"><button class="pk-done" data-action="pn-done" data-id="${x.id}">✓ Xong</button></div></article>`).join('')}</div>`:open?'':'<p class="pn-empty">Chưa ghim gì. Ghim những việc cần nhớ ở mục này, làm xong thì gỡ.</p>'}
   ${off.length?`<details class="pn-off"><summary>Đã gỡ (${off.length})</summary>${off.slice(0,30).map(x=>`<div><span>${escapeHtml(x.text)}<small>Gỡ ${fmtDate(x.done.slice(0,10))}</small></span><button class="btn btn-secondary btn-sm" data-action="pn-back" data-id="${x.id}">Ghim lại</button><button class="btn btn-danger btn-sm" data-action="pn-del" data-id="${x.id}">Xoá hẳn</button></div>`).join('')}${off.length>30?`<p class="pn-empty">Và ${off.length-30} giấy cũ hơn.</p>`:''}</details>`:''}</section>`;
 }
 const pnNow=()=>new Date().toISOString();
@@ -4025,7 +4341,7 @@ async function pnAction(a,id,t){
   if(a==='pn-done'&&x){ x.done=pnNow(); toast('Đã gỡ. Xem lại ở mục Đã gỡ'); }
   if(a==='pn-back'&&x){ x.done=''; x.at=pnNow(); toast('Đã ghim lại'); }
   if(a==='pn-del'&&x){ if(!await ask('Xoá hẳn giấy note này? Không lấy lại được.')) return; state.pNotes=state.pNotes.filter(y=>y!==x); closeModal(); toast('Đã xoá'); }
-  if(a==='pn-edit'&&x){ openModal('Sửa giấy note',`<form id="modalForm" class="c-stack"><label class="c-lb">Nội dung<textarea class="c-in" name="text" rows="4" maxlength="300" required>${escapeHtml(x.text)}</textarea></label><div class="pn-col" role="radiogroup" aria-label="Màu giấy">${PN_C.map(([k,v],i)=>`<label style="--c:${v}"><input type="radio" name="color" value="${k}"${k===(x.color||'vang')?' checked':''}><span class="sr-only">${['Vàng','Hồng','Xanh dương','Xanh lá'][i]}</span></label>`).join('')}</div><div class="modal-foot" style="padding:0;"><button type="button" class="btn btn-danger" data-action="pn-del" data-id="${x.id}">Xoá</button><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ if(!d.text.trim()) return false; x.text=d.text.trim(); x.color=d.color||'vang'; scheduleSave(); renderView(); toast('Đã lưu'); }); return; }
+  if(a==='pn-edit'&&x){ openModal('Sửa giấy note',`<form id="modalForm" class="c-stack"><label class="c-lb">Nội dung<textarea class="c-in" name="text" rows="4" maxlength="300" required>${escapeHtml(x.text)}</textarea></label><div class="pn-col" role="radiogroup" aria-label="Màu giấy">${PN_C.map(([k,v],i)=>`<label style="--c:${v}"><input type="radio" name="color" value="${k}"${k===(x.color||'vang')?' checked':''}><span class="sr-only">${PN_C[i][2]}</span></label>`).join('')}</div><div class="modal-foot" style="padding:0;"><button type="button" class="btn btn-danger" data-action="pn-del" data-id="${x.id}">Xoá</button><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ if(!d.text.trim()) return false; x.text=d.text.trim(); x.color=d.color||'vang'; scheduleSave(); renderView(); toast('Đã lưu'); }); return; }
   scheduleSave(); renderView();
 }
 function pnSubmit(e){ const f=e.target; if(f.id!=='pnAdd') return; e.preventDefault(); const d=Object.fromEntries(new FormData(f)), ar=f.getAttribute('data-area'); if(!d.text.trim()) return; state.pNotes.push({id:uid(),area:ar,text:d.text.trim(),color:d.color||'vang',at:pnNow(),done:''}); pnOpen[ar]=false; scheduleSave(); renderView(); toast('Đã ghim'); }
@@ -4629,9 +4945,20 @@ function moDue(n){
   const t=isoDate(new Date()), end=dShift(t,n), L=[]; state.mDebts.forEach(d=>{ const x=moDebt(d); if(d.due&&!x.done&&d.due<=end) L.push({date:d.due,name:(d.dir==='lent'?'Thu nợ: ':'Trả nợ: ')+d.name,amount:x.left,view:'mdebt'}); });
   state.mBills.forEach(b=>[moShiftM(t.slice(0,7),-1),t.slice(0,7),moShiftM(t.slice(0,7),1)].forEach(m=>{ const d=moBillDate(b,m); if(moBillOn(b,m)&&!moBillTx(b,m)&&d<=end) L.push({date:d,name:b.name,amount:b.amount,view:'mplan'}); })); return L.sort((a,b)=>a.date.localeCompare(b.date));
 }
-const moNav=()=>`<div class="day-nav"><button class="btn btn-secondary" data-action="m-month" data-step="-1">Tháng trước</button><input type="month" id="moMonth" value="${moMonth}" aria-label="Tháng"><button class="btn btn-secondary" data-action="m-month" data-step="1">Tháng sau</button></div>`;
+let moDay='';
+const moNav=()=>{
+  const t=isoDate(new Date()), first=moMonth+'-01', st=startOfWeek(dObj(first)), last=moLast(moMonth), L=moOf(moMonth), by={};
+  L.forEach(x=>{ const o=by[x.date]||(by[x.date]={i:0,o:0,n:0}); o[x.type==='in'?'i':'o']+=Number(x.amount)||0; o.n++; });
+  const sh=n=>n>=1e6?num1(n/1e6)+'tr':n>=1e3?Math.round(n/1e3)+'k':String(n);
+  const cells=Array.from({length:Math.ceil((((dObj(first).getDay()+6)%7)+last)/7)*7},(_,k)=>isoDate(addDays(st,k)));
+  const mo=by, maxO=Math.max(1,...Object.values(mo).map(x=>x.o));
+  const day=moDay&&moDay.slice(0,7)===moMonth?moDay:'', D=day?L.filter(x=>x.date===day).sort((a,b)=>(a.type>b.type?1:-1)):[];
+  return `<div class="mc"><div class="mc-h"><button class="at-arrow" data-action="m-month" data-step="-1" aria-label="Tháng trước">‹</button><b>${moMName(moMonth)}</b><button class="at-arrow" data-action="m-month" data-step="1" aria-label="Tháng sau">›</button>${moMonth!==t.slice(0,7)?`<button class="btn btn-secondary btn-sm" data-action="m-today">Về tháng này</button>`:''}<span class="mc-leg"><i class="g"></i>Thu <i class="r"></i>Chi</span></div>
+  <div class="mc-g">${['T2','T3','T4','T5','T6','T7','CN'].map(w=>`<div class="mc-w">${w}</div>`).join('')}${cells.map(d=>{ const x=mo[d], out=d.slice(0,7)!==moMonth; return `<button class="mc-d${out?' out':''}${d===t?' today':''}${d===day?' on':''}${x?' has':''}" data-action="m-day" data-d="${d}"${out?' tabindex="-1"':''} style="${x&&x.o?`--h:${Math.round(x.o/maxO*100)}%`:''}" aria-label="${fmtDate(d)}${x?`, thu ${fmtMoney(x.i)}, chi ${fmtMoney(x.o)}`:''}"><b>${dObj(d).getDate()}</b>${x&&!out?`${x.i?`<span class="mc-i">+${sh(x.i)}</span>`:''}${x.o?`<span class="mc-o">−${sh(x.o)}</span>`:''}`:''}</button>`; }).join('')}</div>
+  ${day?`<div class="mc-day"><div class="mc-dh"><b>${attWeekday(day)}, ${fmtDateFull(day)}</b><span>${D.length?`Thu <b class="mo-in">${fmtMoney(moSum(D,'in'))}</b> · Chi <b class="mo-out">${fmtMoney(moSum(D,'out'))}</b>`:'Chưa có khoản nào'}</span><button class="rf-sm" data-action="m-day" data-d="${day}" aria-label="Đóng">✕</button></div>${D.map(moTxRow).join('')}</div>`:'<p class="mc-hint">Bấm vào một ngày để xem các khoản thu, chi của ngày đó.</p>'}</div>`;
+};
 const moOpts=(t,v)=>[...new Set([...(t==='in'?MO_IN:MO_OUT),...state.mTx.filter(x=>x.type===t).map(x=>x.cat)])].map(c=>`<option${c===v?' selected':''}>${escapeHtml(c)}</option>`).join('');
-const moDefDate=()=>{ const t=isoDate(new Date()); return t.slice(0,7)===moMonth?t:moMonth+'-01'; };
+const moDefDate=()=>{ const t=isoDate(new Date()); return moDay&&moDay.slice(0,7)===moMonth?moDay:t.slice(0,7)===moMonth?t:moMonth+'-01'; };
 /* ---- Ghi một khoản: bố cục mới ---- */
 const MO_EMO={'Ăn uống':'🍜','Đi lại':'🛵','Nhà ở':'🏠','Hoá đơn':'🧾','Mua sắm':'🛍️','Sức khoẻ':'💊','Học tập':'📚','Giải trí':'🎬','Gia đình':'👨‍👩‍👧','Trả nợ':'💳','Khác':'✨','Lương trung tâm':'💼','Lương dạy học':'🎓','Lương công việc khác':'💼','Học phí dạy thêm':'📘','Thưởng':'🎁','Được trả nợ':'🤝'};
 const moChips=(t,v)=>{ const L=[...new Set([...(t==='in'?MO_IN:MO_OUT),...state.mTx.filter(x=>x.type===t).map(x=>x.cat)])]; const on=v&&L.includes(v)?v:L[0]; return L.map(c=>`<label><input type="radio" name="cat" value="${escapeHtml(c)}"${c===on?' checked':''}><span>${MO_EMO[c]||'🏷️'} ${escapeHtml(c)}</span></label>`).join(''); };
@@ -4793,7 +5120,9 @@ function moPayForm(id){
 async function moneyAction(a,id,t){
   const k=t.getAttribute('data-kind'), done=()=>{ scheduleSave(); closeModal(); renderView(); toast('Đã xoá'); };
   if(a==='m-fx') return moFetchRate(t.closest('form'));
-  if(a==='m-month'){ moMonth=moShiftM(moMonth,Number(t.getAttribute('data-step'))); renderView(); }
+  if(a==='m-month'){ moMonth=moShiftM(moMonth,Number(t.getAttribute('data-step'))); moDay=''; renderView(); }
+  if(a==='m-today'){ moMonth=isoDate(new Date()).slice(0,7); moDay=''; renderView(); }
+  if(a==='m-day'){ const d=t.getAttribute('data-d'); moDay=moDay===d?'':d; renderView(); }
   if(a==='m-add') moOpen(k,null); if(a==='m-edit'){ const x=state[MO_K[k][0]].find(y=>y.id===id); if(x) moOpen(k,x); }
   if(a==='m-save') moSaveForm(id,t.getAttribute('data-w')); if(a==='m-pay') moPayForm(id);
   if(a==='m-csv') exportCSV(`nhat-ky-chi-tieu-${moMonth}.csv`,['Ngày','Loại','Nhóm','Ghi chú','Số tiền (đồng)','Ngoại tệ','Số tiền ngoại tệ','Tỷ giá'],moOf(moMonth).sort((x,y)=>x.date.localeCompare(y.date)).map(x=>[fmtDateFull(x.date),x.type==='in'?'Thu':'Chi',x.cat,/^[=+\-@]/.test(x.note||'')?"'"+x.note:x.note||'',x.type==='in'?x.amount:-x.amount,x.cur||'',x.cur?(x.type==='in'?x.fx:-x.fx):'',x.fxr||'']));
@@ -5011,7 +5340,7 @@ function renderWeekGrid(){
       const height = Math.max(20, ((eh*60+em)-(sh*60+sm))/60*44 - 2);
       return `<div class="week-block" style="top:${top}px;height:${height}px;background:${cl?cl.color:'#888'};" data-action="view-session" data-id="${s.id}">
         <div class="wb-name">${cl?escapeHtml(cl.name):'—'}</div>
-        <div>${s.startTime}-${s.endTime}</div>
+        <div>${s.startTime}-${s.endTime}</div>${(()=>{ const x=attSesState(s); return x.n?`<span class="wb-att">${x.full?'✓ Đã điểm danh':`Điểm danh ${x.d}/${x.n}`}</span>`:''; })()}
       </div>`;
     }).join('');
     return `<div class="week-day-col" style="height:${hours.length*44}px;">${blocks}</div>`;
@@ -5425,7 +5754,7 @@ function gradeFormHtml(existing){
 /* =========================================================
    TUITION (Học phí + Phiếu học phí)
    ========================================================= */
-function renderTuition(){
+function renderTuitionOld(){
   const rows = state.invoices.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(inv=>{
     const st = studentById(inv.studentId);
     const total = invTotal(inv);
@@ -5641,7 +5970,7 @@ function invoicePreviewHtml(inv){
 /* =========================================================
    REQUESTS
    ========================================================= */
-function renderRequests(){
+function renderRequestsOld(){
   const list = state.requests.filter(r=>requestFilterStatus==='all'||r.status===requestFilterStatus).slice().sort((a,b)=>b.date.localeCompare(a.date));
   const statusBadge = s=>{
     const map={'Mới':'badge-neutral','Đang xử lý':'badge-warn','Hoàn tất':'badge-good'};
@@ -5691,7 +6020,7 @@ function requestFormHtml(){
 /* =========================================================
    FEEDBACK
    ========================================================= */
-function renderFeedback(){
+function renderFeedbackOld(){
   const list = state.feedback.slice().sort((a,b)=>b.date.localeCompare(a.date));
   return `
     <div class="row between mb16">
@@ -5733,7 +6062,7 @@ function feedbackFormHtml(){
 /* =========================================================
    PAYMENTS
    ========================================================= */
-function renderPayments(){
+function renderPaymentsOld(){
   const rows = state.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{
     const st = studentById(p.studentId);
     return `<tr>
@@ -5765,6 +6094,196 @@ function renderPayments(){
       </table>
     </div>
   `;
+}
+
+
+/* ---- Học phí & thu tiền: gộp phiếu học phí với lịch sử thanh toán ---- */
+let tfFilter='un', tfMonth='';
+const tfPays=inv=>state.payments.filter(p=>p.invoiceId===inv.id);
+const tfPaid=inv=>{ const n=tfPays(inv).reduce((a,p)=>a+Number(p.amount||0),0); return inv.status==='paid'&&!n?invTotal(inv):n; };
+const tfLeft=inv=>Math.max(0,invTotal(inv)-tfPaid(inv));
+const tfDone=inv=>inv.status==='paid'||tfLeft(inv)<=0;
+function tfSync(inv){ if(!inv) return; inv.status=tfPaid(inv)>=invTotal(inv)&&invTotal(inv)>0?'paid':'unpaid'; }
+function renderTuition(){
+  const mk=currentMonthKey(), all=state.invoices.slice().sort((a,b)=>b.month.localeCompare(a.month)||(studentById(a.studentId)?.name||'').localeCompare(studentById(b.studentId)?.name||'','vi'));
+  const months=[...new Set(all.map(i=>i.month))];
+  const un=all.filter(i=>!tfDone(i)), need=un.reduce((a,i)=>a+tfLeft(i),0), gotM=state.payments.filter(p=>monthKey(p.date)===mk).reduce((a,p)=>a+Number(p.amount||0),0), gotAll=state.payments.reduce((a,p)=>a+Number(p.amount||0),0)+all.filter(i=>i.status==='paid'&&!tfPays(i).length).reduce((a,i)=>a+invTotal(i),0);
+  const L=all.filter(i=>(tfFilter==='all'||(tfFilter==='un'?!tfDone(i):tfDone(i)))&&(!tfMonth||i.month===tfMonth));
+  const stat=(ic,l,v,c)=>`<div class="tf-st" style="--tc:${c}"><i>${ic}</i><div><small>${l}</small><b>${v}</b></div></div>`;
+  const chip=(k,l)=>`<button class="tf-chip" data-action="tf-filter" data-id="${k}" aria-pressed="${tfFilter===k}">${l}</button>`;
+  const card=inv=>{ const st=studentById(inv.studentId), tot=invTotal(inv), pd=Math.min(tot,tfPaid(inv)), left=tfLeft(inv), done=tfDone(inv), part=!done&&pd>0, P=tfPays(inv).sort((a,b)=>b.date.localeCompare(a.date)), pc=tot?Math.round(pd/tot*100):0, nm=st?st.name:'—';
+    return `<article class="tf-c ${done?'done':part?'part':'un'}">
+      <header><span class="tf-av">${escapeHtml(nm.trim().charAt(0).toUpperCase()||'?')}</span><div class="tf-who"><b>${escapeHtml(nm)}</b><small>${monthLabel(inv.month)}</small></div><span class="tf-badge">${done?'✓ Đã thu đủ':part?'Thu một phần':'Chưa thu'}</span></header>
+      <div class="tf-sum"><span>${inv.sessions} buổi × ${fmtMoney(inv.feePerSession)}${Number(inv.extra||0)?` + phụ phí ${fmtMoney(inv.extra)}`:''}</span><strong>${fmtMoney(tot)}</strong></div>
+      <div class="tf-bar"><i style="width:${pc}%"></i></div>
+      <div class="tf-line"><span>Đã thu <b>${fmtMoney(pd)}</b></span>${done?'':`<span>Còn <b class="tf-left">${fmtMoney(left)}</b></span>`}</div>
+      ${P.length?`<ul class="tf-ps">${P.map(p=>`<li><span>💰 ${fmtDate(p.date)} · ${fmtMoney(p.amount)} · ${escapeHtml(p.method||'')}${p.note?` · ${escapeHtml(p.note)}`:''}</span><button class="tf-x" data-action="delete-payment" data-id="${p.id}" aria-label="Xoá lần thu này" title="Xoá lần thu này">✕</button></li>`).join('')}</ul>`:''}
+      <div class="tf-act">${done?'':`<button class="tf-b tf-pay" data-action="tf-pay" data-id="${inv.id}">💰 Ghi thu tiền</button><button class="tf-b tf-full" data-action="mark-paid" data-id="${inv.id}">✓ Thu đủ</button>`}<button class="tf-b" data-action="view-invoice" data-id="${inv.id}">🧾 Xem phiếu</button><button class="tf-b" data-action="edit-invoice" data-id="${inv.id}">✏️ Sửa</button><button class="tf-b tf-del" data-action="delete-invoice" data-id="${inv.id}" aria-label="Xoá phiếu">🗑</button></div>
+    </article>`; };
+  const loose=state.payments.filter(p=>!p.invoiceId||!state.invoices.some(i=>i.id===p.invoiceId)).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="tf">
+    <div class="tf-stats">${stat('💸','Còn cần thu',fmtMoney(need),'#FFE1E1')}${stat('🧾','Phiếu chưa thu đủ',un.length,'#FFF1C9')}${stat('✅','Đã thu tháng này',fmtMoney(gotM),'#D9F3E1')}${stat('🐷','Đã thu tất cả',fmtMoney(gotAll),'#DDEBFF')}</div>
+    <div class="tf-bar2"><div class="tf-chips">${chip('un',`Chưa thu đủ (${un.length})`)}${chip('done','Đã thu đủ')}${chip('all','Tất cả')}<select class="tf-sel" data-tfmonth aria-label="Chọn tháng"><option value="">Mọi tháng</option>${months.map(m=>`<option value="${m}"${m===tfMonth?' selected':''}>${monthLabel(m)}</option>`).join('')}</select></div>
+      <div class="tf-tools"><button class="btn btn-primary btn-sm" data-action="open-add-invoice">+ Tạo phiếu học phí</button><button class="btn btn-secondary btn-sm" data-action="open-add-payment">+ Ghi khoản thu khác</button></div></div>
+    ${L.length?`<div class="tf-grid">${L.map(card).join('')}</div>`:`<div class="tf-empty">${tfFilter==='un'&&!tfMonth?'🎉 Đã thu đủ học phí, không còn phiếu nào cần thu.':'Không có phiếu nào ở mục này.'}</div>`}
+    ${loose.length?`<section class="tf-loose"><h3>💰 Khoản thu không gắn với phiếu</h3><ul class="tf-ps">${loose.map(p=>{ const st=studentById(p.studentId); return `<li><span><b>${st?escapeHtml(st.name):'—'}</b> · ${fmtDate(p.date)} · ${fmtMoney(p.amount)} · ${escapeHtml(p.method||'')}${p.note?` · ${escapeHtml(p.note)}`:''}</span><button class="tf-x" data-action="delete-payment" data-id="${p.id}" aria-label="Xoá khoản thu" title="Xoá">✕</button></li>`; }).join('')}</ul></section>`:''}
+    <div class="tf-exp"><span>Xuất Excel:</span><button class="tf-b" data-action="export-csv-invoices">Phiếu học phí</button><button class="tf-b" data-action="export-csv-payments">Lịch sử thu tiền</button></div>
+  </div>`;
+}
+const renderPayments=()=>renderTuition();
+function tfPayForm(inv){
+  const st=studentById(inv.studentId), left=tfLeft(inv);
+  openModal('Ghi thu tiền học phí',`<form id="modalForm"><div class="tf-mh"><b>${escapeHtml(st?st.name:'—')}</b> · ${monthLabel(inv.month)}<br><span>Tổng ${fmtMoney(invTotal(inv))} · đã thu ${fmtMoney(tfPaid(inv))} · <b>còn ${fmtMoney(left)}</b></span></div>
+    <div class="field-row"><div class="field"><label>Số tiền thu lần này (đ)<input type="number" name="amount" min="1000" step="1000" required value="${left}"></label></div><div class="field"><label>Ngày thu<input type="date" name="date" value="${isoDate(new Date())}" required></label></div></div>
+    <div class="field"><label>Hình thức<select name="method"><option>Chuyển khoản</option><option>Tiền mặt</option></select></label></div>
+    <div class="field"><label>Ghi chú<input name="note" placeholder="Ví dụ: phụ huynh chuyển trước một nửa"></label></div>
+    <div class="modal-foot" style="padding:0;margin-top:6px;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Ghi thu</button></div></form>`,d=>{
+    const a=Number(d.amount); if(!(a>0)){ toast('Hãy ghi số tiền'); return false; }
+    state.payments.push({id:uid(),studentId:inv.studentId,invoiceId:inv.id,amount:a,date:d.date,method:d.method||'Chuyển khoản',note:(d.note||'').trim()||('Học phí '+monthLabel(inv.month).toLowerCase())});
+    tfSync(inv); scheduleSave(); renderView(); toast(inv.status==='paid'?'Đã thu đủ học phí 🎉':'Đã ghi thu, còn '+fmtMoney(tfLeft(inv)));
+  });
+}
+document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('[data-tfmonth]')){ tfMonth=e.target.value; renderView(); } });
+
+
+/* ---- Danh sách dài: chỉ hiện vài mục đầu, bấm để mở rộng / thu gọn ---- */
+const FOLD_ITEMS=[['.data-table>tbody>tr:not(.empty-row)',8],['.w-r',6],['.d-t',6],['.tf-c',6],['.tf-ps>li',4],['.rl',6],['.ry',6],['.rm',6],['ul.rg>li',6],['.rq li',6],['.hh-d',4],['.mo-row',8],['.sl-r',6],['.ft-row',6],['.stu-card',8],['.ik-card',5],['.pn-off>div',5],['.rm-sub>*',6]];
+const foldOpen=new Set();
+function foldLong(){
+  const root=document.getElementById('content'); if(!root) return; let n=0;
+  FOLD_ITEMS.forEach(([sel,lim])=>{
+    const P=new Map(); root.querySelectorAll(sel).forEach(e=>{ const p=e.parentElement; if(!P.has(p)) P.set(p,[]); P.get(p).push(e); });
+    P.forEach((L,p)=>{ n++; if(L.length<=lim+1||p.dataset.fold) return; p.dataset.fold='1';
+      const key=currentView+'|'+sel+'|'+n, extra=L.slice(lim), tb=p.tagName==='TBODY';
+      const btn=document.createElement('button'); btn.type='button'; btn.className='fold-btn';
+      const set=open=>{ extra.forEach(e=>e.classList.toggle('fold-hide',!open)); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Thu gọn danh sách':`Xem thêm ${extra.length} mục`); btn.innerHTML=open?'<i>⌃</i>':`<i>⌄</i><b>+${extra.length}</b>`; };
+      btn.onclick=()=>{ const o=btn.getAttribute('aria-expanded')!=='true'; o?foldOpen.add(key):foldOpen.delete(key); set(o); };
+      set(foldOpen.has(key));
+      if(tb){ const tr=document.createElement('tr'), td=document.createElement('td'); td.colSpan=99; td.className='fold-td'; td.append(btn); tr.append(td); p.append(tr); }
+      else if(getComputedStyle(p).display.includes('grid')){ const w=document.createElement('div'); w.className='fold-wrap'; w.append(btn); p.after(w); }
+      else p.append(btn);
+    });
+  });
+}
+const _rvFold=renderView; renderView=function(){ const r=_rvFold.apply(this,arguments); try{ foldLong(); }catch(e){ console.error(e); } return r; };
+window.addEventListener('beforeprint',()=>{ document.querySelectorAll('#content details').forEach(d=>d.open=true); document.querySelectorAll('.fold-hide').forEach(e=>e.classList.remove('fold-hide')); });
+
+
+/* ---- Điểm danh gắn với lịch dạy ---- */
+const attSesState=s=>{ const L=attStudents(s), d=L.filter(x=>attOf(s.id,x.id)).length; return {n:L.length,d,full:L.length>0&&d>=L.length}; };
+const attWeekday=d=>['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][dObj(d).getDay()];
+function renderAttendance(){
+  const t=isoDate(new Date()), ws=startOfWeek(dObj(attDate)), days=Array.from({length:7},(_,i)=>isoDate(addDays(ws,i)));
+  const sesOf=d=>state.sessions.filter(s=>s.date===d).sort((a,b)=>a.startTime.localeCompare(b.startTime));
+  const strip=days.map(d=>{ const L=sesOf(d), pend=L.filter(s=>{ const x=attSesState(s); return x.n&&!x.full; }).length, all=L.length&&!pend;
+    return `<button class="at-d${d===attDate?' on':''}${d===t?' today':''}" data-action="at-pick" data-d="${d}" aria-pressed="${d===attDate}"><small>${WEEKDAY_SHORT[dObj(d).getDay()]}</small><b>${dObj(d).getDate()}</b><span class="at-dots">${L.slice(0,4).map(s=>`<i style="background:${classById(s.classId)?.color||'#999'}"></i>`).join('')}</span>${L.length?`<em class="${all?'ok':d<=t?'warn':''}">${all?'✓':d<=t&&pend?pend+' chưa':L.length+' buổi'}</em>`:'<em class="no">–</em>'}</button>`; }).join('');
+  const list=sesOf(attDate);
+  const card=s=>{ const cl=classById(s.classId), sts=attStudents(s), st=attSesState(s), pc=st.n?Math.round(st.d/st.n*100):0;
+    const cnt=k=>sts.filter(x=>attOf(s.id,x.id)?.status===k).length;
+    return `<article class="at-c" style="--cc:${cl?cl.color:'#888'}">
+      <header><div class="at-time"><b>${s.startTime}</b><small>${s.endTime}</small></div><div class="at-h"><h3>${cl?escapeHtml(cl.name):'Lớp đã xoá'}</h3><p>${st.n?`Đã điểm danh <b>${st.d}/${st.n}</b>${st.d?`${cnt('present')?` · <span class="g">${cnt('present')} có mặt</span>`:''}${cnt('late')?` · <span class="y">${cnt('late')} muộn</span>`:''}${cnt('absent')?` · <span class="r">${cnt('absent')} vắng</span>`:''}`:''}`:'Lớp chưa có học sinh đang học'}</p>${sesOnl(s)}</div><span class="at-badge ${st.full?'ok':''}">${st.full?'✓ Xong':st.n?pc+'%':''}</span></header>
+      ${st.n?`<div class="at-bar"><i style="width:${pc}%"></i></div>`:''}
+      ${sts.map(x=>{ const a=attOf(s.id,x.id); return `<div class="at-row"><span class="at-av">${escapeHtml(x.name.trim().charAt(0).toUpperCase())}</span><b>${escapeHtml(x.name)}</b><div class="att-btns" role="group" aria-label="Điểm danh ${escapeHtml(x.name)}">${Object.entries(ATT).map(([k,l])=>`<button data-action="att-set" data-id="${s.id}" data-student="${x.id}" data-st="${k}" aria-pressed="${!!a&&a.status===k}">${{present:'✓ ',late:'⏰ ',absent:'✕ '}[k]}${l}</button>`).join('')}</div></div>`; }).join('')}
+      <div class="at-act">${st.n&&!st.full?`<button class="btn btn-primary btn-sm" data-action="att-all" data-id="${s.id}">✓ Cả lớp có mặt</button>`:''}<button class="btn btn-secondary btn-sm" data-action="view-session" data-id="${s.id}">✏️ Sửa buổi học</button><button class="btn btn-secondary btn-sm" data-action="at-cal" data-d="${s.date}">📅 Xem trên lịch dạy</button></div>
+    </article>`; };
+  const next=state.sessions.filter(s=>s.date>attDate).sort((a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime)).slice(0,3);
+  const prevPend=state.sessions.filter(s=>s.date<t&&s.date>=dShift(t,-14)).filter(s=>{ const x=attSesState(s); return x.n&&!x.d; }).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="at">
+    <div class="at-top"><div class="at-nav"><button class="at-arrow" data-action="at-week" data-step="-7" aria-label="Tuần trước">‹</button><b>${fmtDate(days[0])} – ${fmtDate(days[6])}</b><button class="at-arrow" data-action="at-week" data-step="7" aria-label="Tuần sau">›</button></div><div class="at-tools">${attDate!==t?'<button class="btn btn-secondary btn-sm" data-action="att-day" data-step="0">Về hôm nay</button>':''}<input type="date" id="attDate" value="${attDate}" aria-label="Chọn ngày"><button class="btn btn-secondary btn-sm" data-action="at-cal" data-d="${attDate}">📅 Lịch dạy</button></div></div>
+    <div class="at-strip">${strip}</div>
+    ${prevPend.length?`<div class="at-warn">⚠️ Còn <b>${prevPend.length} buổi</b> trong 2 tuần qua chưa điểm danh: ${prevPend.slice(0,4).map(s=>`<button class="at-link" data-action="at-pick" data-d="${s.date}">${escapeHtml(classById(s.classId)?.name||'')} ${fmtDate(s.date)}</button>`).join('')}</div>`:''}
+    <h2 class="at-day">${attWeekday(attDate)}, ${fmtDateFull(attDate)}${list.length?` <span>${list.length} buổi dạy</span>`:''}</h2>
+    ${list.length?list.map(card).join(''):`<div class="at-empty">${cuteEmpty('Ngày này không có buổi dạy nào.')}${next.length?`<div class="at-next"><p>Buổi dạy sắp tới</p>${next.map(s=>`<button class="at-nx" data-action="at-pick" data-d="${s.date}" style="--cc:${classById(s.classId)?.color||'#888'}"><b>${escapeHtml(classById(s.classId)?.name||'—')}</b><span>${attWeekday(s.date)}, ${fmtDate(s.date)} · ${s.startTime}</span></button>`).join('')}</div>`:''}<button class="btn btn-primary" data-action="open-add-session">+ Ghi buổi học mới</button></div>`}
+  </div>`;
+}
+/* Ô điểm danh nhanh trong cửa sổ chi tiết buổi học (từ lịch dạy) */
+function attSesBox(s){ const st=attSesState(s); return `<div class="at-box"><span>${st.n?(st.full?'✓ Đã điểm danh đủ '+st.n+' học sinh':`Đã điểm danh ${st.d}/${st.n} học sinh`):'Lớp chưa có học sinh'}</span><button type="button" class="btn btn-primary btn-sm" data-action="at-go" data-d="${s.date}">✓ Điểm danh buổi này</button></div>`; }
+
+
+/* ---- Yêu cầu & góp ý: một cuốn nhật ký chung ---- */
+let rfFilter='todo';
+const RF_ST=[['Mới','🆕'],['Đang xử lý','⏳'],['Hoàn tất','✅']];
+function renderRequests(){
+  const R=state.requests.map(x=>({...x,k:'req'})), F=state.feedback.map(x=>({...x,k:'fb'}));
+  const todo=R.filter(r=>r.status!=='Hoàn tất'), avg=F.length?F.reduce((a,f)=>a+Number(f.rating||0),0)/F.length:0;
+  const L=[...R,...F].filter(x=>rfFilter==='all'||(rfFilter==='todo'?x.k==='req'&&x.status!=='Hoàn tất':rfFilter==='done'?x.k==='req'&&x.status==='Hoàn tất':x.k==='fb')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const chip=(k,l)=>`<button class="tf-chip" data-action="rf-filter" data-id="${k}" aria-pressed="${rfFilter===k}">${l}</button>`;
+  const stat=(ic,l,v,c)=>`<div class="tf-st" style="--tc:${c}"><i>${ic}</i><div><small>${l}</small><b>${v}</b></div></div>`;
+  const item=x=>x.k==='req'?`<article class="rf-i req st${RF_ST.findIndex(s=>s[0]===x.status)}"><span class="rf-ic">💬</span><div class="rf-b"><div class="rf-top"><b>${escapeHtml(x.from||'—')}</b><span class="rf-tag">Yêu cầu</span></div><p>${escapeHtml(x.content||'')}</p><div class="rf-steps" role="group" aria-label="Trạng thái">${RF_ST.map(([s,ic])=>`<button data-action="rf-st" data-id="${x.id}" data-st="${s}" aria-pressed="${x.status===s}">${ic} ${s}</button>`).join('')}</div></div><div class="rf-act"><button class="rf-sm" data-action="rf-edit" data-kind="req" data-id="${x.id}" aria-label="Sửa">✏️</button><button class="rf-sm del" data-action="delete-request" data-id="${x.id}" aria-label="Xoá">🗑</button></div></article>`
+    :`<article class="rf-i fb"><span class="rf-ic">⭐</span><div class="rf-b"><div class="rf-top"><b>${escapeHtml(x.from||'—')}</b><span class="rf-tag fbt">Góp ý</span><span class="rf-stars" aria-label="${x.rating} sao">${'★'.repeat(x.rating||0)}<i>${'★'.repeat(5-(x.rating||0))}</i></span></div><p>${escapeHtml(x.content||'')}</p></div><div class="rf-act"><button class="rf-sm" data-action="rf-edit" data-kind="fb" data-id="${x.id}" aria-label="Sửa">✏️</button><button class="rf-sm del" data-action="delete-feedback" data-id="${x.id}" aria-label="Xoá">🗑</button></div></article>`;
+  const days=[...new Set(L.map(x=>x.date||''))];
+  return `<div class="rf">
+    <div class="tf-stats">${stat('🆕','Yêu cầu mới',R.filter(r=>r.status==='Mới').length,'#FFE1E1')}${stat('⏳','Đang xử lý',R.filter(r=>r.status==='Đang xử lý').length,'#FFF1C9')}${stat('✅','Đã xong',R.filter(r=>r.status==='Hoàn tất').length,'#D9F3E1')}${stat('⭐','Góp ý',F.length?`${F.length} · ${num1(avg)}★`:'0','#E6DCFF')}</div>
+    <div class="tf-bar2"><div class="tf-chips">${chip('todo',`Cần xử lý (${todo.length})`)}${chip('done','Yêu cầu đã xong')}${chip('fb','Góp ý')}${chip('all','Tất cả')}</div><div class="tf-tools"><button class="btn btn-primary btn-sm" data-action="rf-new" data-kind="req">+ Yêu cầu</button><button class="btn btn-secondary btn-sm" data-action="rf-new" data-kind="fb">+ Góp ý</button></div></div>
+    ${L.length?`<div class="rf-log">${days.map(d=>`<section class="rf-day"><h4><span>${d?attWeekday(d)+', '+fmtDateFull(d):'Chưa ghi ngày'}</span></h4>${L.filter(x=>(x.date||'')===d).map(item).join('')}</section>`).join('')}</div>`:`<div class="tf-empty">${rfFilter==='todo'?'🎉 Không còn yêu cầu nào cần xử lý.':'Chưa có gì ở mục này.'}</div>`}
+  </div>`;
+}
+const renderFeedback=()=>renderRequests();
+function rfForm(k,x){
+  const v=x||{date:isoDate(new Date()),status:'Mới',rating:5}, req=k==='req';
+  openModal((x?'Sửa ':'Ghi ')+(req?'yêu cầu':'góp ý'),`<form id="modalForm">
+    <div class="field"><label>Người gửi<input name="from" required value="${escapeHtml(v.from||'')}" placeholder="Ví dụ: phụ huynh bạn An"></label></div>
+    <div class="field"><label>${req?'Nội dung yêu cầu':'Nội dung góp ý'}<textarea name="content" rows="4" required>${escapeHtml(v.content||'')}</textarea></label></div>
+    <div class="field-row"><div class="field"><label>Ngày<input type="date" name="date" value="${v.date||''}"></label></div>
+    ${req?`<div class="field"><label>Trạng thái<select name="status">${RF_ST.map(([s])=>`<option${s===v.status?' selected':''}>${s}</option>`).join('')}</select></label></div>`:`<div class="field"><label>Đánh giá<select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}"${n===Number(v.rating)?' selected':''}>${'★'.repeat(n)} ${n} sao</option>`).join('')}</select></label></div>`}</div>
+    <div class="modal-foot" style="padding:0;margin-top:6px;"><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{
+    const o=x||{id:uid()}; Object.assign(o,{from:d.from.trim(),content:d.content.trim(),date:d.date||isoDate(new Date())}, req?{status:d.status||'Mới'}:{rating:Number(d.rating)||5});
+    if(!x) state[req?'requests':'feedback'].push(o); scheduleSave(); renderView(); toast('Đã lưu');
+  });
+}
+
+
+/* ---- Lịch khám: đầy đủ và dễ nhìn ---- */
+const VS_T=['Khám mới','Tái khám','Khám định kỳ','Xét nghiệm','Chụp chiếu, siêu âm','Tiêm, thủ thuật','Khác'];
+const VS_B=['Căn cước công dân','Thẻ BHYT','Sổ khám, hồ sơ cũ','Đơn thuốc đang dùng','Kết quả xét nghiệm cũ','Phim chụp cũ','Tiền khám'];
+function hVisitForm(x){
+  const v=x||{date:isoDate(new Date()),bring:['Căn cước công dân','Thẻ BHYT']}, B=v.bring||[], sec=(ic,t,b,cls='')=>`<section class="mf-sec ${cls}"><h4>${ic} ${t}</h4>${b}</section>`;
+  const inp=(n,l,t='text',ph='')=>`<div class="field"><label>${l}<input name="${n}" type="${t}" autocomplete="off" value="${escapeHtml(v[n]||'')}"${ph?` placeholder="${ph}"`:''}></label></div>`;
+  openModal((x?'Sửa ':'Thêm ')+'lịch khám',`<form id="modalForm" class="mf" novalidate>
+  ${sec('🗓️','Thời gian',`<div class="field-row">${inp('date','Ngày khám','date')}${inp('time','Giờ hẹn','time')}</div>
+    <div class="field"><label style="cursor:default;">Loại khám</label><div class="vs-chips">${VS_T.map(t=>`<label><input type="radio" name="type" value="${t}"${(v.type||'')===t?' checked':''}><span>${t}</span></label>`).join('')}</div></div>`)}
+  ${sec('🏥','Nơi khám',`${inp('place','Bệnh viện, phòng khám','text','Bệnh viện Nội tiết')}<div class="field-row">${inp('dept','Khoa, phòng, tầng','text','Khoa Nội, phòng 205')}${inp('doctor','Bác sĩ')}</div><div class="field-row">${inp('no','Số thứ tự, mã hẹn')}${inp('phone','Số điện thoại','tel')}</div>${inp('addr','Địa chỉ hoặc link bản đồ','text','Dán link Google Maps')}`)}
+  ${sec('🩺','Khám về',`<div class="field"><label>Bệnh<select name="cond">${hCondOpts(v.cond||'')}</select></label></div><div class="field"><label>Lý do khám, triệu chứng muốn kể<textarea name="reason" rows="2">${escapeHtml(v.reason||'')}</textarea></label></div>`)}
+  ${sec('🎒','Chuẩn bị',`<div class="field"><label style="cursor:default;">Giấy tờ cần mang</label><div class="vs-chips sq">${[...new Set([...VS_B,...B])].map(b=>`<label><input type="checkbox" name="bring" value="${escapeHtml(b)}"${B.includes(b)?' checked':''}><span>${escapeHtml(b)}</span></label>`).join('')}</div></div>
+    ${inp('bringMore','Cần mang thêm, cách nhau dấu phẩy','text','Ví dụ: thuốc nhỏ mắt đang dùng')}
+    <label class="vs-ck"><input type="checkbox" name="fast" value="1"${v.fast?' checked':''}><span><b>Cần nhịn ăn trước khi khám, xét nghiệm</b></span></label>
+    ${inp('fastNote','Nhịn từ khi nào','text','Ví dụ: không ăn sau 22:00 tối hôm trước')}
+    <div class="field"><label>Câu hỏi muốn hỏi bác sĩ, mỗi dòng một câu<textarea name="prep" rows="3">${escapeHtml(v.prep||'')}</textarea></label></div>`)}
+  ${sec('📝','Sau khi khám',`<label class="vs-ck"><input type="checkbox" name="done" value="1"${v.done?' checked':''}><span><b>Đã khám xong</b></span></label>
+    <div class="field"><label>Kết quả, chẩn đoán<textarea name="result" rows="2">${escapeHtml(v.result||'')}</textarea></label></div>
+    <div class="field"><label>Lời dặn của bác sĩ<textarea name="advice" rows="2">${escapeHtml(v.advice||'')}</textarea></label></div>
+    <div class="field-row"><div class="field"><label>Chi phí (đ)<input name="cost" type="number" min="0" step="1000" value="${v.cost||''}"></label></div><div class="field"><label>Hẹn tái khám ngày<input name="next" type="date" value="${v.next||''}"></label></div></div>
+    <label class="vs-ck"><input type="checkbox" name="bhyt" value="1"${v.bhyt?' checked':''}><span>Có dùng bảo hiểm y tế</span></label>`,'vs-after')}
+  <div class="modal-foot mf-foot">${x?`<button type="button" class="btn btn-danger" data-action="h-del" data-kind="visit" data-id="${x.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{
+    const fm=document.getElementById('modalForm'); if(!d.date){ toast('Hãy chọn ngày khám'); fm.elements.date.focus(); return false; }
+    const bring=[...[].concat(d.bring||[]),...String(d.bringMore||'').split(',').map(z=>z.trim()).filter(Boolean)], o=x||{id:uid()};
+    Object.assign(o,{date:d.date,time:d.time||'',type:d.type||'',place:(d.place||'').trim(),dept:(d.dept||'').trim(),doctor:(d.doctor||'').trim(),no:(d.no||'').trim(),phone:(d.phone||'').trim(),addr:(d.addr||'').trim(),cond:d.cond||'',reason:(d.reason||'').trim(),bring:[...new Set(bring)],bringOk:(o.bringOk||[]).filter(b=>bring.includes(b)),fast:!!d.fast,fastNote:(d.fastNote||'').trim(),prep:(d.prep||'').trim(),done:!!d.done,result:(d.result||'').trim(),advice:(d.advice||'').trim(),cost:Number(d.cost)||0,bhyt:!!d.bhyt,next:d.next||''});
+    if(!x) state.hVisits.push(o);
+    if(o.next&&!state.hVisits.some(y=>y!==o&&y.date===o.next&&y.place===o.place)){ state.hVisits.push({id:uid(),date:o.next,time:'',type:'Tái khám',place:o.place,dept:o.dept,doctor:o.doctor,phone:o.phone,addr:o.addr,cond:o.cond,bring:o.bring.slice(),done:false}); toast('Đã lưu và thêm lịch tái khám ngày '+fmtDate(o.next)); }
+    else toast('Đã lưu lịch khám');
+    scheduleSave(); renderView();
+  });
+}
+function renderHVisits(){
+  const t=isoDate(new Date()), U=state.hVisits.filter(v=>!v.done&&v.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))), P=state.hVisits.filter(v=>!U.includes(v)).sort((a,b)=>b.date.localeCompare(a.date));
+  const days=d=>Math.round((dObj(d)-dObj(t))/864e5), when=d=>{ const n=days(d); return n===0?'Hôm nay':n===1?'Ngày mai':n>0?`Còn ${n} ngày`:''; };
+  const card=v=>{ const d=dObj(v.date), up=U.includes(v), B=v.bring||[], ok=v.bringOk||[], Q=String(v.prep||'').split('\n').map(z=>z.trim()).filter(Boolean), late=!v.done&&v.date<t;
+    return `<article class="vs-c ${up?'up':v.done?'done':'late'}">
+      <div class="vs-date"><small>${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}</small><b>${d.getDate()}</b><small>Th${d.getMonth()+1}</small></div>
+      <div class="vs-b">
+        <div class="vs-top">${up?`<span class="vs-when">${when(v.date)}</span>`:v.done?'<span class="vs-when ok">✓ Đã khám</span>':'<span class="vs-when warn">Chưa ghi kết quả</span>'}${v.time?`<span class="vs-tm">🕒 ${v.time}</span>`:''}${v.type?`<span class="vs-ty">${escapeHtml(v.type)}</span>`:''}</div>
+        <h3>${escapeHtml(v.place||'Chưa ghi nơi khám')}</h3>
+        <p class="vs-m">${[v.dept&&'📍 '+escapeHtml(v.dept),v.doctor&&'👩‍⚕️ '+escapeHtml(v.doctor),v.no&&'🎫 '+escapeHtml(v.no),hName(v.cond)&&'🩺 '+escapeHtml(hName(v.cond))].filter(Boolean).join('<br>')}</p>
+        ${v.phone||v.addr?`<p class="vs-links">${v.phone?`<a href="tel:${escapeHtml(v.phone)}">📞 ${escapeHtml(v.phone)}</a>`:''}${v.addr?(/^https?:\/\//.test(v.addr)?`<a href="${escapeHtml(v.addr)}" target="_blank" rel="noopener">🗺️ Mở bản đồ</a>`:`<span>🗺️ ${escapeHtml(v.addr)}</span>`):''}</p>`:''}
+        ${up&&v.fast?`<div class="vs-fast">🍽️ Cần nhịn ăn${v.fastNote?': '+escapeHtml(v.fastNote):''}</div>`:''}
+        ${up&&B.length?`<div class="vs-bring"><small>Giấy tờ đã chuẩn bị ${ok.length}/${B.length}</small><div>${B.map((b,i)=>`<button class="vs-bi" data-action="h-vtick" data-id="${v.id}" data-i="${i}" aria-pressed="${ok.includes(b)}">${ok.includes(b)?'✓ ':''}${escapeHtml(b)}</button>`).join('')}</div></div>`:''}
+        ${up&&Q.length?`<details class="vs-q"><summary>❓ ${Q.length} câu muốn hỏi bác sĩ</summary><ol>${Q.map(q=>`<li>${escapeHtml(q)}</li>`).join('')}</ol></details>`:''}
+        ${!up&&(v.result||v.advice||v.cost)?`<div class="vs-res">${v.result?`<p><b>Kết quả:</b> ${escapeHtml(v.result)}</p>`:''}${v.advice?`<p><b>Lời dặn:</b> ${escapeHtml(v.advice)}</p>`:''}${v.cost?`<p><b>Chi phí:</b> ${fmtMoney(v.cost)}${v.bhyt?' (có BHYT)':''}</p>`:''}${v.next?`<p><b>Hẹn tái khám:</b> ${fmtDateFull(v.next)}</p>`:''}</div>`:''}
+        <div class="vs-act">${late?`<button class="tf-b tf-pay" data-action="h-edit" data-kind="visit" data-id="${v.id}">📝 Ghi kết quả</button>`:''}<button class="tf-b" data-action="h-edit" data-kind="visit" data-id="${v.id}">✏️ Sửa</button><button class="tf-b tf-del" data-action="h-del" data-kind="visit" data-id="${v.id}" aria-label="Xoá">🗑</button></div>
+      </div></article>`; };
+  return `<div class="row mb16"><button class="btn btn-primary" data-action="h-add" data-kind="visit">+ Thêm lịch khám</button></div>
+    <h3 class="vs-h">📅 Sắp tới <span>${U.length}</span></h3>${U.length?`<div class="vs-g">${U.map(card).join('')}</div>`:`<div class="tf-empty">Chưa có lịch khám sắp tới.</div>`}
+    <h3 class="vs-h">🗂️ Đã qua <span>${P.length}</span></h3>${P.length?`<div class="vs-g">${P.map(card).join('')}</div>`:`<div class="tf-empty">Chưa có lần khám nào.</div>`}`;
 }
 
 function paymentFormHtml(){
@@ -6061,6 +6580,8 @@ async function handleModalClick(e){
   if(action==='c-del'){ centerAction(action,id,t); return; }
   if(action==='m-del'){ moneyAction(action,id,t); return; }
   if(action==='h-del'||action==='h-undose'||action==='h-fxdel'){ healthAction(action,id,t); return; }
+  if(action==='at-go'){ closeModal(); attDate=t.getAttribute('data-d'); navigate('attendance'); return; }
+  if(action==='note-del'){ closeModal(); state.notes=state.notes.filter(n=>n.id!==id); scheduleSave(); renderView(); toast('Đã xoá giấy nhớ'); return; }
   if(action==='h-stop'||action==='h-stopx'||action==='h-resume'){ if(action==='h-resume') closeModal(); healthAction(action,id,t); return; }
   if(action.startsWith('fit-')){ fitAction(action,id,t); return; }
   if(action.startsWith('sh-')){ shopAction(action,id,t); return; }
@@ -6133,6 +6654,9 @@ async function handleContentClick(e){
   if(action.startsWith('c-')){ centerAction(action,id,t); return; }
   switch(action){
     case 'view-profile': { const st=studentById(id); if(st) openModal('Hồ sơ học sinh', profileHtml(st), null, true); break; }
+    case 'at-pick': attDate=t.getAttribute('data-d'); renderView(); break;
+    case 'at-week': attDate=dShift(attDate,Number(t.getAttribute('data-step'))); renderView(); break;
+    case 'at-cal': calCursor=dObj(t.getAttribute('data-d')); navigate('schedule'); break;
     case 'att-day': { const n=Number(t.getAttribute('data-step')); if(!n) attDate=isoDate(new Date()); else { const [y,m,d]=attDate.split('-').map(Number); attDate=isoDate(new Date(y,m-1,d+n)); } renderView(); break; }
     case 'att-set': { const sid=t.getAttribute('data-student'), k=t.getAttribute('data-st'); setAtt(id,sid,k); scheduleSave(); renderView(); document.querySelector(`[data-id="${id}"][data-student="${sid}"][data-st="${k}"]`)?.focus(); break; }
     case 'att-all': { const ses=state.sessions.find(x=>x.id===id); if(!ses) break; attStudents(ses).forEach(x=>{ if(!attOf(id,x.id)) setAtt(id,x.id,'present'); }); scheduleSave(); renderView(); toast('Đã chấm có mặt cho các bạn chưa điểm danh'); break; }
@@ -6141,7 +6665,8 @@ async function handleContentClick(e){
         scheduleSave(); renderView(); celebrate(data.sticker); const st=studentById(data.studentId); toast('Đã tặng sticker cho '+(st?st.name:'học sinh'));
       }); break;
     case 'delete-reward': if(await ask('Thu lại sticker này?')){ state.rewards=state.rewards.filter(r=>r.id!==id); scheduleSave(); renderView(); } break;
-    case 'delete-note': state.notes=state.notes.filter(n=>n.id!==id); scheduleSave(); renderView(); break;
+    case 'delete-note': state.notes=state.notes.filter(n=>n.id!==id); scheduleSave(); renderView(); toast('Đã gỡ giấy nhớ'); break;
+    case 'note-edit': { const n=state.notes.find(x=>x.id===id); if(!n) break; openModal('Sửa giấy nhớ',`<form id="modalForm" class="c-stack"><label class="c-lb">Nội dung<textarea class="c-in" name="text" rows="4" maxlength="300" required>${escapeHtml(n.text)}</textarea></label><div class="pn-col" role="radiogroup" aria-label="Màu giấy">${NOTE_COLORS.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="color" value="${i}"${i===(n.color||0)%NOTE_COLORS.length?' checked':''}><span class="sr-only">Màu ${i+1}</span></label>`).join('')}</div><div class="modal-foot" style="padding:0;"><button type="button" class="btn btn-danger" data-action="note-del" data-id="${n.id}">Xoá</button><div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ const t=(d.text||'').trim(); if(!t){ toast('Hãy ghi nội dung'); return false; } n.text=t; n.color=Number(d.color)||0; scheduleSave(); renderView(); toast('Đã lưu giấy nhớ'); }); break; }
     case 'export-backup': exportBackup(); break;
     case 'nav': navigate(t.getAttribute('data-view')); break;
     case 'class-mode-filter': classModeFilter = t.getAttribute('data-mode'); renderView(); break;
@@ -6163,7 +6688,7 @@ async function handleContentClick(e){
     case 'view-session': case 'edit-session': {
       const sess = state.sessions.find(s=>s.id===id);
       if(!sess) return;
-      openModal('Chi tiết buổi học', sessionFormHtml(sess), (data)=>{
+      openModal('Chi tiết buổi học', attSesBox(sess)+sessionFormHtml(sess), (data)=>{
         if(data.endTime<=data.startTime){ toast('Giờ kết thúc phải sau giờ bắt đầu'); return false; }
         Object.assign(sess, {classId:data.classId, date:data.date, startTime:data.startTime, endTime:data.endTime, note:data.note||'', platform:'', link:'', ...onSave(data)});
         scheduleSave(); renderView(); toast('Đã lưu thay đổi');
@@ -6309,12 +6834,16 @@ async function handleContentClick(e){
     }
     case 'mark-paid': {
       const inv = state.invoices.find(x=>x.id===id); if(!inv) return;
-      inv.status='paid'; scheduleSave(); renderView(); toast('Đã đánh dấu đã thu');
+      const lf=tfLeft(inv); if(lf>0) state.payments.push({id:uid(),studentId:inv.studentId,invoiceId:inv.id,amount:lf,date:isoDate(new Date()),method:'Chuyển khoản',note:'Học phí '+monthLabel(inv.month).toLowerCase()}); inv.status='paid'; scheduleSave(); renderView(); toast('Đã thu đủ học phí 🎉');
       break;
     }
     case 'delete-invoice': if(await ask('Xoá phiếu học phí này?')){ state.invoices = state.invoices.filter(i=>i.id!==id); scheduleSave(); renderView(); toast('Đã xoá phiếu học phí'); } break;
 
     /* requests */
+    case 'rf-filter': rfFilter=id; renderView(); break;
+    case 'rf-new': rfForm(t.getAttribute('data-kind'),null); break;
+    case 'rf-edit': { const k=t.getAttribute('data-kind'), x=state[k==='req'?'requests':'feedback'].find(y=>y.id===id); if(x) rfForm(k,x); break; }
+    case 'rf-st': { const x=state.requests.find(y=>y.id===id); if(x){ x.status=t.getAttribute('data-st'); scheduleSave(); renderView(); toast(x.status==='Hoàn tất'?'Đã xong yêu cầu 🎉':'Đã chuyển sang: '+x.status); } break; }
     case 'open-add-request': openModal('Thêm yêu cầu', requestFormHtml(), (data)=>{
         state.requests.push({id:uid(), from:data.from, content:data.content, date:data.date||isoDate(new Date()), status:data.status||'Mới'});
         scheduleSave(); renderView(); toast('Đã thêm yêu cầu');
@@ -6338,11 +6867,13 @@ async function handleContentClick(e){
       exportCSV('nhat-ky-thanh-toan.csv', headers, rows);
       break;
     }
-    case 'open-add-payment': openModal('Ghi nhận thanh toán', paymentFormHtml(), (data)=>{
+    case 'open-add-payment': openModal('Ghi khoản thu khác', paymentFormHtml(), (data)=>{
         state.payments.push({id:uid(), studentId:data.studentId, amount:Number(data.amount), date:data.date, method:data.method||'Chuyển khoản', note:data.note||''});
         scheduleSave(); renderView(); toast('Đã ghi nhận thanh toán');
       }); break;
-    case 'delete-payment': if(await ask('Xoá giao dịch này?')){ state.payments = state.payments.filter(p=>p.id!==id); scheduleSave(); renderView(); toast('Đã xoá giao dịch'); } break;
+    case 'tf-pay': { const inv=state.invoices.find(x=>x.id===id); if(inv) tfPayForm(inv); break; }
+    case 'tf-filter': tfFilter=id; renderView(); break;
+    case 'delete-payment': if(await ask('Xoá lần thu tiền này?')){ const pp=state.payments.find(p=>p.id===id); state.payments = state.payments.filter(p=>p.id!==id); if(pp&&pp.invoiceId){ const iv=state.invoices.find(i=>i.id===pp.invoiceId); if(iv&&tfPays(iv).length){ tfSync(iv); } else if(iv) iv.status='unpaid'; } scheduleSave(); renderView(); toast('Đã xoá giao dịch'); } break;
 
     /* tài khoản */
     case 'delete-user': {
