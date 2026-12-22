@@ -1663,6 +1663,60 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .nk-notes .nk-ef{display:block;}
 .nk-notes .nk-ef[open]>p{margin-top:8px;}
 .nk-notes{align-items:start;}
+
+/* Tăng độ tương phản: khối không chìm vào nền */
+.jg-sec{background:#fff!important;border:2px solid var(--jgb)!important;box-shadow:0 3px 0 var(--jgb);padding:8px 10px 10px!important;}
+.jg-f{--jgb:#BFD7F7;--jgc:#1F4F8F;--jgt:#D6E7FF;}
+.jg-p{--jgb:#D3C3F5;--jgc:#4E3394;--jgt:#E6DCFF;}
+.jg-l{display:inline-block;width:fit-content;background:var(--jgt);color:var(--jgc)!important;border-radius:99px;padding:3px 10px!important;font-size:11.5px!important;margin-bottom:4px;}
+.jg-sec .jg-b{background:#F7FAFF!important;border:2px solid var(--jgb)!important;color:var(--ink)!important;}
+.jg-p .jg-b{background:#FAF7FF!important;}
+.jg-sec .jg-b small{color:var(--ink-soft)!important;opacity:1!important;}
+.jg-sec .jg-b[aria-pressed=true]{background:var(--jgt)!important;border-color:var(--jgc)!important;color:var(--jgc)!important;box-shadow:0 2px 0 var(--jgc)!important;}
+.jg-all{background:#fff!important;border:2px solid #C9D3E0!important;box-shadow:0 3px 0 #C9D3E0;}
+.jg-all[aria-pressed=true]{border-color:var(--ink)!important;box-shadow:0 3px 0 var(--ink)!important;}
+.jg-add{background:#fff!important;border-color:#B8C6D9!important;color:var(--ink)!important;}
+/* Các nhãn nhỏ nằm trực tiếp trên nền trang */
+.at-day span,.vs-h span,.rf-day h4 span{background:#fff!important;border:1.5px solid #BFD7F7;}
+.id-old{background:#fff!important;border:2px solid #BFD7F7!important;border-left:6px solid #7FB0EE!important;}
+.tf-chip:not([aria-pressed=true]),.at-tools input{border-color:#C9D3E0!important;}
+.tf-empty{background:#fff;}
+.mc-d{border-color:#D3DDEA!important;}
+/* Viền đậm hơn một chút cho mọi khung, nút, ô nhập trên trang */
+:root{--line2:color-mix(in srgb,var(--line) 62%,#7F95B2);}
+#content .panel,#content .stu-card,#content .lp-c,#content .at-c,#content .mo-debt,#content .d-card,#content .tf-c,#content .vs-c,#content .rf-i,#content .mc,#content .stat-card,#content .nk-g,#content .week-wrap{border-color:var(--line2)!important;}
+#content .btn-secondary,#content .tf-b:not(.tf-pay):not(.tf-full):not(.tf-del),#content .tf-chip:not([aria-pressed=true]),#content .hset,#content .at-arrow,#content .at-d{border-color:var(--line2)!important;}
+#content input:not([type=checkbox]):not([type=radio]):not([type=range]),#content select,#content textarea{border-color:var(--line2)!important;}
+.tf-sel{background:#fff!important;}
+
+
+.hmc-p.blue{background:#DCE9FB;color:#1F4F8F;}
+.hlc>.hm{display:block!important;padding:12px 14px 14px!important;}
+.hlc>.hm>.c-act{margin-top:10px;}
+.hlc .hl-al{margin:0 0 6px;padding:6px 10px;border-radius:10px;background:#FFE9E9;color:#8E2B2B;font-size:13.5px;}
+.hlc .rich,.hlc>.hm p{font-size:14px;line-height:1.55;}
+
+/* Tóm tắt cho bác sĩ: chia khung rõ ràng */
+.rp .rps{background:#fff;border:2px solid var(--line2,#B9C8DA);border-radius:18px;padding:12px 16px 14px;margin-top:14px!important;box-shadow:0 3px 0 rgba(31,79,143,.06);}
+.rp .rps .rpd>summary{margin-bottom:0!important;}.rp .rps .rpd[open]>summary{margin-bottom:12px!important;padding-bottom:10px;border-bottom:2px dashed var(--line);}
+.rps-i{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#D6E7FF;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.rp .rps .rpd>summary h4{border-left:0!important;padding-left:0!important;color:var(--ink)!important;font-size:17.5px!important;}
+.rp .rps .rpd>summary h4 small{color:var(--ink-soft);font-size:14px;margin-right:2px;}
+.rp .rh{background:linear-gradient(135deg,#D6E7FF,#E6DCFF);border-radius:18px;padding:16px 18px;border:0!important;}
+.rp .rh span{background:#fff!important;}
+.rsy{border:2px solid var(--line);border-left:6px solid #F2A7A7;border-radius:16px;padding:12px 14px;margin-bottom:12px;}
+.rsy>summary{list-style:none;cursor:pointer;}.rsy>summary::-webkit-details-marker{display:none;}
+.rsy header{display:flex;justify-content:space-between;align-items:center;gap:8px;}.rsy header b{font-size:16px;}
+.rsy header b{flex:1;}
+.rsy-n{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:#FFE1E1;color:#A13B3B;}
+.rsy .rb{margin:10px 0 4px;}
+.rsy-s{margin:0 0 8px!important;font-size:13.5px;color:var(--ink-soft);}
+.rsy-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.rsy-l li{display:flex;gap:12px;align-items:flex-start;background:#F7F9FC;border-radius:12px;padding:8px 10px;}
+.rsy-d{flex:0 0 52px;text-align:center;line-height:1.2;}.rsy-d b{display:block;font-size:14px;}.rsy-d small{font-size:12px;color:var(--ink-soft);font-weight:700;}
+.rsy-t{flex:1;min-width:0;}.rsy-t p{margin:0 0 2px!important;font-size:14px;line-height:1.5;}
+.rsy-0{color:var(--ink-soft);font-style:italic;}
+.rsy-l .hl{flex:0 0 auto;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -3768,13 +3822,14 @@ function hPaper(r){
   const rich={
     'Bệnh đang theo dõi':()=>r.C.map(c=>{ const body=`${c.allergy?`<p class="ra"><b>Cần tránh:</b> ${escapeHtml(c.allergy)}</p>`:''}${hRich(c.note)}`, top=`<header><b>${escapeHtml(c.name)}</b><span class="badge ${c.status==='Đã khỏi'?'badge-good':c.status==='Đang điều trị'?'badge-warn':'badge-neutral'}">${escapeHtml(c.status)}</span></header>${c.since||c.doctor?`<p class="rs">${escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor].filter(Boolean).join(', '))}</p>`:''}`; return body.trim()?`<details class="rc rcd" open><summary><div>${top}</div><i class="fold-ic" aria-hidden="true"></i></summary>${body}</details>`:`<article class="rc">${top}</article>`; }).join(''),
     'Thuốc trong thời gian này':()=>hGroup(r.M,m=>{ const s=hMedStat(m,hFrom,hTo), q=hFreq(m); return `<div class="rm"><div>${hTitle(m)}${hLines([m.dose,m.note])?`<small>${escapeHtml(hLines([m.dose,m.note]))}</small>`:''}${hEnd(m)?`<em class="end">⏹ ${escapeHtml(hEndTxt(hEnd(m)))}</em>`:`<em class="${q.none?'no':''}">${escapeHtml(hSched(m))}</em>`}${fxRange(m,hFrom,hTo).map(([d,x])=>`<small class="rfx">💬 ${fmtDate(d)}: ${escapeHtml(fxLine(x))}</small>`).join('')}</div><div class="rk">${hEnd(m)&&!s.got?`<b class="rk-end">Đã ngừng</b>`:`<b>${s.need&&!hEnd(m)?`${s.got}/${s.need}`:s.got}</b><small>lần đã ghi${s.got?`<br>${s.days} ngày dùng`:''}${s.from?`<br>từ ${fmtDate(s.from)}`:''}</small>`}</div></div>`; }),
+    'Triệu chứng':()=>r.Y.map(L=>{ const v=L.reduce((n,x)=>n+x.level,0)/L.length, mx=L.reduce((m,x)=>x.level>m.level?x:m); return `<details class="rsy"><summary><header><b>🤒 ${escapeHtml(L[0].sym)}</b><span class="rsy-n">${L.length} lần</span><i class="fold-ic" aria-hidden="true"></i></header><div class="rb" role="img" aria-label="Mức trung bình ${num1(v)} trên 10"><i style="width:${Math.max(2,v*10)}%"></i></div><p class="rsy-s">Trung bình <b>${num1(v)}/10</b> · nặng nhất <b>${mx.level}/10</b> ngày ${fmtDate(mx.date)}</p></summary><ul class="rsy-l">${L.slice().sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).map(x=>`<li><div class="rsy-d"><b>${fmtDate(x.date)}</b>${x.time?`<small>${x.time}</small>`:''}</div><div class="rsy-t">${x.note?`<p>${escapeHtml(x.note)}</p>`:''}${hAfterText(x)?`<p class="sy-a">💊 ${escapeHtml(hAfterText(x))}</p>`:''}${!x.note&&!hAfterText(x)?'<p class="rsy-0">Không ghi chú</p>':''}</div>${hLvl(x.level)}</li>`).join('')}</ul></details>`; }).join(''),
     'Triệu chứng, tóm tắt':()=>r.Y.map(L=>{ const v=L.reduce((n,x)=>n+x.level,0)/L.length, mx=L.reduce((m,x)=>x.level>m.level?x:m); return `<div class="ry"><div><b>${escapeHtml(L[0].sym)}</b><span>${L.length} lần</span></div><div class="rb" role="img" aria-label="Mức trung bình ${num1(v)} trên 10"><i style="width:${Math.max(2,v*10)}%"></i></div><small>Trung bình <b>${num1(v)}/10</b>, nặng nhất <b>${mx.level}/10</b> ngày ${fmtDate(mx.date)}</small></div>`; }).join(''),
     'Triệu chứng, từng lần':()=>hByDay(r.G,x=>`<div class="rl"><time>${x.time||''}</time><div><b>${escapeHtml(x.sym)}</b>${x.note?`<small>${escapeHtml(x.note)}</small>`:''}${hAfterText(x)?`<small class="sy-a">💊 ${escapeHtml(hAfterText(x))}</small>`:''}</div>${hLvl(x.level)}</div>`),
     'Chỉ số đo':()=>hByDay(r.E,x=>`<div class="rl"><time>${x.time||''}</time><div>${escapeHtml(hMeasName(x))}${x.note?`<small>${escapeHtml(x.note)}</small>`:''}</div><b>${escapeHtml(hMeasText(x).slice(hMeasName(x).length).trim())}</b></div>`),
     'Điều muốn hỏi bác sĩ':()=>`<div class="rq"><ul>${r.S.find(s=>s.h==='Điều muốn hỏi bác sĩ').L.flatMap(hClean).map(x=>`<li>${escapeHtml(x.replace(/^(\d{1,2}[.)]|[-•*])\s+/,''))}</li>`).join('')}</ul></div>`
   };
   const n=[[r.C.length,'bệnh'],[r.M.length,'thuốc'],[r.G.length,'lần ghi triệu chứng'],[r.E.length,'lần đo']].filter(x=>x[0]);
-  return `<div class="rp"><div class="rh"><h3>Tóm tắt sức khoẻ</h3><p>${fmtDateFull(hFrom)} – ${fmtDateFull(hTo)}</p><p>${escapeHtml(r.who.join('. '))}</p><div>${n.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></div>${r.S.map(s=>`<section><details class="rpd" open><summary><h4>${escapeHtml(s.h)}</h4><i class="fold-ic" aria-hidden="true"></i></summary>${rich[s.h]?rich[s.h]():`<ul class="rg">${s.L.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`}</details></section>`).join('')}</div>`;
+  return `<div class="rp"><div class="rh"><h3>Tóm tắt sức khoẻ</h3><p>${fmtDateFull(hFrom)} – ${fmtDateFull(hTo)}</p><p>${escapeHtml(r.who.join('. '))}</p><div>${n.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></div>${r.S.map((s,ix)=>`<section class="rps"><details class="rpd" open><summary><span class="rps-i">${{'Thông tin cơ bản':'👤','Bệnh đang theo dõi':'🩺','Thuốc trong thời gian này':'💊','Giấc ngủ':'🌙','Chu kỳ kinh nguyệt':'🌸','Ghi theo ngày trong chu kỳ':'📅','Triệu chứng':'🤒','Chỉ số đo':'📈','Các lần khám':'🏥','Điều muốn hỏi bác sĩ':'❓'}[s.h]||'📋'}</span><h4><small>${ix+1}.</small> ${escapeHtml(s.h)}</h4><i class="fold-ic" aria-hidden="true"></i></summary>${rich[s.h]?rich[s.h]():`<ul class="rg">${s.L.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`}</details></section>`).join('')}</div>`;
 }
 /* ---- Hồ sơ sức khoẻ: chiều cao, cân nặng, BMI, nhóm máu… ---- */
 const HP_BL=['A','B','AB','O'];
@@ -3905,10 +3960,11 @@ function hOpen(k,x){
   });
 }
 const hEditBtns=(k,x)=>`<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="h-edit" data-kind="${k}" data-id="${x.id}">Sửa</button><button class="btn btn-danger btn-sm" data-action="h-del" data-kind="${k}" data-id="${x.id}">Xoá</button></div>`;
+const hFold=(k,col,ic,title,sub,pill,body)=>`<details class="hmc hlc" style="--mc:${col}"${hMcOpen[k]?' open':''}><summary onclick="hMcOpen['${k}']=!this.parentElement.open"><span class="hmc-ic">${ic}</span><span class="hmc-n"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${pill}<span class="hmc-cv" aria-hidden="true">▾</span></summary>${body}</details>`;
 function renderHMeds(){
-  const t=isoDate(new Date()), C=state.hConds.slice().sort((a,b)=>(a.status==='Đã khỏi')-(b.status==='Đã khỏi')), M=state.hMeds.slice().sort((a,b)=>hMedOn(b,t)-hMedOn(a,t)||a.name.localeCompare(b.name,'vi')), hRow=m=>`<div class="hm hm2"><div>${hTitle(m)}<small>${escapeHtml(hLines([m.dose,hSched(m)+(hFreq(m).guess?' (sổ đọc từ liều bạn ghi)':''),`Từ ${fmtDateFull(m.from)}${m.to?' đến '+fmtDateFull(m.to):''}`,hName(m.cond),m.note]))}</small>${hStop(m)?`<p class="hst">${escapeHtml(hEndTxt(hStop(m),1))}</p>`:''}<p class="hto">${hTotalText(m)}${hTotal(m).last?`, gần nhất ${fmtDate(hTotal(m).last.slice(0,10))} lúc ${hTotal(m).last.slice(11)}`:''}</p>${hMedOn(m,t)&&!hOff(m,t)?hSeven(m):''}${hHist(m)}</div><div class="c-act">${m.from>t?'':hOff(m,t)?`<button class="btn btn-primary btn-sm" data-action="h-resume" data-id="${m.id}">Uống lại</button><button class="btn btn-secondary btn-sm" data-action="${hStop(m)?'h-stopx':'h-stop'}" data-id="${m.id}">${hStop(m)?'Sửa lý do ngừng':'Ghi lý do ngừng'}</button>`:`<button class="btn btn-secondary btn-sm" data-action="h-stop" data-id="${m.id}">Ngừng thuốc</button>`}${hEditBtns('med',m).replace('<div class="c-act">','')}</div>`;
-  return `${H_NOTE}<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Bệnh đang theo dõi</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="cond">Thêm bệnh</button></div>${C.map(c=>`<div class="hm"><div><b>${escapeHtml(c.name)}</b> <span class="badge ${c.status==='Đã khỏi'?'badge-good':c.status==='Đang điều trị'?'badge-warn':'badge-neutral'}">${escapeHtml(c.status)}</span><small>${escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor,c.allergy&&'Cần tránh: '+c.allergy,c.note].filter(Boolean).join('\n'))}</small></div>${hEditBtns('cond',c)}</div>`).join('')||cuteEmpty('Thêm bệnh hoặc vấn đề bạn muốn theo dõi.')}</div>
-  <div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Thuốc</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="med">Thêm thuốc</button></div>${hGroup(M.filter(m=>hMedOn(m,t)&&!hOff(m,t)),hRow)||(M.length?'':cuteEmpty('Chưa có thuốc nào.'))}${[['Chưa tới ngày dùng',M.filter(m=>m.from>t)],['Đã ngừng',M.filter(m=>m.from<=t&&(!hMedOn(m,t)||hOff(m,t)))]].map(([l,L])=>L.length?`<div class="hg"><h4>${l}<span>${L.length} loại</span></h4>${L.map(hRow).join('')}</div>`:'').join('')}<p class="panel-sub" style="margin:10px 0 0;line-height:1.5;">Nếu quên uống hoặc muốn ngừng thuốc, hãy hỏi bác sĩ hoặc dược sĩ, đừng tự uống bù gấp đôi.</p></div></div>`;
+  const t=isoDate(new Date()), C=state.hConds.slice().sort((a,b)=>(a.status==='Đã khỏi')-(b.status==='Đã khỏi')), M=state.hMeds.slice().sort((a,b)=>hMedOn(b,t)-hMedOn(a,t)||a.name.localeCompare(b.name,'vi')), hRow=m=>`<div class="hm hm2"><div>${hTitle(m)}<small>${escapeHtml(hLines([m.dose,hSched(m)+(hFreq(m).guess?' (sổ đọc từ liều bạn ghi)':''),`Từ ${fmtDateFull(m.from)}${m.to?' đến '+fmtDateFull(m.to):''}`,hName(m.cond),m.note]))}</small>${hStop(m)?`<p class="hst">${escapeHtml(hEndTxt(hStop(m),1))}</p>`:''}<p class="hto">${hTotalText(m)}${hTotal(m).last?`, gần nhất ${fmtDate(hTotal(m).last.slice(0,10))} lúc ${hTotal(m).last.slice(11)}`:''}</p>${hMedOn(m,t)&&!hOff(m,t)?hSeven(m):''}${hHist(m)}</div><div class="c-act">${m.from>t?'':hOff(m,t)?`<button class="btn btn-primary btn-sm" data-action="h-resume" data-id="${m.id}">Uống lại</button><button class="btn btn-secondary btn-sm" data-action="${hStop(m)?'h-stopx':'h-stop'}" data-id="${m.id}">${hStop(m)?'Sửa lý do ngừng':'Ghi lý do ngừng'}</button>`:`<button class="btn btn-secondary btn-sm" data-action="h-stop" data-id="${m.id}">Ngừng thuốc</button>`}${hEditBtns('med',m).replace('<div class="c-act">','')}</div>`, hRowF=m=>{ const k='L|'+m.id, st=m.from>t?['Chưa tới ngày','off']:hOff(m,t)?['Đã ngừng','off']:['Đang dùng','ok']; return hFold(k,H_T[hType(m)][1],H_T[hType(m)][2]||'💊',escapeHtml(hShort(m)),escapeHtml(hSlotTxt(m)||hSched(m)),`<span class="hmc-p ${st[1]}">${st[0]}</span>`,hRow(m)); };
+  return `${H_NOTE}<div class="c-two"><div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Bệnh đang theo dõi</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="cond">Thêm bệnh</button></div>${C.map(c=>hFold('C|'+c.id,c.status==='Đã khỏi'?'#3F9A6B':c.status==='Đang điều trị'?'#D08A1E':'#5B8DEF','🩺',escapeHtml(c.name),escapeHtml([c.since&&'Từ '+fmtDateFull(c.since),c.doctor].filter(Boolean).join(' · ')),`<span class="hmc-p ${c.status==='Đã khỏi'?'ok':c.status==='Đang điều trị'?'':'blue'}">${escapeHtml(c.status)}</span>`,`<div class="hm"><div>${c.allergy?`<p class="hl-al"><b>Cần tránh:</b> ${escapeHtml(c.allergy)}</p>`:''}${c.note?hRich(c.note):'<small>Chưa ghi chẩn đoán, lời dặn.</small>'}</div>${hEditBtns('cond',c)}</div>`)).join('')||cuteEmpty('Thêm bệnh hoặc vấn đề bạn muốn theo dõi.')}</div>
+  <div class="panel panel-pad"><div class="row between gap10"><div class="panel-title">Thuốc</div><button class="btn btn-primary btn-sm" data-action="h-add" data-kind="med">Thêm thuốc</button></div>${hGroup(M.filter(m=>hMedOn(m,t)&&!hOff(m,t)),hRowF)||(M.length?'':cuteEmpty('Chưa có thuốc nào.'))}${[['Chưa tới ngày dùng',M.filter(m=>m.from>t)],['Đã ngừng',M.filter(m=>m.from<=t&&(!hMedOn(m,t)||hOff(m,t)))]].map(([l,L])=>L.length?`<div class="hg"><h4>${l}<span>${L.length} loại</span></h4>${L.map(hRowF).join('')}</div>`:'').join('')}<p class="panel-sub" style="margin:10px 0 0;line-height:1.5;">Nếu quên uống hoặc muốn ngừng thuốc, hãy hỏi bác sĩ hoặc dược sĩ, đừng tự uống bù gấp đôi.</p></div></div>`;
 }
 function renderHVisitsOld(){
   const t=isoDate(new Date()), U=hNext(), P=state.hVisits.filter(v=>!U.includes(v)).sort((a,b)=>b.date.localeCompare(a.date)), row=v=>`<div class="hm"><div><b>${fmtDateFull(v.date)}${v.time?', '+v.time:''}</b> ${v.done?'<span class="badge badge-good">Đã khám</span>':v.date<t?'<span class="badge badge-warn">Đã qua ngày, chưa ghi kết quả</span>':''}<small>${escapeHtml([[v.place,v.doctor,hName(v.cond)].filter(Boolean).join(', '),v.prep&&'Cần hỏi, cần mang: '+v.prep,v.result&&'Kết quả: '+v.result].filter(Boolean).join('\n'))}</small></div>${hEditBtns('visit',v)}</div>`;
@@ -3946,8 +4002,7 @@ function hReport(){
   { const SL=state.hSleep.filter(x=>x.date>=a&&x.date<=b); if(SL.length){ const av=SL.reduce((n,x)=>n+slMin(x.bed,x.wake),0)/SL.length; add('Giấc ngủ',[`Đã ghi ${SL.length} đêm, ngủ trung bình ${wDur(Math.round(av))}`,`Đi ngủ trước ${slGoal().bed}: ${SL.filter(x=>!slLate(x)).length}/${SL.length} đêm`,...SL.filter(x=>x.q!=null).length?[`Tự đánh giá: ${SL.filter(x=>x.q<=1).length} đêm ngủ không ngon`]:[]]); } }
   const by=new Map(); G.forEach(x=>{ const k=x.sym.trim().toLowerCase(); by.has(k)?by.get(k).push(x):by.set(k,[x]); });
   if(!hCond){ const [cl,cd]=cyReport(a,b); add('Chu kỳ kinh nguyệt',cl); add('Ghi theo ngày trong chu kỳ',cd); }
-  add('Triệu chứng, tóm tắt',[...by.values()].sort((x,y)=>y.length-x.length).map(L=>`${L[0].sym}: ${L.length} lần, mức trung bình ${num1(L.reduce((n,x)=>n+x.level,0)/L.length)}/10, nặng nhất ${Math.max(...L.map(x=>x.level))}/10 ngày ${fmtDate(L.reduce((m,x)=>x.level>m.level?x:m).date)}`));
-  add('Triệu chứng, từng lần',G.map(x=>`${fmtDate(x.date)}${x.time?' '+x.time:''}: ${x.sym} ${x.level}/10${x.note?'. '+x.note:''}${hAfterText(x)?'. '+hAfterText(x):''}`));
+  add('Triệu chứng',[...by.values()].sort((x,y)=>y.length-x.length).flatMap(L=>[`${L[0].sym}: ${L.length} lần, mức trung bình ${num1(L.reduce((n,x)=>n+x.level,0)/L.length)}/10, nặng nhất ${Math.max(...L.map(x=>x.level))}/10 ngày ${fmtDate(L.reduce((m,x)=>x.level>m.level?x:m).date)}`,...L.map(x=>`   – ${fmtDate(x.date)}${x.time?' '+x.time:''}: ${x.level}/10${x.note?'. '+x.note:''}${hAfterText(x)?'. '+hAfterText(x):''}`)]));
   add('Chỉ số đo',E.map(x=>`${fmtDate(x.date)}${x.time?' '+x.time:''}: ${hMeasText(x)}${x.note?' ('+x.note+')':''}`));
   add('Các lần khám',state.hVisits.filter(v=>inR(v.date)&&byC(v)&&(v.done||v.date<t)).map(v=>`${fmtDateFull(v.date)}${v.place?', '+v.place:''}${v.result?': '+v.result:''}`));
   add('Điều muốn hỏi bác sĩ',hNext().filter(v=>byC(v)&&v.prep).slice(0,1).map(v=>v.prep));
