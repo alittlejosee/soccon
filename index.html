@@ -1634,7 +1634,26 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .mb-more[open]>summary i{transform:rotate(180deg);display:inline-block;}.mb-more[open]>summary b{display:none;}
 .mb-more{display:grid;gap:12px;}
 
-.nk-g .nk-ef>summary{display:block!important;padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;list-style:none;cursor:pointer;}
+/* Nhật ký kiểu thẻ mục tiêu */
+.nk-notes{grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr))!important;gap:22px 16px!important;}
+.nk-notes .nk-ef{background:#fff!important;border-radius:6px!important;padding:20px 12px 10px!important;box-shadow:0 5px 12px rgba(70,40,10,.18)!important;transform:rotate(var(--r))!important;}
+.nk-notes .nk-ef::before{background:var(--c)!important;opacity:.9;border:0!important;width:64px!important;margin-left:-32px!important;height:20px!important;}
+.nk-notes .nk-ef:hover{transform:rotate(0) translateY(-2px)!important;}
+.nk-g .nk-ef>summary{display:grid!important;grid-template-columns:50px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;}
+.nk-th{width:50px!important;height:50px!important;}.nk-th svg{width:36px!important;height:36px!important;}
+.nk-ef .nk-st{grid-column:1/-1;}
+.nk-th{grid-row:1/3;width:56px;height:56px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:26px;}
+.nk-th svg{width:40px;height:40px;}
+.nk-ef .nk-eh{display:flex;flex-wrap:wrap;gap:2px 8px;}
+.nk-ef .nk-eh b{flex:1 0 100%;font-size:14.5px!important;}
+.nk-ef .nk-eh span{display:inline-flex;align-items:center;gap:3px;font-size:12.5px!important;}
+.nk-ef .nk-eh span svg{width:18px;height:18px;}
+.nk-ef .nk-st{margin-top:4px;}
+.nk-ef .nk-st p{font-size:15px!important;line-height:1.3;}
+.nk-ef[open]>p{margin:10px 0 6px!important;font-size:14px;line-height:1.55;border-top:2px dotted #E2CBA6;padding-top:8px;}
+.nk-ef .c-act .btn{background:#fff!important;}
+
+.nk-g .nk-ef>summary{padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;list-style:none;cursor:pointer;}
 .nk-g .nk-ef>summary::before{display:none!important;}
 .nk-g .nk-ef>summary span{flex:initial;}.nk-ef>summary::-webkit-details-marker{display:none;}
 .nk-st{display:flex;align-items:center;gap:8px;margin-top:6px;}
@@ -3490,7 +3509,7 @@ function nkGroups(){ const m=new Map(); nkAll().forEach(x=>{ const k=nkBy==='wee
 const nkEOpen=new Set();
 function nkArchive(){
   const G=nkGroups(); if(!nkTouched&&G[0]) nkOpen=new Set([G[0].k]);
-  return G.map(g=>`<details class="nk-g" data-k="${g.k}" ${nkOpen.has(g.k)?'open':''}><summary><span>${g.name}</span><small>${g.L.length} ngày</small></summary><div class="nk-in"><div class="nk-notes">${g.L.map((x,i)=>`<details class="nk-e nk-ef" style="--c:${NK_TINT[x.mood]??NK_TINT[5]};--r:${[-1.4,1,-.7,1.5,-1][i%5]}deg"${nkEOpen.has(x.date)?' open':''}><summary onclick="nkEOpen[this.parentElement.open?'delete':'add']('${x.date}')"><div class="nk-eh"><b>${nkDay(x.date)}</b>${x.weather!=null&&NK_W[x.weather]?`<span>${nkW(x.weather,22)}${NK_W[x.weather][0]}</span>`:''}${x.mood!=null&&D_MOOD[x.mood]?`<span>${moodSvg(x.mood,22)}${D_MOOD[x.mood][0]}</span>`:''}</div><div class="nk-st"><p>${x.title?escapeHtml(x.title):'<span class="nk-nt">Chưa đặt tiêu đề</span>'}</p><i class="fold-ic" aria-hidden="true"></i></div></summary>${x.diary?`<p>${escapeHtml(x.diary)}</p>`:'<p></p>'}<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="j-open" data-d="${x.date}">Sửa</button><button class="btn btn-danger btn-sm" data-action="j-del" data-d="${x.date}">Xoá</button></div></details>`).join('')}</div><button class="btn btn-secondary btn-sm" data-action="j-copy" data-k="${g.k}">Sao chép ${nkBy==='week'?'cả tuần':'cả tháng'}</button></div></details>`).join('')||`<div class="panel panel-pad" style="margin-top:12px;">${cuteEmpty('Chưa có trang nhật ký nào. Viết trang đầu tiên rồi bấm Lưu.')}</div>`;
+  return G.map(g=>`<details class="nk-g" data-k="${g.k}" ${nkOpen.has(g.k)?'open':''}><summary><span>${g.name}</span><small>${g.L.length} ngày</small></summary><div class="nk-in"><div class="nk-notes">${g.L.map((x,i)=>`<details class="nk-e nk-ef" style="--c:${NK_TINT[x.mood]??NK_TINT[5]};--r:${[-1.4,1,-.7,1.5,-1][i%5]}deg"${nkEOpen.has(x.date)?' open':''}><summary onclick="nkEOpen[this.parentElement.open?'delete':'add']('${x.date}')"><span class="nk-th">${x.mood!=null&&D_MOOD[x.mood]?moodSvg(x.mood,40):x.weather!=null&&NK_W[x.weather]?nkW(x.weather,40):'📖'}</span><div class="nk-eh"><b>${nkDay(x.date)}</b>${x.weather!=null&&NK_W[x.weather]?`<span>${nkW(x.weather,22)}${NK_W[x.weather][0]}</span>`:''}${x.mood!=null&&D_MOOD[x.mood]?`<span>${moodSvg(x.mood,22)}${D_MOOD[x.mood][0]}</span>`:''}</div><div class="nk-st"><p>${x.title?escapeHtml(x.title):'<span class="nk-nt">Chưa đặt tiêu đề</span>'}</p><i class="fold-ic" aria-hidden="true"></i></div></summary>${x.diary?`<p>${escapeHtml(x.diary)}</p>`:'<p></p>'}<div class="c-act"><button class="btn btn-secondary btn-sm" data-action="j-open" data-d="${x.date}">Sửa</button><button class="btn btn-danger btn-sm" data-action="j-del" data-d="${x.date}">Xoá</button></div></details>`).join('')}</div><button class="btn btn-secondary btn-sm" data-action="j-copy" data-k="${g.k}">Sao chép ${nkBy==='week'?'cả tuần':'cả tháng'}</button></div></details>`).join('')||`<div class="panel panel-pad" style="margin-top:12px;">${cuteEmpty('Chưa có trang nhật ký nào. Viết trang đầu tiên rồi bấm Lưu.')}</div>`;
 }
 const nkState=()=>nkDrafts[nkDate]?'Có thay đổi chưa lưu':nkHas(nkSaved(nkDate))?'Đã lưu':'';
 function renderDiary(){
