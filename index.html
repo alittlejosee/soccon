@@ -1757,6 +1757,11 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 @media (max-width:520px){.cs-g{grid-template-columns:1fr;}}
 .cs-n{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:700;color:var(--ink-soft);}.cs-n input{padding:8px 10px;border:2px solid var(--line2,#C9D3E0);border-radius:12px;font:inherit;font-size:14px;}
 .rp .rc .hcs{margin-left:0;}
+
+.dr-r{display:grid;grid-template-columns:1.2fr 1fr 1.1fr 36px;gap:8px;align-items:center;margin-bottom:8px;}
+.dr-r input,.dr-r select{padding:8px 10px;border:2px solid var(--line2,#C9D3E0);border-radius:12px;font:inherit;font-size:14px;background:#fff;min-width:0;}
+@media (max-width:620px){.dr-r{grid-template-columns:1fr 36px;}.dr-r input[name=drp],.dr-r select{grid-column:1;}.dr-r .dr-del{grid-row:1;grid-column:2;}}
+.cs-r .cs-n+.cs-n{margin-top:8px;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -6385,7 +6390,7 @@ function hVisitForm(x){
   openModal((x?'Sửa ':'Thêm ')+'lịch khám',`<form id="modalForm" class="mf" novalidate>
   ${sec('🗓️','Thời gian',`<div class="field-row">${inp('date','Ngày khám','date')}${inp('time','Giờ hẹn','time')}</div>
     <div class="field"><label style="cursor:default;">Loại khám</label><div class="vs-chips">${VS_T.map(t=>`<label><input type="radio" name="type" value="${t}"${(v.type||'')===t?' checked':''}><span>${t}</span></label>`).join('')}</div></div>`)}
-  ${sec('🏥','Nơi khám',`${inp('place','Bệnh viện, phòng khám','text','Bệnh viện Nội tiết')}<div class="field-row">${inp('dept','Khoa, phòng, tầng','text','Khoa Nội, phòng 205')}${inp('doctor','Bác sĩ')}</div><div class="field-row">${inp('no','Số thứ tự, mã hẹn')}${inp('phone','Số điện thoại','tel')}</div>${inp('addr','Địa chỉ hoặc link bản đồ','text','Dán link Google Maps')}`)}
+  ${sec('🏥','Nơi khám',`${inp('place','Bệnh viện, phòng khám','text','Bệnh viện Nội tiết')}<div class="field-row">${inp('dept','Khoa, phòng, tầng','text','Khoa Nội, phòng 205')}<div class="field"><label>Bác sĩ<input name="doctor" list="vsDocs" autocomplete="off" value="${escapeHtml(v.doctor||'')}"></label><datalist id="vsDocs">${[...new Set(state.hConds.flatMap(c=>hDocs(c).map(d=>d.n)))].map(n=>`<option value="${escapeHtml(n)}">`).join('')}</datalist></div></div><div class="field-row">${inp('no','Số thứ tự, mã hẹn')}${inp('phone','Số điện thoại','tel')}</div>${inp('addr','Địa chỉ hoặc link bản đồ','text','Dán link Google Maps')}`)}
   ${sec('🩺','Khám về',`<div class="field"><label>Bệnh<select name="cond">${hCondOpts(v.cond||'')}</select></label></div><div class="field"><label>Lý do khám, triệu chứng muốn kể<textarea name="reason" rows="2">${escapeHtml(v.reason||'')}</textarea></label></div>`)}
   ${sec('🎒','Chuẩn bị',`<div class="field"><label style="cursor:default;">Giấy tờ cần mang</label><div class="vs-chips sq">${[...new Set([...VS_B,...B])].map(b=>`<label><input type="checkbox" name="bring" value="${escapeHtml(b)}"${B.includes(b)?' checked':''}><span>${escapeHtml(b)}</span></label>`).join('')}</div></div>
     ${inp('bringMore','Cần mang thêm, cách nhau dấu phẩy','text','Ví dụ: thuốc nhỏ mắt đang dùng')}
@@ -6477,17 +6482,18 @@ function csRead(fm,m){ const R=[...fm.querySelectorAll('#csList .cs-r')], P=[], 
 
 /* ---- Bệnh: nhiều đợt phát bệnh, tái phát; nhớ tới ngày, tháng hoặc năm ---- */
 const hEps=c=>(c.eps&&c.eps.length)?c.eps:(c.since?[{s:c.since,sq:'d',e:'',eq:c.status==='Đã khỏi'?'u':'now',note:''}]:[]);
-const hEpsTxt=c=>{ const P=hEps(c); return P.length>1||P.some(p=>p.sq!=='d'||(p.eq!=='now'&&p.eq!=='u')||p.note)?P.map((p,i)=>`${i?'Tái phát lần '+i:'Lần đầu'}: ${p.sq===p.eq&&p.sq!=='d'&&csFmt(p.s,p.sq)===csFmt(p.e,p.eq)?'trong '+csFmt(p.s,p.sq):`${csFmt(p.s,p.sq)} – ${p.eq==='now'?'đến nay':p.eq==='u'?'không rõ khi nào khỏi':'khỏi '+csFmt(p.e,p.eq)}`}${p.note?` (${p.note})`:''}`):[]; };
+const hEpsTxt=c=>{ const P=hEps(c); return P.length>1||P.some(p=>p.sq!=='d'||(p.eq!=='now'&&p.eq!=='u')||p.note||p.doc)?P.map((p,i)=>`${i?'Tái phát lần '+i:'Lần đầu'}: ${p.sq===p.eq&&p.sq!=='d'&&csFmt(p.s,p.sq)===csFmt(p.e,p.eq)?'trong '+csFmt(p.s,p.sq):`${csFmt(p.s,p.sq)} – ${p.eq==='now'?'đến nay':p.eq==='u'?'không rõ khi nào khỏi':'khỏi '+csFmt(p.e,p.eq)}`}${p.doc?` · ${p.doc}`:''}${p.note?` (${p.note})`:''}`):[]; };
 const hSinceTxt=c=>{ const P=hEps(c); return P.length?'Từ '+csFmt(P[0].s,P[0].sq)+(P.length>1?` · ${P.length-1} lần tái phát`:''):''; };
 function epRow(p,i){ const Q=(n,v,extra)=>`<select name="${n}" class="cs-q">${[['d','Nhớ ngày'],['m','Chỉ nhớ tháng'],['y','Chỉ nhớ năm'],...extra].map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select>`;
   return `<div class="cs-r" data-i="${i}"><div class="cs-h"><b>${i?'Tái phát lần '+i:'Lần đầu'}</b><button type="button" class="rf-sm del cs-del" aria-label="Bỏ đợt này">🗑</button></div>
    <div class="cs-g"><label>Bắt đầu bị${Q('sq',p.sq,[])}<span class="cs-in" data-k="s">${csInp('s',p.s,p.sq)}</span></label>
    <label>Khỏi${Q('eq',p.eq,[['now','Vẫn đang bị'],['u','Không rõ khi nào']])}<span class="cs-in" data-k="e">${p.eq==='now'||p.eq==='u'?'':csInp('e',p.e,p.eq)}</span></label></div>
-   <label class="cs-n">Ghi chú đợt này<input name="epnote" maxlength="200" value="${escapeHtml(p.note||'')}" placeholder="Ví dụ: khám ở BV Mắt, uống Medrol, tái phát vì thức khuya"></label></div>`; }
+   <label class="cs-n">Bác sĩ khám lần này<input name="epdoc" list="drNames" autocomplete="off" value="${escapeHtml(p.doc||'')}" placeholder="Chọn hoặc gõ tên, để trống nếu không nhớ"></label><label class="cs-n">Ghi chú đợt này<input name="epnote" maxlength="200" value="${escapeHtml(p.note||'')}" placeholder="Ví dụ: khám ở BV Mắt, uống Medrol, tái phát vì thức khuya"></label></div>`; }
 function hCondForm(x){
   const v=x||{status:'Đang điều trị'}, P=x?hEps(x):[{s:isoDate(new Date()),sq:'d',e:'',eq:'now',note:''}], sec=(ic,t,b)=>`<section class="mf-sec"><h4>${ic} ${t}</h4>${b}</section>`;
   openModal((x?'Sửa ':'Thêm ')+'bệnh',`<form id="modalForm" class="mf" novalidate>
-  ${sec('🩺','Bệnh',`<div class="field"><label>Tên bệnh hoặc vấn đề cần theo dõi<input name="name" autocomplete="off" value="${escapeHtml(v.name||'')}"></label></div><div class="field-row"><div class="field"><label>Tình trạng hiện tại<select name="status">${['Đang điều trị','Đang theo dõi','Đã khỏi'].map(q=>`<option${q===v.status?' selected':''}>${q}</option>`).join('')}</select></label></div><div class="field"><label>Bác sĩ, nơi điều trị<input name="doctor" autocomplete="off" value="${escapeHtml(v.doctor||'')}"></label></div></div>`)}
+  ${sec('🩺','Bệnh',`<div class="field"><label>Tên bệnh hoặc vấn đề cần theo dõi<input name="name" autocomplete="off" value="${escapeHtml(v.name||'')}"></label></div><div class="field-row"><div class="field"><label>Tình trạng hiện tại<select name="status">${['Đang điều trị','Đang theo dõi','Đã khỏi'].map(q=>`<option${q===v.status?' selected':''}>${q}</option>`).join('')}</select></label></div></div>`)}
+  ${sec('👩‍⚕️','Bác sĩ đã khám',`<p class="mf-hint" style="margin:0 0 8px;">Ghi những bác sĩ bạn nhớ. Ai khám nhiều thì chọn "Khám chính". Không nhớ hết thì tick ô bên dưới.</p><div id="drList">${hDocs(v).map(drRow).join('')}</div><button type="button" class="btn btn-secondary btn-sm" id="drAdd">+ Thêm bác sĩ</button><label class="vs-ck" style="margin-top:10px;"><input type="checkbox" name="docOther" value="1"${v.docOther?' checked':''}><span>Còn bác sĩ khác đã khám nhưng tôi không nhớ tên</span></label><datalist id="drNames"></datalist>`)}
   ${sec('📅','Các lần bị bệnh',`<p class="mf-hint" style="margin:0 0 8px;">Bệnh từng khỏi rồi tái phát? Ghi mỗi lần là một đợt. Không nhớ ngày thì chọn chỉ nhớ tháng hoặc năm.</p><div id="epList">${P.map(epRow).join('')}</div><button type="button" class="btn btn-secondary btn-sm" id="epAdd">+ Thêm lần tái phát</button>`)}
   ${sec('📝','Chẩn đoán, lời dặn',`<div class="field"><label>Dị ứng hoặc điều cần tránh<input name="allergy" autocomplete="off" value="${escapeHtml(v.allergy||'')}"></label></div><div class="field"><label>Chẩn đoán, dặn dò của bác sĩ<textarea name="note" rows="4">${escapeHtml(v.note||'')}</textarea></label></div>`)}
   <div class="modal-foot mf-foot">${x?`<button type="button" class="btn btn-danger" data-action="h-del" data-kind="cond" data-id="${x.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{
@@ -6495,15 +6501,26 @@ function hCondForm(x){
     const R=[...fm.querySelectorAll('#epList .cs-r')], E=[], last=(y,mo)=>isoDate(new Date(y,mo,0)), toD=(v,q,end)=>!v?'':q==='y'?(end?v+'-12-31':v+'-01-01'):q==='m'?(end?last(+v.slice(0,4),+v.slice(5,7)):v+'-01'):v;
     for(const r of R){ const g=n=>r.querySelector(`[name=${n}]`)?.value||'', sq=g('sq'), eq=g('eq'), s=toD(g('s'),sq,0), e=eq==='now'||eq==='u'?'':toD(g('e'),eq,1);
       if(!s){ toast('Hãy ghi lúc bắt đầu bị cho từng đợt'); return false; } if(eq!=='now'&&eq!=='u'&&!e){ toast('Hãy ghi lúc khỏi, hoặc chọn "Không rõ khi nào"'); return false; } if(e&&e<s){ toast('Ngày khỏi phải sau ngày bắt đầu'); return false; }
-      E.push({s,sq,e,eq,note:g('epnote').trim()}); }
+      E.push({s,sq,e,eq,note:g('epnote').trim(),doc:g('epdoc').trim()}); }
     E.sort((a,b)=>a.s.localeCompare(b.s));
-    const o=x||{id:uid()}; Object.assign(o,{name:d.name.trim(),status:d.status,doctor:(d.doctor||'').trim(),allergy:(d.allergy||'').trim(),note:(d.note||'').trim(),eps:E,since:E[0]?.s||''}); if(!x) state.hConds.push(o); scheduleSave(); renderView(); toast('Đã lưu');
+    const D=[...fm.querySelectorAll('#drList .dr-r')].map(r=>({n:r.querySelector('[name=drn]').value.trim(),p:r.querySelector('[name=drp]').value.trim(),f:r.querySelector('[name=drf]').value})).filter(z=>z.n); const o=x||{id:uid()}; o.docs=D; o.docsSet=1; o.docOther=!!d.docOther; Object.assign(o,{name:d.name.trim(),status:d.status,doctor:hDocTxt(o),allergy:(d.allergy||'').trim(),note:(d.note||'').trim(),eps:E,since:E[0]?.s||''}); if(!x) state.hConds.push(o); scheduleSave(); renderView(); toast('Đã lưu');
   });
+  drWire(document.getElementById('modalForm'));
   const fm=document.getElementById('modalForm'), L=fm.querySelector('#epList'), renum=()=>L.querySelectorAll('.cs-r').forEach((r,i)=>r.querySelector('.cs-h b').textContent=i?'Tái phát lần '+i:'Lần đầu');
   L.addEventListener('change',e=>{ const t=e.target; if(!t.classList.contains('cs-q')) return; const r=t.closest('.cs-r'), k=t.name==='sq'?'s':'e', box=r.querySelector(`.cs-in[data-k="${k}"]`), old=box.querySelector('input')?.value||'', dd=old.length===4?old+'-01-01':old.length===7?old+'-01':old; box.innerHTML=t.value==='now'||t.value==='u'?'':csInp(k,dd,t.value); });
   L.addEventListener('click',e=>{ const b=e.target.closest('.cs-del'); if(!b) return; if(L.querySelectorAll('.cs-r').length<=1) return toast('Cần ít nhất một đợt'); b.closest('.cs-r').remove(); renum(); });
   fm.querySelector('#epAdd').onclick=()=>{ L.querySelectorAll('select[name=eq]').forEach(s=>{ if(s.value==='now'){ s.value='u'; s.dispatchEvent(new Event('change',{bubbles:true})); } }); L.insertAdjacentHTML('beforeend',epRow({s:'',sq:'d',e:'',eq:'now',note:''},L.children.length)); renum(); L.lastElementChild.querySelector('input')?.focus(); };
 }
+
+
+/* ---- Bác sĩ đã khám: nhiều bác sĩ, ai khám nhiều, ai một lần, có bác sĩ không nhớ tên ---- */
+const DR_F=[['main','Khám chính'],['some','Khám vài lần'],['once','Khám 1 lần'],['unk','Không nhớ số lần']];
+const hDocs=c=>(c.docs&&c.docs.length)?c.docs:(c.doctor&&!c.docsSet?[{n:c.doctor,p:'',f:'main'}]:[]);
+const hDocTxt=c=>{ const D=hDocs(c), L=D.map(d=>`${d.n}${d.p?' – '+d.p:''}${d.f==='main'?' (khám chính)':d.f==='once'?' (1 lần)':d.f==='some'?' (vài lần)':''}`); if(c.docOther) L.push('và bác sĩ khác không nhớ tên'); return L.join(', '); };
+const drRow=d=>`<div class="dr-r"><input name="drn" placeholder="Tên bác sĩ, ví dụ Bs Trang" value="${escapeHtml(d.n||'')}" autocomplete="off"><input name="drp" placeholder="Nơi khám (không bắt buộc)" value="${escapeHtml(d.p||'')}" autocomplete="off"><select name="drf">${DR_F.map(([k,l])=>`<option value="${k}"${k===(d.f||'main')?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="rf-sm del dr-del" aria-label="Bỏ bác sĩ này">🗑</button></div>`;
+function drWire(fm){ const L=fm.querySelector('#drList'); if(!L) return; const dl=fm.querySelector('#drNames'), upd=()=>{ dl.innerHTML=[...L.querySelectorAll('[name=drn]')].map(i=>i.value.trim()).filter(Boolean).map(n=>`<option value="${escapeHtml(n)}">`).join(''); };
+  fm.querySelector('#drAdd').onclick=()=>{ L.insertAdjacentHTML('beforeend',drRow({f:'once'})); L.lastElementChild.querySelector('input').focus(); };
+  L.addEventListener('click',e=>{ const b=e.target.closest('.dr-del'); if(b){ b.closest('.dr-r').remove(); upd(); } }); L.addEventListener('input',upd); upd(); }
 
 function paymentFormHtml(){
   return `<form id="modalForm">
