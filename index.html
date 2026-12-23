@@ -1825,6 +1825,17 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .sl-gl span{position:absolute;left:0;top:-18px;font-size:11.5px;font-weight:700;color:var(--ink-soft);background:#fff;padding:0 4px;}
 .sl-stk{margin-top:34px!important;}
 @media (max-width:560px){.sl-stk .sl-col em{font-size:10px;padding:0 3px;top:-17px;}}
+
+.t24w{position:relative;display:flex;align-items:center;width:100%;}
+.t24w>input{width:100%;padding-right:44px!important;font-variant-numeric:tabular-nums;letter-spacing:.03em;}
+.t24b{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:10px;background:var(--rule-bg,#E3EEFF);cursor:pointer;font-size:16px;}
+.t24p{position:fixed;z-index:1000;display:flex;gap:2px;background:#fff;border:1.5px solid var(--line2,#C9D3E0);border-radius:12px;box-shadow:0 10px 26px rgba(20,40,80,.2);padding:6px;}
+.t24c{flex:1;height:224px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scroll-behavior:auto;}
+.t24c+.t24c{border-left:1px solid var(--line);padding-left:2px;}
+.t24p button{flex:0 0 30px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;}
+.t24p button:hover{background:#EEF3FA;}
+.t24p button.on{background:#6F9DE0;color:#fff;font-weight:800;}
+input.t24:invalid{border-color:#E59A9A!important;}
 </style>
 <script>try{document.documentElement.setAttribute("data-cute",localStorage.getItem("study-diary-theme-v1")||"sky")}catch(e){}</script>
 </head>
@@ -7355,6 +7366,33 @@ setTimeout(()=>{
 }, 8000);
 
 init();
+
+/* ---- Ô giờ luôn theo 24 giờ (13:00, 23:30), không có SA/CH ---- */
+(function(){
+  const norm=v=>{ v=String(v||'').replace(/[^\d:]/g,''); if(!v) return ''; let h,m; if(v.includes(':')){ [h,m]=v.split(':'); } else if(v.length<=2){ h=v; m='0'; } else { h=v.slice(0,v.length-2); m=v.slice(-2); } h=Number(h); m=Number(m||0); if(!(h>=0&&h<=23&&m>=0&&m<=59)) return null; return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); };
+  let pop=null; const close=()=>{ if(pop){ pop.remove(); pop=null; } };
+  const open=(inp,btn)=>{ close(); const cur=norm(inp.value)||'', ch=cur?cur.slice(0,2):'', cm=cur?cur.slice(3):'';
+    pop=document.createElement('div'); pop.className='t24p'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Chọn giờ');
+    const col=(k,n,c)=>`<div class="t24c" data-k="${k}">${Array.from({length:n},(_,i)=>{ const v=String(i).padStart(2,'0'); return `<button type="button" data-${k}="${v}" class="${v===c?'on':''}">${v}</button>`; }).join('')}</div>`;
+    pop.innerHTML=col('h',24,ch)+col('m',60,cm);
+    document.body.append(pop); pop.querySelectorAll('.t24c').forEach(c=>{ const o=c.querySelector('.on'); c.scrollTop=o?o.offsetTop-c.clientHeight/2+o.offsetHeight/2:(c.dataset.k==='h'?(new Date().getHours()*32-80):0); }); const r=btn.parentElement.getBoundingClientRect(), pw=132; pop.style.width=pw+"px"; pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+"px"; const top=r.bottom+6; pop.style.top=(top+pop.offsetHeight>innerHeight-8?Math.max(8,r.top-pop.offsetHeight-6):top)+'px';
+    let H=ch, M=cm;
+    const set=()=>{ inp.value=(H||'00')+':'+(M||'00'); inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); };
+    pop.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; e.stopPropagation(); if(b.dataset.h){ H=b.dataset.h; pop.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x===b)); if(!M) M='00'; set(); } else { M=b.dataset.m; pop.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b)); if(!H) H=ch||'00'; set(); close(); inp.focus(); } });
+  };
+  document.addEventListener('click',e=>{ if(pop&&!pop.contains(e.target)&&!e.target.closest('.t24b')) close(); },true);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pop){ close(); } });
+  window.addEventListener('scroll',e=>{ if(pop&&!pop.contains(e.target)) close(); },true);
+  const up=inp=>{ if(inp.dataset.t24) return; inp.dataset.t24='1'; inp.type='text'; inp.inputMode='numeric'; inp.autocomplete='off'; inp.maxLength=5; inp.placeholder=inp.placeholder||'23:00'; inp.pattern='([01]\\d|2[0-3]):[0-5]\\d'; inp.title='Giờ theo kiểu 24 giờ, ví dụ 07:30 hoặc 23:00'; inp.classList.add('t24');
+    const w=document.createElement('span'); w.className='t24w'; inp.replaceWith(w); w.append(inp); const b=document.createElement('button'); b.type='button'; b.className='t24b'; b.setAttribute('aria-label','Chọn giờ'); b.textContent='🕐'; w.append(b);
+    b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); pop?close():open(inp,b); });
+    inp.addEventListener('input',()=>{ let v=inp.value.replace(/[^\d:]/g,''); if(/^\d{3,4}$/.test(v)) v=v.slice(0,v.length-2)+':'+v.slice(-2); if(v!==inp.value) inp.value=v; inp.setCustomValidity(''); });
+    inp.addEventListener('blur',()=>{ if(!inp.value) return; const n=norm(inp.value); if(n===null){ inp.setCustomValidity('Giờ chưa đúng, ví dụ 07:30 hoặc 23:00'); } else if(n!==inp.value){ inp.value=n; inp.dispatchEvent(new Event('change',{bubbles:true})); } });
+  };
+  const scan=root=>{ (root.querySelectorAll?root:document).querySelectorAll('input[type=time]').forEach(up); };
+  new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType!==1) return; if(n.matches&&n.matches('input[type=time]')) up(n); else scan(n); }))).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',()=>scan(document)); scan(document);
+})();
 </script>
 </body>
 </html>
