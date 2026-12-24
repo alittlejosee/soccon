@@ -1794,6 +1794,12 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 @media (max-width:560px){.sl-c{flex-wrap:wrap;}.sl-act{flex-direction:row;width:100%;justify-content:flex-end;}.sl-day{flex-basis:50px;height:58px;}}
 
 .sl-tt{font-size:15px;}
+.sl-f{display:block!important;}
+.sl-f>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;}
+.sl-f>summary::-webkit-details-marker{display:none;}
+.sl-f>summary .fold-ic{margin-top:2px;}
+.sl-f>.sl-segs{margin:10px 0 0 72px;}
+@media (max-width:560px){.sl-f>summary{flex-wrap:wrap;gap:8px;}.sl-f>summary .sl-mid{flex-basis:100%;order:3;}.sl-f>summary .fold-ic{margin-left:auto;}.sl-f>.sl-segs{margin-left:0;}}
 .sl-segs{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
 .sl-seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#F7F9FC;border-radius:12px;padding:8px 10px;border-left:4px solid #9DC2F2;}
 .sl-seg.nap{border-left-color:#F3CF73;background:#FFFAEB;}.sl-seg.short{border-left-color:#BFA8F5;background:#F8F5FF;}
@@ -4591,7 +4597,7 @@ const nhAsk=()=>window.Notification&&Notification.permission==='default'&&state.
 const SL_Q=['Rất tệ','Không ngon','Tạm được','Ngon','Rất ngon'], slMin=(b,w)=>{ const x=nhMin(w)-nhMin(b); return x<=0?x+1440:x; };
 const slGoal=()=>({bed:state.settings.slBed||'23:00',hrs:Number(state.settings.slHrs)||8});
 const slNight=()=>{ const n=new Date(); return n.getHours()<14?dShift(isoDate(n),-1):isoDate(n); };
-const slKind=x=>x.kind||'main';
+const slKind=x=>x.kind||'main', slOpen=new Set();
 const slAll=()=>state.hSleep.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const slLate=x=>{ const b=nhMin(x.bed), g=nhMin(slGoal().bed); const bb=b<720?b+1440:b, gg=g<720?g+1440:g; return bb>gg; };
 const slHM=m=>{ m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
@@ -4628,11 +4634,11 @@ function renderSleep(){
   <div class="panel panel-pad mt16"><div class="row between gap10" style="flex-wrap:wrap;"><div class="panel-title">14 ngày gần đây</div><form id="slGoal" class="sl-gf"><label>Mục tiêu đi ngủ trước<input class="c-in" type="time" name="bed" value="${g.bed}"></label><label>Ngủ đủ<input class="c-in" type="number" name="hrs" min="4" max="12" step="0.5" value="${g.hrs}"> giờ</label><button class="btn btn-secondary btn-sm">Lưu</button></form></div>${slChart()}</div>
   <div class="panel panel-pad mt16"><div class="panel-title">Giấc ngủ đã ghi</div>${L.length?`${(()=>{ const days=[...new Set(L.map(x=>x.date))], goal=g.hrs*60, KI={main:['🌙','Giấc chính'],nap:['☀️','Ngủ trưa'],short:['💤','Chợp mắt']};
   return days.length?days.map(d=>{ const S=state.hSleep.filter(x=>x.date===d).sort((a,b)=>(slKind(a)==='main'?0:1)-(slKind(b)==='main'?0:1)||a.bed.localeCompare(b.bed)), tot=S.reduce((n,x)=>n+slMin(x.bed,x.wake),0), main=S.find(x=>slKind(x)==='main'), lv=tot>=goal+180?'over':tot>=goal?'ok':tot>=goal-60?'mid':'low', dd=dObj(d);
-    return `<div class="sl-r sl-c ${lv}"><div class="sl-day"><small>${['CN','T2','T3','T4','T5','T6','T7'][dd.getDay()]}</small><b>${dd.getDate()}</b><small>Th${dd.getMonth()+1}</small></div>
+    return `<details class="sl-r sl-c sl-f ${lv}"${slOpen.has(d)?' open':''}><summary onclick="slOpen[this.parentElement.open?'delete':'add']('${d}')"><div class="sl-day"><small>${['CN','T2','T3','T4','T5','T6','T7'][dd.getDay()]}</small><b>${dd.getDate()}</b><small>Th${dd.getMonth()+1}</small></div>
     <div class="sl-mid"><div class="sl-top"><b class="sl-tt">Tổng ${S.length>1?`${S.length} giấc`:'giấc ngủ'}</b><span class="sl-dur">${wDur(tot)}</span></div>
     <div class="sl-bar" title="So với mục tiêu ${num1(g.hrs)} giờ"><i style="width:${Math.min(100,Math.round(tot/goal*100))}%"></i></div>
-    <div class="sl-tags">${main?(slLate(main)?`<span class="sl-late">⏰ Ngủ sau ${g.bed}</span>`:`<span class="sl-good">✓ Ngủ trước ${g.bed}</span>`):'<span>Chưa ghi giấc chính</span>'}<span class="slx-goal">${tot>=goal+180?`Ngủ nhiều hơn mục tiêu ${wDur(tot-goal)}`:tot>=goal?'Đủ giấc':`Thiếu ${wDur(goal-tot)}`}</span></div>
-    <div class="sl-segs">${S.map(x=>{ const k=KI[slKind(x)]; return `<div class="sl-seg ${slKind(x)}"><span class="sl-k">${k[0]} ${k[1]}</span><span class="sl-tm2">${x.bed} → ${x.wake}</span><span class="sl-d2">${wDur(slMin(x.bed,x.wake))}</span>${x.q!=null?`<span class="slx-q q${x.q}">${['😫','😕','😐','🙂','😴'][x.q]} ${SL_Q[x.q]}</span>`:''}<span class="sl-sa"><button class="rf-sm" data-action="sl-edit" data-id="${x.id}" aria-label="Sửa">✏️</button><button class="rf-sm del" data-action="sl-del" data-id="${x.id}" aria-label="Xoá">🗑</button></span>${x.note?`<p class="sl-note">📝 ${escapeHtml(x.note)}</p>`:''}</div>`; }).join('')}</div></div></div>`; }).join(''):'' })()}`:cuteEmpty('Chưa ghi đêm nào. Sáng dậy ghi giờ đi ngủ và giờ thức là được.')}</div>`;
+    <div class="sl-tags">${main?(slLate(main)?`<span class="sl-late">⏰ Ngủ sau ${g.bed}</span>`:`<span class="sl-good">✓ Ngủ trước ${g.bed}</span>`):'<span>Chưa ghi giấc chính</span>'}<span class="slx-goal">${tot>=goal+180?`Ngủ nhiều hơn mục tiêu ${wDur(tot-goal)}`:tot>=goal?'Đủ giấc':`Thiếu ${wDur(goal-tot)}`}</span></div></div><i class="fold-ic" aria-hidden="true"></i></summary>
+    <div class="sl-segs">${S.map(x=>{ const k=KI[slKind(x)]; return `<div class="sl-seg ${slKind(x)}"><span class="sl-k">${k[0]} ${k[1]}</span><span class="sl-tm2">${x.bed} → ${x.wake}</span><span class="sl-d2">${wDur(slMin(x.bed,x.wake))}</span>${x.q!=null?`<span class="slx-q q${x.q}">${['😫','😕','😐','🙂','😴'][x.q]} ${SL_Q[x.q]}</span>`:''}<span class="sl-sa"><button class="rf-sm" data-action="sl-edit" data-id="${x.id}" aria-label="Sửa">✏️</button><button class="rf-sm del" data-action="sl-del" data-id="${x.id}" aria-label="Xoá">🗑</button></span>${x.note?`<p class="sl-note">📝 ${escapeHtml(x.note)}</p>`:''}</div>`; }).join('')}</div></details>`; }).join(''):'' })()}`:cuteEmpty('Chưa ghi đêm nào. Sáng dậy ghi giờ đi ngủ và giờ thức là được.')}</div>`;
 }
 function slRead(d){ if(!d.bed||!d.wake){ toast('Hãy điền giờ đi ngủ và giờ thức dậy'); return null; } const m=slMin(d.bed,d.wake); if(m<=0){ toast('Giờ đi ngủ và giờ thức dậy đang trùng nhau'); return null; } if(m>14*60) setTimeout(()=>toast(`Đã lưu giấc ngủ ${wDur(m)}. Nếu thấy giờ chưa đúng, bấm Sửa để chỉnh.`),1600); return {date:d.date,kind:d.kind||'main',bed:d.bed,wake:d.wake,q:d.q===undefined||d.q===''?null:Number(d.q),note:(d.note||'').trim()}; }
 async function sleepAction(a,id){
