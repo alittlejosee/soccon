@@ -2668,6 +2668,48 @@ button.fu-k:hover{box-shadow:0 0 0 3px #DCE9FF;}
 .sl-ap input:focus-visible+span{outline:3px solid #c9b8f0;}
 .sl-aph{margin:4px 0 12px;font-size:13px;color:#4a3a73;background:#F3EEFF;border-radius:12px;padding:8px 12px;line-height:1.5;}
 .sl-apt{font-size:12px;font-weight:700;color:#5b3aa0;background:#F3EEFF;border-radius:99px;padding:2px 8px;}
+/* ---- Hiệu ứng chuyển động ---- */
+@keyframes anUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes anFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes anPop{0%{transform:scale(.92);opacity:.4;}60%{transform:scale(1.04);opacity:1;}100%{transform:scale(1);}}
+@keyframes anBox{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:none;}}
+@keyframes anBg{from{opacity:0;}to{opacity:1;}}
+@keyframes anGrowX{from{transform:scaleX(0);}}
+@keyframes anGrowY{from{transform:scaleY(0);}}
+@keyframes anTick{0%{transform:scale(.6);}70%{transform:scale(1.18);}100%{transform:scale(1);}}
+@keyframes anWig{0%,100%{transform:rotate(0);}25%{transform:rotate(-8deg);}75%{transform:rotate(8deg);}}
+body:not(.an-off) #content.an-page>*{animation:anUp .42s cubic-bezier(.2,.8,.2,1) both;}
+body:not(.an-off) #content.an-page>*:nth-child(2){animation-delay:.05s;}
+body:not(.an-off) #content.an-page>*:nth-child(3){animation-delay:.1s;}
+body:not(.an-off) #content.an-page>*:nth-child(4){animation-delay:.15s;}
+body:not(.an-off) #content.an-page>*:nth-child(5){animation-delay:.2s;}
+body:not(.an-off) #content.an-page>*:nth-child(n+6){animation-delay:.24s;}
+body:not(.an-off) #content.an-page :is(.fu-kp,.tx-kp,.tx-kinds,.sl-tiles,.mt2-sum,.tx-src,.mo-grid)>*{animation:anPop .45s cubic-bezier(.2,.8,.2,1) both;}
+body:not(.an-off) #content.an-page :is(.fu-kp,.tx-kp,.tx-kinds,.sl-tiles,.mt2-sum,.tx-src,.mo-grid)>*:nth-child(2){animation-delay:.06s;}
+body:not(.an-off) #content.an-page :is(.fu-kp,.tx-kp,.tx-kinds,.sl-tiles,.mt2-sum,.tx-src,.mo-grid)>*:nth-child(3){animation-delay:.12s;}
+body:not(.an-off) #content.an-page :is(.fu-kp,.tx-kp,.tx-kinds,.sl-tiles,.mt2-sum,.tx-src,.mo-grid)>*:nth-child(n+4){animation-delay:.18s;}
+body:not(.an-off) #content:is(.an-page,.an-tab) :is(.mt2-day,.tx-row,.sl-r,.jh-card,.ag-card)>*{animation:anFade .35s ease both;}
+body:not(.an-off) #content.an-tab :is(.st-pane,.fu-pane,#moList,.tx-two,.tx-al,.fu-kp,.fu-warn,.mx-body)>*{animation:anFade .32s ease both;}
+body:not(.an-off) #content:is(.an-page,.an-tab) :is(.sl-bar i,.tx-mbar i,.tx-mbar u,.st-pb i,.mo-bar i,.pbar i){transform-origin:left center;animation:anGrowX .8s cubic-bezier(.2,.8,.2,1) both .15s;}
+body:not(.an-off) #content:is(.an-page,.an-tab) :is(.tx-mb i,.tx-mb u,.sl-col,.mo-two i,.mo-6 .mo-two i){transform-origin:bottom center;animation:anGrowY .7s cubic-bezier(.2,.8,.2,1) both .2s;}
+body:not(.an-off) .modal-box.an-pop{animation:anBox .3s cubic-bezier(.2,.8,.2,1) both;}
+body:not(.an-off) #modal-root.open .modal-overlay{animation:anBg .25s ease both;}
+body:not(.an-off) :is(.btn,.ag-b,.st-tab,.sb-sg,.nav-item,.mt2-seg button,.fu-k,.tx-kb,.mg-b,.tx-badd,.mqb-add,.lf-more,.ng-h,.mo-chip,.fu-w){transition:transform .14s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease;}
+body:not(.an-off) :is(.btn,.ag-b,.st-tab,.sb-sg,.mt2-seg button,.tx-badd,.mqb-add,.lf-more,.mg-b):active{transform:scale(.95);}
+body:not(.an-off) :is(.fu-k,.tx-kb,.mg-b,.fu-w):hover{transform:translateY(-2px);}
+body:not(.an-off) .nav-item:hover{transform:translateX(3px);}
+body:not(.an-off) :is(.vs-chips,.mq-chips,.sl-q,.sl-ap,.tx-ops,.mq2-tg,.sl-kind) input:checked+span{animation:anPop .28s ease;}
+body:not(.an-off) input[type=checkbox]:checked{animation:anTick .25s ease;}
+body:not(.an-off) details[open]>:not(summary){animation:anFade .28s ease both;}
+body:not(.an-off) .fold-ic{transition:transform .25s ease;}
+body:not(.an-off) .ng-items{animation:anFade .25s ease both;}
+body:not(.an-off) .toast{transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1);}
+body:not(.an-off) .toast:not(.show){transform:translateY(14px) scale(.96);}
+body:not(.an-off) .mt2-r,body:not(.an-off) .tx-row{transition:background-color .2s ease,transform .15s ease;}
+body:not(.an-off) .mt2-r:hover{transform:translateX(2px);}
+body:not(.an-off) .mq2,body:not(.an-off) .mq2-tg span,body:not(.an-off) .mq2-n,body:not(.an-off) .mq2-save{transition:border-color .3s ease,background-color .3s ease,color .3s ease;}
+body:not(.an-off) .tx-al>span,body:not(.an-off) .tx-alm>span{display:inline-block;}
+body:not(.an-off) #content.an-page .tx-alm>span{animation:anWig .7s ease .4s;}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
 .cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
@@ -7408,6 +7450,25 @@ document.addEventListener('input',e=>{ if(!e.target.closest||!e.target.closest('
 document.addEventListener('change',e=>{ if(e.target.closest&&e.target.closest('#moAdd')) setTimeout(mqTotUpd,0); });
 document.addEventListener('focusout',e=>{ if(e.target.hasAttribute&&e.target.hasAttribute('data-mqb')){ const n=mqNum(e.target.value); e.target.value=n?n.toLocaleString('vi-VN'):''; } });
 document.addEventListener('focusin',e=>{ if(e.target.hasAttribute&&e.target.hasAttribute('data-mqb')&&e.target.value){ e.target.value=String(mqNum(e.target.value)); } });
+/* ---- Hiệu ứng chuyển động ---- */
+let anLast='', anTab=false;
+const anOn=()=>!state.settings.anOff&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function anApply(){ document.body.classList.toggle('an-off',!anOn()); }
+function anCount(root){ root.querySelectorAll('.fu-k b,.tx-kp b,.mt2-sum b,.tx-kinds b,.fd-mini b,.sl-t b,.mo-kpi b,.wk-k b').forEach(el=>{ if(el.children.length) return; const t=el.textContent, m=t.match(/^([^\d]*)(\d{1,3}(?:\.\d{3})+|\d+)([^\d].*)?$/); if(!m) return; const n=Number(m[2].replace(/\./g,'')); if(!n||n<10) return; const fmt=v=>m[1]+(m[2].includes('.')?Math.round(v).toLocaleString('vi-VN'):String(Math.round(v)))+(m[3]||''); const t0=performance.now(), D=650; el.textContent=fmt(0); const step=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); el.textContent=fmt(n*e); if(k<1) requestAnimationFrame(step); else el.textContent=t; }; requestAnimationFrame(step); }); }
+const _anRV=renderView;
+renderView=function(){ const key=currentView, r=_anRV.apply(this,arguments), c=document.getElementById('content');
+  if(c&&anOn()){ if(key!==anLast){ c.classList.remove('an-page','an-tab'); void c.offsetWidth; c.classList.add('an-page'); anCount(c); clearTimeout(window._anT); window._anT=setTimeout(()=>c.classList.remove('an-page'),900); }
+    else if(anTab){ c.classList.remove('an-page','an-tab'); void c.offsetWidth; c.classList.add('an-tab'); anCount(c); clearTimeout(window._anT); window._anT=setTimeout(()=>c.classList.remove('an-tab'),600); } }
+  anLast=key; anTab=false; return r; };
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[role=tab],.st-tab,.sb-sg,.mt2-seg button,[data-action$="-tab"],[data-action="tx-year"],[data-action="mx-tab"],.fu-k,.tx-kb,.fu-w')) anTab=true; },true);
+/* mở form: nảy nhẹ */
+const _anOM=openModal;
+openModal=function(){ const r=_anOM.apply(this,arguments); if(anOn()){ const b=document.getElementById('modalBox'); if(b){ b.classList.remove('an-pop'); void b.offsetWidth; b.classList.add('an-pop'); } } return r; };
+/* cài đặt bật tắt */
+const _anRS=renderSettings;
+renderSettings=function(){ return _anRS.apply(this,arguments)+`<div class="panel panel-pad an-set" style="max-width:560px;margin-top:16px;"><div class="panel-title">✨ Hiệu ứng chuyển động</div><label class="vs-ck"><input type="checkbox" id="anTog" ${state.settings.anOff?'':'checked'}><span>Bật hiệu ứng: trang trượt nhẹ khi mở, số đếm lên, nút nảy khi bấm, khung bật lên mềm mại</span></label><p class="panel-sub" style="margin:8px 0 0;">Nếu thấy chóng mặt hoặc máy chậm thì tắt đi. Máy đã bật chế độ "giảm chuyển động" thì hiệu ứng tự tắt.</p></div>`; };
+document.addEventListener('change',e=>{ if(e.target.id==='anTog'){ state.settings.anOff=!e.target.checked; scheduleSave(); anApply(); toast(e.target.checked?'Đã bật hiệu ứng':'Đã tắt hiệu ứng'); } });
+setTimeout(anApply,0);
 function renderHDay(){
   const M=hMedsOf(hDate), DM=M.filter(m=>hDue(m,hDate)), dn=DM.reduce((n,m)=>n+hGot(m,hDate).need,0), dg=DM.reduce((n,m)=>{ const g=hGot(m,hDate); return n+Math.min(g.got,g.need); },0), L=state.hLogs.filter(x=>x.date===hDate), E=state.hMeas.filter(x=>x.date===hDate), all=[...L.map(x=>[x.time,'log',x]),...E.map(x=>[x.time,'meas',x])].sort((a,b)=>(b[0]||'').localeCompare(a[0]||'')), v=hNext()[0], syms=[...new Set([...state.hLogs.map(x=>x.sym),...H_SYM])];
   return `${nhAsk()}<div class="day-nav"><button class="btn btn-secondary" data-action="h-day" data-step="-1">Hôm trước</button><input type="date" id="hDate" value="${hDate}" aria-label="Ngày"><button class="btn btn-secondary" data-action="h-day" data-step="1">Hôm sau</button></div>${H_NOTE}
