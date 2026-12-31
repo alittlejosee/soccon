@@ -1721,6 +1721,14 @@ body:has(#modal-root.open){overflow:hidden;}
 .tk-leg small{color:#8a90b0;}
 .tk-lg{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--si);background:var(--sb);color:var(--si);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;}
 .tk-lg i{width:12px;height:12px;border-radius:50%;background:var(--si);}
+.tk-wb{font-style:normal;font-size:10.5px;font-weight:800;color:#5b3aa0;}
+.tk-chg{font-size:12.5px;font-weight:800;color:#7A4A00;background:#FFF1D6;border-radius:99px;padding:3px 10px;}
+.tk-scg{display:flex;flex-direction:column;gap:6px;}.tk-scg label{cursor:pointer;}.tk-scg input{position:absolute;opacity:0;}
+.tk-scg span{display:flex;flex-direction:column;border:2px solid #d6dcec;border-radius:14px;padding:8px 12px;}
+.tk-scg b{font-size:14px;color:#16204a;}.tk-scg small{font-size:12.5px;color:#5b6390;}
+.tk-scg input:checked+span{border-color:#2E3D72;background:#EEF3FF;box-shadow:0 0 0 2px #2E3D72 inset;}
+.tk-sc{background:#FFFCF2;border-radius:14px;}
+.tk-c em.tk-wb{background:none!important;color:var(--si)!important;padding:0!important;font-size:10.5px!important;opacity:.9;}
 /* Học bổng */
 .st-tabs{grid-template-columns:repeat(7,minmax(0,1fr));}
 @media (max-width:600px){.st-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}
@@ -6644,10 +6652,10 @@ const tkSubjs=()=>[...new Set(tkMine('stTkb').map(x=>(x.subj||'').trim()))].filt
 const tkSubjCol=subj=>{ const own=tkMine('stTkb').find(x=>x.subj===subj&&x.col!=null&&x.col!==''); if(own) return TK_PAL[Number(own.col)%TK_PAL.length]; const L=tkSubjs(), used=new Set(tkMine('stTkb').filter(x=>x.col!=null&&x.col!=='').map(x=>Number(x.col)%TK_PAL.length)); const free=TK_PAL.map((_,i)=>i).filter(i=>!used.has(i)), auto=L.filter(s=>!tkMine('stTkb').some(x=>x.subj===s&&x.col!=null&&x.col!=='')), k=auto.indexOf(subj); return TK_PAL[(free.length?free[k%free.length]:k)%TK_PAL.length]; };
 const tkColOf=x=>tkSubjCol(x.subj);
 const tkRng=x=>{ const a=tkMin(x.start), b=tkMin(x.end); if(a!=null) return ['t',a,b!=null?b:a+45]; if(x.p1) return ['p',Number(x.p1),Number(x.p2||x.p1)]; return null; };
-function tkClashes(){ const out=[], ids=new Set(); TK_D.forEach(([dow,,dl])=>{ const L=tkOf(dow); for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const A=L[i],B=L[j], ra=tkRng(A), rb=tkRng(B); if(!ra||!rb) continue; let hit=false;
+function tkClashes(mon){ const out=[], ids=new Set(); TK_D.forEach(([dow,,dl])=>{ const L=tkOf(dow,mon); for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const A=L[i],B=L[j], ra=tkRng(A), rb=tkRng(B); if(!ra||!rb) continue; let hit=false;
    if(ra[0]==='t'&&rb[0]==='t') hit=ra[1]<rb[2]&&rb[1]<ra[2]; else if(ra[0]==='p'&&rb[0]==='p') hit=tkBuoi(A)===tkBuoi(B)&&ra[1]<=rb[2]&&rb[1]<=ra[2];
    if(hit){ ids.add(A.id); ids.add(B.id); out.push([dl,A,B]); } } }); return {out,ids}; }
-function tkClashWith(o){ const ro=tkRng(o); if(!ro) return []; return tkMine('stTkb').filter(x=>x.id!==o.id&&(x.days||[]).some(d=>o.days.includes(d))).filter(x=>{ const rx=tkRng(x); if(!rx) return false; if(ro[0]==='t'&&rx[0]==='t') return ro[1]<rx[2]&&rx[1]<ro[2]; if(ro[0]==='p'&&rx[0]==='p') return tkBuoi(x)===o.buoi&&ro[1]<=rx[2]&&rx[1]<=ro[2]; return false; }); }
+function tkClashWith(o){ const ro=tkRng(o); if(!ro) return []; return tkLiveAll(tkViewMon()).filter(x=>x.id!==o.id&&(x.days||[]).some(d=>o.days.includes(d))).filter(x=>{ const rx=tkRng(x); if(!rx) return false; if(ro[0]==='t'&&rx[0]==='t') return ro[1]<rx[2]&&rx[1]<ro[2]; if(ro[0]==='p'&&rx[0]==='p') return tkBuoi(x)===o.buoi&&ro[1]<=rx[2]&&rx[1]<=ro[2]; return false; }); }
 const TK_D=[[1,'T2','Thứ Hai'],[2,'T3','Thứ Ba'],[3,'T4','Thứ Tư'],[4,'T5','Thứ Năm'],[5,'T6','Thứ Sáu'],[6,'T7','Thứ Bảy'],[0,'CN','Chủ nhật']];
 const RT_C=[['hoc','📚','Học bài','#EFE7FF','#5b3aa0'],['an','🍚','Ăn uống','#FFF1D6','#7A4A00'],['nghi','☕','Nghỉ ngơi','#E3F5EC','#1E6B3A'],['nha','🧺','Việc nhà','#E2F5F5','#1f6b6b'],['vd','🏃','Vận động','#FFE8EE','#9a3456'],['gt','🎮','Giải trí','#DCE9FF','#24508f'],['ngu','😴','Ngủ','#EEF0F8','#3b4a7a'],['khac','✨','Khác','#F3E8FF','#7b3aa0']];
 const rtC=k=>RT_C.find(x=>x[0]===k)||RT_C.at(-1);
@@ -6658,25 +6666,28 @@ let tkDay=null, rtDay=null;
 const TK_B=[['sang','🌤️','Buổi sáng'],['chieu','☀️','Buổi chiều'],['toi','🌙','Buổi tối']];
 const tkBuoi=x=>x.buoi||(()=>{ const m=tkMin(x.start); return m==null?'sang':m<12*60?'sang':m<18*60?'chieu':'toi'; })();
 const tkSort=(a,b)=>(TK_B.findIndex(z=>z[0]===tkBuoi(a))-TK_B.findIndex(z=>z[0]===tkBuoi(b)))||((Number(a.p1)||99)-(Number(b.p1)||99))||(a.start||'').localeCompare(b.start||'');
-const tkOf=dow=>tkMine('stTkb').filter(x=>(x.days||[]).includes(dow)).sort(tkSort);
+const tkThisMon=()=>hbMon(isoDate(new Date())), tkViewMon=()=>dShift(tkThisMon(),tkWk*7);
+const tkLive=(x,mon)=>(!x.wf||x.wf<=mon)&&(!x.wt||mon<=x.wt)&&!(x.skip||[]).includes(mon);
+const tkLiveAll=mon=>tkMine('stTkb').filter(x=>tkLive(x,mon));
+const tkOf=(dow,mon)=>tkLiveAll(mon||tkThisMon()).filter(x=>(x.days||[]).includes(dow)).sort(tkSort);
 const tkTime=x=>[x.p1?`Tiết ${x.p1}${x.p2&&x.p2!=x.p1?'–'+x.p2:''}`:'',x.start?`${x.start}${x.end?'–'+x.end:''}`:''].filter(Boolean).join(' · ');
 const rtOf=dow=>tkMine('stRoutine').filter(x=>(x.days||[]).includes(dow)).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
 function tkNowInfo(L,isToday){ if(!isToday) return {}; const n=tkNowMin(); const cur=L.find(x=>tkMin(x.start)<=n&&n<(tkMin(x.end)??tkMin(x.start)+45)); const nx=L.find(x=>tkMin(x.start)>n); return {cur,nx}; }
 function tkSection(){
-  const t=isoDate(new Date()), td=new Date().getDay(), dow=tkDay??td, L=tkOf(dow), all=tkMine('stTkb'), Lt=tkOf(td), ni=tkNowInfo(Lt,true);
+  const t=isoDate(new Date()), td=new Date().getDay(), dow=tkDay??td, VM=tkViewMon(), L=tkOf(dow,VM), all=tkLiveAll(VM), Lt=tkOf(td), ni=tkNowInfo(Lt,true);
   const sumTxt=Lt.length?(ni.cur?`đang học ${escapeHtml(ni.cur.subj)}`:ni.nx?`tiết tiếp ${ni.nx.start} ${escapeHtml(ni.nx.subj)}`:`hôm nay ${Lt.length} tiết, đã xong`):'hôm nay không có tiết';
-  const CL=tkClashes(), mon=dShift(hbMon(t),tkWk*7), dOf=k=>dShift(mon,(k+6)%7), isTW=tkWk===0;
+  const CL=tkClashes(VM), mon=VM, dOf=k=>dShift(mon,(k+6)%7), isTW=tkWk===0;
   const card=(x,dd)=>{ const c=tkColOf(x), info=isTW&&dd===td?tkNowInfo(tkOf(td),true):{}, on=info.cur===x, cl=CL.ids.has(x.id);
-    return `<button class="tk-c${on?' now':''}${cl?' clash':''}" ${cl?'title="Trùng giờ với tiết khác"':''} style="--sb:${c[0]};--si:${c[1]}" data-action="tk-edit" data-id="${x.id}"><span class="tk-t">${tkTime(x)||'&nbsp;'}</span><b>${escapeHtml(x.subj)}</b>${x.room||x.teacher?`<small>${[x.room?'📍 '+escapeHtml(x.room):'',x.teacher?'👩‍🏫 '+escapeHtml(x.teacher):''].filter(Boolean).join(' · ')}</small>`:''}${on?'<em>Đang học</em>':''}${cl?'<em class="tk-cw">⚠️ Trùng tiết</em>':''}</button>`; };
+    return `<button class="tk-c${on?' now':''}${cl?' clash':''}" ${cl?'title="Trùng giờ với tiết khác"':''} style="--sb:${c[0]};--si:${c[1]}" data-action="tk-edit" data-id="${x.id}"><span class="tk-t">${tkTime(x)||'&nbsp;'}</span><b>${escapeHtml(x.subj)}</b>${x.room||x.teacher?`<small>${[x.room?'📍 '+escapeHtml(x.room):'',x.teacher?'👩‍🏫 '+escapeHtml(x.teacher):''].filter(Boolean).join(' · ')}</small>`:''}${x.wf&&x.wf===x.wt?'<em class="tk-wb">📌 chỉ tuần này</em>':x.wf&&x.wf===mon?'<em class="tk-wb">🔄 đổi từ tuần này</em>':''}${on?'<em>Đang học</em>':''}${cl?'<em class="tk-cw">⚠️ Trùng tiết</em>':''}</button>`; };
   const used=TK_B.filter(([b])=>all.some(x=>tkBuoi(x)===b)), rows=used.length?used:[TK_B[0]];
   const body=all.length?`<div class="tk-g2" style="--n:${TK_D.length}"><span class="tk-corner"></span>${TK_D.map(([k,sh])=>{ const dd=dOf(k), today=dd===t; return `<button class="tk-h${today?' today':''}" data-action="tk-day" data-dow="${k}">${sh}<small>${today?'hôm nay':fmtDate(dd)}</small></button>`; }).join('')}
-    ${TK_B.map(([b,ic,l])=>`<div class="tk-rl"><span>${ic}</span><b>${l.replace('Buổi ','').replace(/^./,c=>c.toUpperCase())}</b></div>${TK_D.map(([k])=>{ const D=tkOf(k).filter(x=>tkBuoi(x)===b); return `<div class="tk-cell${dOf(k)===t?' today':''}">${D.map(x=>card(x,k)).join('')||'<span class="tk-0">Nghỉ</span>'}<button class="tk-plus" data-action="tk-add" data-dow="${k}" data-b="${b}" aria-label="Thêm tiết ${l.toLowerCase()}">+</button></div>`; }).join('')}`).join('')}</div>
+    ${TK_B.map(([b,ic,l])=>`<div class="tk-rl"><span>${ic}</span><b>${l.replace('Buổi ','').replace(/^./,c=>c.toUpperCase())}</b></div>${TK_D.map(([k])=>{ const D=tkOf(k,VM).filter(x=>tkBuoi(x)===b); return `<div class="tk-cell${dOf(k)===t?' today':''}">${D.map(x=>card(x,k)).join('')||'<span class="tk-0">Nghỉ</span>'}<button class="tk-plus" data-action="tk-add" data-dow="${k}" data-b="${b}" aria-label="Thêm tiết ${l.toLowerCase()}">+</button></div>`; }).join('')}`).join('')}</div>
     <div class="tk-mob"><div class="vs-chips tk-dt">${TK_D.map(([k,sh])=>`<label><input type="radio" name="tkd" data-action="tk-day" data-dow="${k}" value="${k}"${k===dow?' checked':''}><span>${sh}${k===td?' •':''}</span></label>`).join('')}</div>
      ${TK_B.map(([b,ic,l])=>{ const D=L.filter(x=>tkBuoi(x)===b); return `<div class="tk-mb"><h5>${ic} ${l}<button class="tk-plus" data-action="tk-add" data-dow="${dow}" data-b="${b}" aria-label="Thêm">+</button></h5>${D.map(x=>card(x,dow)).join('')||'<span class="tk-0">Nghỉ</span>'}</div>`; }).join('')}</div>`:'<p class="st-0">Chưa có thời khoá biểu. Bấm "+ Thêm tiết học" để ghi môn, buổi, tiết, phòng học. Một môn học nhiều thứ thì chọn nhiều thứ cùng lúc.</p>';
-  const off=TK_D.filter(([k])=>!tkOf(k).length).map(z=>z[1]);
-  const wkNav=`<div class="tk-wk"><button class="at-arrow" data-action="tk-wk" data-s="-1" aria-label="Tuần trước">‹</button><b>Tuần ${fmtDate(mon)} – ${fmtDate(dShift(mon,6))}${isTW?' <em>tuần này</em>':''}</b><button class="at-arrow" data-action="tk-wk" data-s="1" aria-label="Tuần sau">›</button>${isTW?'':'<button class="ag-b" data-action="tk-wk" data-s="0">Về tuần này</button>'}<span class="tk-wn">${all.reduce((a,x)=>a+(x.days||[]).length,0)} tiết/tuần</span></div>`;
+  const off=TK_D.filter(([k])=>!tkOf(k,VM).length).map(z=>z[1]);
+  const wkNav=`<div class="tk-wk"><button class="at-arrow" data-action="tk-wk" data-s="-1" aria-label="Tuần trước">‹</button><b>Tuần ${fmtDate(mon)} – ${fmtDate(dShift(mon,6))}${isTW?' <em>tuần này</em>':''}</b><button class="at-arrow" data-action="tk-wk" data-s="1" aria-label="Tuần sau">›</button>${isTW?'':'<button class="ag-b" data-action="tk-wk" data-s="0">Về tuần này</button>'}${(()=>{ const n=tkMine('stTkb').filter(x=>(x.skip||[]).includes(mon)||(x.wf===mon&&x.wt===mon)||x.wf===mon).length; return n?`<span class="tk-chg">✏️ Tuần này có lịch điều chỉnh riêng</span>`:''; })()}<span class="tk-wn">${all.reduce((a,x)=>a+(x.days||[]).length,0)} tiết/tuần</span></div>`;
   const warn=CL.out.length?`<div class="tk-warn"><b>⚠️ Có ${CL.out.length} chỗ trùng tiết</b>${CL.out.map(([dl,A,B])=>`<span>${dl}: <button data-action="tk-edit" data-id="${A.id}">${escapeHtml(A.subj)}</button> (${tkTime(A)}) trùng <button data-action="tk-edit" data-id="${B.id}">${escapeHtml(B.subj)}</button> (${tkTime(B)})</span>`).join('')}</div>`:'';
-  return stSec('tkb','🏫 Thời khoá biểu',`<span class="ag-dc">${sumTxt}</span>`,`${all.length?wkNav+warn+`<div class="tk-leg"><span>🎨 Màu từng môn <small>(bấm để đổi màu)</small>:</span>${tkSubjs().map(sj=>{ const c=tkSubjCol(sj); return `<button type="button" class="tk-lg" data-action="tk-col" data-subj="${escapeHtml(sj)}" style="--sb:${c[0]};--si:${c[1]}"><i></i>${escapeHtml(sj)}</button>`; }).join('')}</div>`:''}${body}${all.length?`<div class="tk-sumb">${TK_B.map(([b,ic,l])=>{ const n=all.filter(x=>tkBuoi(x)===b).reduce((a,x)=>a+(x.days||[]).length,0); return `<span>${ic} ${l}: <b>${n} tiết/tuần</b></span>`; }).join('')}${off.length?`<span>🏠 Nghỉ cả ngày: <b>${off.join(', ')}</b></span>`:''}</div>`:''}<div class="tk-act"><button class="ag-addd" data-action="tk-add" data-dow="${dow}">+ Thêm tiết học</button></div>`);
+  return stSec('tkb','🏫 Thời khoá biểu',`<span class="ag-dc">${sumTxt}</span>`,`${tkMine('stTkb').length?wkNav+warn+`<div class="tk-leg"><span>🎨 Màu từng môn <small>(bấm để đổi màu)</small>:</span>${tkSubjs().map(sj=>{ const c=tkSubjCol(sj); return `<button type="button" class="tk-lg" data-action="tk-col" data-subj="${escapeHtml(sj)}" style="--sb:${c[0]};--si:${c[1]}"><i></i>${escapeHtml(sj)}</button>`; }).join('')}</div>`:''}${body}${all.length?`<div class="tk-sumb">${TK_B.map(([b,ic,l])=>{ const n=all.filter(x=>tkBuoi(x)===b).reduce((a,x)=>a+(x.days||[]).length,0); return `<span>${ic} ${l}: <b>${n} tiết/tuần</b></span>`; }).join('')}${off.length?`<span>🏠 Nghỉ cả ngày: <b>${off.join(', ')}</b></span>`:''}</div>`:''}<div class="tk-act"><button class="ag-addd" data-action="tk-add" data-dow="${dow}">+ Thêm tiết học</button></div>`);
 }
 function rtSection(){
   const t=isoDate(new Date()), td=new Date().getDay(), dow=rtDay??td, L=rtOf(dow), isT=dow===td, n=tkNowMin(), done=(state.settings.stRtDone||{})[t]||{};
@@ -6703,6 +6714,10 @@ function tkForm(x,dow,b0){
     <p class="mf-hint">Ghi tiết hoặc giờ đều được, không cần cả hai.</p><div class="field-row"><div class="field"><label>Bắt đầu<input name="start" type="time" value="${v.start||''}"></label></div><div class="field"><label>Kết thúc<input name="end" type="time" value="${v.end||''}"></label></div></div></section>
    <section class="mf-sec"><h4>📍 Thêm thông tin</h4><div class="field-row"><div class="field"><label>Phòng học<input name="room" autocomplete="off" value="${escapeHtml(v.room||'')}" placeholder="Ví dụ: A2.05"></label></div><div class="field"><label>Giáo viên<input name="teacher" autocomplete="off" value="${escapeHtml(v.teacher||'')}"></label></div></div>
     <div class="field"><label>Ghi chú<input name="note" autocomplete="off" value="${escapeHtml(v.note||'')}" placeholder="Ví dụ: mang máy tính, học tuần chẵn"></label></div></section>
+   ${(()=>{ const M=tkViewMon(), wl=`${fmtDate(M)} – ${fmtDate(dShift(M,6))}`; const only=x&&x.wf===M&&x.wt===M; return only?`<input type="hidden" name="scope" value="all"><p class="mf-hint tk-scn">📌 Tiết này chỉ có trong tuần ${wl}.</p>`:`<section class="mf-sec tk-sc"><h4>🗓️ Áp dụng cho tuần nào?</h4><div class="tk-scg">
+     <label><input type="radio" name="scope" value="only"${x?'':''}><span><b>Chỉ tuần này</b><small>${wl}. Các tuần khác giữ nguyên.</small></span></label>
+     <label><input type="radio" name="scope" value="from" checked><span><b>Từ tuần này trở đi</b><small>Từ ${fmtDate(M)}. Các tuần trước giữ như cũ.</small></span></label>
+     <label><input type="radio" name="scope" value="all"><span><b>Tất cả các tuần</b><small>Sửa cả những tuần đã qua.</small></span></label></div></section>`; })()}
    <div class="modal-foot mf-foot">${x?`<button type="button" class="btn btn-danger" data-action="tk-del" data-id="${x.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,f=>{
     const subj=(f.subj||'').trim(), days=[].concat(f.days||[]).map(Number);
     if(!subj){ toast('Hãy ghi tên môn'); return false; } if(!days.length){ toast('Hãy chọn ít nhất một thứ'); return false; }
@@ -6710,7 +6725,10 @@ function tkForm(x,dow,b0){
     const o=x||{id:uid(),userId:currentUser.id}; if(f.p1&&f.p2&&Number(f.p2)<Number(f.p1)){ toast('Tiết kết thúc phải sau tiết bắt đầu'); return false; }
     const cand={...o,subj,days,buoi:f.buoi||'sang',p1:f.p1||'',p2:f.p2||f.p1||'',start:f.start||'',end:f.end||''}, hit=tkClashWith(cand);
     if(hit.length&&!confirm(`⚠️ Tiết này trùng với: ${hit.map(h=>h.subj+' ('+tkTime(h)+')').join(', ')}.\nVẫn lưu?`)) return false;
-    o.col=f.col===''||f.col==null?'':Number(f.col); tkMine('stTkb').forEach(y=>{ if(y!==o&&y.subj===subj) y.col=o.col; });
+    const M=tkViewMon(), sc=f.scope||'all', fields={subj,days,buoi:f.buoi||'sang',p1:f.p1||'',p2:f.p2||f.p1||'',start:f.start||'',end:f.end||'',room:(f.room||'').trim(),teacher:(f.teacher||'').trim(),note:(f.note||'').trim()}, col=f.col===''||f.col==null?'':Number(f.col);
+    if(x&&sc!=='all'&&!(sc==='from'&&(x.wf||'')>=M)){ const nw={...x,...fields,col,id:uid(),skip:[],wf:M,wt:sc==='only'?M:x.wt}; if(sc==='only') x.skip=[...(x.skip||[]),M]; else x.wt=dShift(M,-7); state.stTkb.push(nw); tkMine('stTkb').forEach(y=>{ if(y.subj===subj) y.col=col; }); stOpen.tkb=true; scheduleSave(); renderView(); toast(sc==='only'?`Đã sửa ${subj} chỉ cho tuần này`:`Đã sửa ${subj} từ tuần này trở đi`); return; }
+    if(!x&&sc!=='all'){ o.wf=M; if(sc==='only') o.wt=M; }
+    o.col=col; tkMine('stTkb').forEach(y=>{ if(y!==o&&y.subj===subj) y.col=o.col; });
     Object.assign(o,{subj,days,buoi:f.buoi||'sang',p1:f.p1||'',p2:f.p2||f.p1||'',start:f.start||'',end:f.end||'',room:(f.room||'').trim(),teacher:(f.teacher||'').trim(),note:(f.note||'').trim()});
     if(!x) state.stTkb.push(o); stOpen.tkb=true; scheduleSave(); renderView(); toast('Đã lưu tiết '+subj); });
 }
@@ -6744,7 +6762,9 @@ function tkAction(a,id,t){
   if(a==='rt-day'){ rtDay=dow; renderView(); return; }
   if(a==='tk-add') return tkForm(null,dow,t.getAttribute('data-b'));
   if(a==='tk-edit'){ const x=state.stTkb.find(y=>y.id===id); if(x) tkForm(x); return; }
-  if(a==='tk-del'){ const x=state.stTkb.find(y=>y.id===id); if(!x||!confirm(`Xoá tiết "${x.subj}"?`)) return; closeModal(); state.stTkb=state.stTkb.filter(y=>y!==x); scheduleSave(); renderView(); return; }
+  if(a==='tk-del'){ const x=state.stTkb.find(y=>y.id===id); if(!x) return; const M=tkViewMon(), sc=(document.querySelector('#modalForm [name=scope]:checked')||document.querySelector('#modalForm [name=scope]')||{}).value||'all';
+    if(!confirm(sc==='only'?`Bỏ tiết "${x.subj}" chỉ trong tuần ${fmtDate(M)} – ${fmtDate(dShift(M,6))}?`:sc==='from'?`Bỏ tiết "${x.subj}" từ tuần ${fmtDate(M)} trở đi? Các tuần trước vẫn giữ.`:`Xoá tiết "${x.subj}" ở tất cả các tuần?`)) return; closeModal();
+    if(sc==='only'&&!(x.wf===M&&x.wt===M)) x.skip=[...(x.skip||[]),M]; else if(sc==='from'&&(x.wf||'')<M) x.wt=dShift(M,-7); else state.stTkb=state.stTkb.filter(y=>y!==x); scheduleSave(); renderView(); return; }
   if(a==='rt-add') return rtForm(null,dow);
   if(a==='rt-edit'){ const x=state.stRoutine.find(y=>y.id===id); if(x) rtForm(x); return; }
   if(a==='rt-del'){ const x=state.stRoutine.find(y=>y.id===id); if(!x||!confirm(`Xoá "${x.title}"?`)) return; closeModal(); state.stRoutine=state.stRoutine.filter(y=>y!==x); scheduleSave(); renderView(); return; }
