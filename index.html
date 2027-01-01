@@ -3302,6 +3302,130 @@ body:not(.an-off) .soc-hero{animation:socFloat 5s ease-in-out infinite;}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 .hm-hint{margin-top:8px;border-radius:12px;padding:8px 10px;font-size:13px;background:#EEF8F1;color:#1E5B34;}.hm-hint.warn{background:#FFF5DC;color:#6a4a00;}.hm-hint.bad{background:#FFE8EB;color:#8a2030;}
 @media (max-width:760px){.hm-r{grid-template-columns:minmax(0,1fr) 150px;}.hm-b{grid-column:1/3;grid-row:2;}}
+/* --- Bảng tầm nhìn v2 --- */
+.vb2{--vp:#5A2D6E;--vg:#A8842C;--vc:#F6EEDF;color:#2b2333;}
+.vb2-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px;}
+.vb2-prog{flex:1 1 220px;display:flex;flex-direction:column;gap:5px;font-size:14px;}
+.vb2-prog i{display:block;height:10px;border-radius:99px;background:#EDE4F2;overflow:hidden;}.vb2-prog em{display:block;height:100%;background:linear-gradient(90deg,#A8842C,#5A2D6E);}
+.vb2-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.vb2-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.vb2-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid #E3D6C0;background:#fff;border-radius:16px;padding:8px 6px;font:inherit;cursor:pointer;color:#4a3a55;}
+.vb2-tabs button span{font-size:20px;}.vb2-tabs button b{font-size:14px;}.vb2-tabs button small{font-size:11.5px;color:#8a7a95;}
+.vb2-tabs button[aria-selected=true]{background:var(--vp);border-color:var(--vp);color:#fff;}.vb2-tabs button[aria-selected=true] small{color:#E8D9F0;}
+/* board */
+.vb2-board{background:var(--vc);border-radius:24px;padding:22px 18px 18px;}
+.vb2-hd{text-align:center;margin-bottom:16px;}
+.vb2-hd h2{margin:0;font-family:'Baloo 2',sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1;color:var(--vp);letter-spacing:.5px;}
+.vb2-hd p{margin:6px 0 4px;font-weight:800;color:var(--vg);font-size:15px;}
+.vb2-who{display:flex;justify-content:center;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:13.5px;color:#4a3a55;}
+.vb2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.vb2-cell{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(90,45,110,.08);border:2px solid #fff;min-width:0;}
+.vb2-cell.me{background:#FFF6DA;border-color:var(--vg);}
+.vb2-cell.done{border-color:#7CC38F;}
+.vb2-art{position:relative;aspect-ratio:16/8;overflow:hidden;background:var(--bg,#eee);}
+.vb2-art svg{display:block;width:100%;height:100%;}.vb2-img{width:100%;height:100%;background:center/cover;}
+.vb2-ok{position:absolute;top:8px;right:8px;background:#1E7A3A;color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;}
+.vb2-body{padding:10px 14px 12px;display:flex;flex-direction:column;gap:3px;flex:1;}
+.vb2-body h3{margin:0;font-size:18px;color:var(--ac,var(--vp));font-family:'Baloo 2',sans-serif;line-height:1.2;}
+.vb2-cell.me h3{color:var(--vp);}
+.vb2-goal{margin:0;font-size:14.5px;font-weight:800;color:#2b2333;line-height:1.35;}.vb2-goal small{font-weight:700;color:var(--vg);}
+.vb2-body p{margin:0;font-size:13px;line-height:1.45;color:#3d3347;}.vb2-body p b{color:var(--vg);}
+.vb2-aff{color:var(--vp)!important;font-weight:700;font-style:italic;}
+.vb2-ex{color:#9a8fa5!important;font-style:italic;}
+.vb2-add{margin-top:auto;align-self:flex-start;border:2px dashed var(--ac);background:#fff;color:var(--ac);border-radius:99px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;}
+.vb2-cell.ghost .vb2-art{opacity:.55;filter:saturate(.7);}
+.vb2-pr{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:#6a5a75;}.vb2-pr i{flex:1;height:7px;border-radius:99px;background:#EEE6F2;overflow:hidden;}.vb2-pr em{display:block;height:100%;background:var(--ac);}
+.vb2-more{display:flex;flex-direction:column;gap:2px;margin-top:4px;border-top:1px dashed #E6DCC8;padding-top:4px;}
+.vb2-more button{border:0;background:none;text-align:left;font:inherit;font-size:12.5px;color:#4a3a55;cursor:pointer;padding:2px 0;}.vb2-more button.ok{color:#1E7A3A;text-decoration:line-through;}
+.vb2-act{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:8px;}
+.vb2-tk{flex:1;border:2px solid #1E7A3A;background:#fff;color:#1E7A3A;border-radius:99px;padding:5px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;}.vb2-tk.on{background:#1E7A3A;color:#fff;}
+.vb2-ed{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#6a5a75;cursor:pointer;padding:5px 6px;border-radius:8px;}.vb2-ed:hover{background:#F3ECF6;}
+.vb2-oth{margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}.vb2-oth h4{margin:0 8px 0 0;font-size:14px;color:var(--vp);}
+.vb2-oth button{border:1.5px solid var(--ac);background:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;color:#2b2333;}.vb2-oth button span{font-size:11px;font-weight:800;color:var(--ac);margin-right:6px;}.vb2-oth button.ok{opacity:.6;}
+.vb2-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;}
+.vb2-foot>div{background:var(--vp);color:#fff;border-radius:16px;padding:12px 14px;}.vb2-foot b{color:#F4D58A;font-size:15px;}.vb2-foot p{margin:4px 0 0;font-size:13px;line-height:1.5;}
+/* road */
+.vb2-intro{background:#fff;border:2px solid #E3D6C0;border-radius:18px;padding:14px 16px;margin-bottom:12px;}
+.vb2-intro h3{margin:0 0 6px;color:var(--vp);font-size:18px;}.vb2-intro p{margin:0 0 10px;font-size:14px;line-height:1.55;}
+.vb2-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.vb2-rules div{background:var(--vc);border-radius:12px;padding:8px 10px;font-size:13px;}.vb2-rules b{display:block;color:var(--vg);}
+.vb2-path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px;}
+.vb2-path button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:inherit;cursor:pointer;padding:4px 2px;color:#4a3a55;}
+.vb2-path i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#fff;border:2px solid #D9C9E3;color:var(--vp);}
+.vb2-path span{font-size:11.5px;line-height:1.25;text-align:center;}
+.vb2-path button.on i{background:var(--vp);color:#fff;border-color:var(--vp);}.vb2-path button.ok i{background:#1E7A3A;border-color:#1E7A3A;color:#fff;}
+.vb2-st{background:#fff;border:2px solid #E8DFEE;border-radius:18px;margin-bottom:8px;overflow:hidden;}.vb2-st.open{border-color:var(--vp);}.vb2-st.ok{border-color:#A8D8B5;}
+.vb2-sth{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:12px 14px;cursor:pointer;color:inherit;}
+.vb2-sth .e{font-size:24px;}.vb2-sth .t{flex:1;min-width:0;}.vb2-sth small{display:block;font-size:12px;font-weight:800;color:var(--vg);}.vb2-sth b{font-size:16px;color:var(--vp);}
+.vb2-f{font-size:12.5px;font-weight:800;color:#1E7A3A;}
+.vb2-stb{padding:0 16px 14px;border-top:2px solid #F1EAF4;}
+.vb2-stb h5{margin:14px 0 8px;font-size:15px;color:var(--vg);}.vb2-stb h5 small{font-weight:600;color:#8a7a95;}
+.vb2-lead{margin:12px 0 4px;font-size:14px;line-height:1.55;color:#3d3347;}
+.vb2-q{display:flex;flex-direction:column;gap:4px;margin-top:8px;}.vb2-q label{font-size:13.5px;font-weight:700;color:#3d3347;}
+.vb2-ta,.vb2-in{width:100%;border:1.5px solid #E3D6C0;border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;background:#FFFDF8;color:#2b2333;resize:vertical;box-sizing:border-box;}
+.vb2-ta:focus,.vb2-in:focus{outline:2px solid var(--vp);border-color:var(--vp);background:#fff;}
+.vb2-q .vb2-in+.vb2-in{margin-top:4px;}
+.vb2-2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;}
+.vb2-wheel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start;}
+.vb2-tbl{border:1.5px solid #E3D6C0;border-radius:12px;overflow:hidden;}
+.vb2-tr{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;gap:6px;align-items:center;padding:6px 10px;border-top:1px solid #F0E8D8;}.vb2-tr:nth-child(odd){background:#FBF6EC;}
+.vb2-tr.h{background:var(--vp)!important;color:#fff;font-size:12.5px;font-weight:800;border-top:0;}
+.vb2-tr span b{display:block;font-size:13.5px;}.vb2-tr span small{font-size:12px;color:#7a6a85;}
+.vb2-tr select{border:1.5px solid #E3D6C0;border-radius:8px;padding:4px;font:inherit;background:#fff;}
+.vb2-radar{width:100%;max-width:320px;display:block;margin:0 auto;}.vb2-radar text{font-size:9px;fill:#4a3a55;font-weight:700;}
+.vb2-lg{text-align:center;font-size:12px;margin:4px 0;}.vb2-lg i{display:inline-block;width:14px;height:8px;border-radius:3px;margin:0 4px 0 10px;}.vb2-lg i.a{background:#5A2D6E;}.vb2-lg i.b{border:2px dashed #A8842C;height:4px;}
+.vb2-gap{background:#FFF6DA;border-radius:12px;padding:8px 10px;font-size:13px;margin:6px 0 0;}
+.vb2-want{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.vb2-wr{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px;align-items:center;}
+.vb2-wl{font-size:13px;font-weight:800;color:var(--ac);border-left:4px solid var(--ac);padding-left:8px;}
+.vb2-pin{border:2px solid var(--vp);background:#fff;color:var(--vp);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;}.vb2-pin.on{border-color:#1E7A3A;color:#1E7A3A;cursor:default;}
+.vb2-ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;}.vb2-ck input{width:20px;height:20px;accent-color:#5A2D6E;margin-top:1px;flex:none;}
+.vb2-ck b{font-size:14px;}.vb2-ck small{display:block;font-size:12.5px;color:#7a6a85;}.vb2-ck input:checked+span b{color:#1E7A3A;}
+.vb2-ck.big b{font-size:15px;color:var(--vp);}
+.vb2-col{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.vb2-col div{background:#FBF6EC;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;}.vb2-col i{display:block;height:20px;border-radius:6px;}.vb2-col small{color:#7a6a85;}
+.vb2-affs{display:flex;flex-direction:column;gap:6px;}
+.vb2-affs button{text-align:left;border:2px solid #E8DFEE;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:#2b2333;}.vb2-affs button.on{border-color:var(--vp);background:#F5EEF9;color:var(--vp);font-weight:700;}
+.vb2-vis{margin:0 0 10px;padding-left:20px;line-height:1.8;font-size:14px;}.vb2-vis li.now{background:#FFF6DA;border-radius:8px;font-weight:700;}.vb2-vis li.ok{color:#8a8a8a;text-decoration:line-through;}
+.vb2-anc{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}.vb2-anc>div{display:flex;gap:10px;align-items:flex-start;background:#FBF6EC;border-radius:12px;padding:8px 10px;}
+.vb2-anc .e{font-size:22px;}.vb2-anc>div>div{flex:1;min-width:0;}.vb2-anc b{font-size:14px;}.vb2-anc small{display:block;font-size:12.5px;color:#6a5a75;margin-bottom:4px;}
+.vb2-woop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;}.vb2-wo{display:flex;gap:8px;align-items:flex-start;}
+.vb2-wo>span{flex:none;width:32px;height:32px;margin-top:10px;border-radius:10px;background:var(--vp);color:#fff;display:grid;place-items:center;font-weight:800;}.vb2-wo .vb2-q{flex:1;}
+.vb2-brk{border:1.5px solid #E3D6C0;border-radius:12px;overflow:hidden;}
+.vb2-bh,.vb2-br{display:grid;grid-template-columns:90px minmax(0,1fr) 140px 44px;gap:6px;align-items:center;padding:6px 10px;}
+.vb2-bh{background:var(--vp);color:#fff;font-size:12.5px;font-weight:800;}.vb2-br{border-top:1px solid #F0E8D8;}.vb2-br:nth-child(odd){background:#FBF6EC;}.vb2-br b{font-size:13px;}
+.vb2-br.ok .vb2-in{text-decoration:line-through;color:#7a9a80;}
+.vb2-x{display:grid;place-items:center;cursor:pointer;}.vb2-x input{position:absolute;opacity:0;}.vb2-x span{width:26px;height:26px;border-radius:8px;border:2px solid #CFC0DA;display:grid;place-items:center;color:transparent;font-weight:800;}.vb2-x input:checked+span{background:#1E7A3A;border-color:#1E7A3A;color:#fff;}
+.vb2-quote{margin:12px 0;background:var(--vc);border:2px solid var(--vg);border-radius:12px;padding:12px 16px;text-align:center;font-weight:800;color:var(--vp);line-height:1.55;font-size:14.5px;}
+.vb2-lotus{background:#FDF0F4;border-radius:14px;padding:10px 14px;margin:10px 0;}.vb2-lotus p{margin:4px 0 0;font-size:13.5px;line-height:1.55;}
+.vb2-rit{padding-left:20px;line-height:1.7;font-size:14px;margin:0;}
+.vb2-logf{background:#FBF6EC;border-radius:14px;padding:4px 12px 12px;margin:10px 0;}.vb2-logf .btn{margin-top:10px;}
+.vb2-lg2{background:#fff;border:1.5px solid #EEE3D0;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:13.5px;}.vb2-lg2 summary{cursor:pointer;font-weight:700;}.vb2-lg2 p{margin:6px 0;}
+.vb2-care{font-size:13px;color:#6a5a75;background:#F3F0F8;border-radius:12px;padding:8px 12px;margin-top:12px;}
+.vb2-stf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:2px dashed #EFE6F3;}
+/* daily */
+.vb2-dtop{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;}
+.vb2-dnav{display:flex;align-items:center;gap:8px;}.vb2-dnav b{font-size:15.5px;color:var(--vp);min-width:170px;text-align:center;}
+.vb2-wk{display:flex;gap:4px;}.vb2-wk button{width:40px;border:1.5px solid #E3D6C0;background:#fff;border-radius:10px;padding:3px 0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
+.vb2-wk small{font-size:10.5px;color:#7a6a85;}.vb2-wk i{font-style:normal;font-weight:800;font-size:13px;height:18px;color:var(--vp);}
+.vb2-wk .l1{background:#F5EEF9;}.vb2-wk .l2{background:#E8DAF1;}.vb2-wk .l3{background:var(--vp);}.vb2-wk .l3 i,.vb2-wk .l3 small{color:#fff;}.vb2-wk .on{outline:2px solid var(--vg);}
+.vb2-strk{font-weight:800;color:#B0503F;font-size:14px;}
+.vb2-dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+.vb2-box{background:#fff;border:2px solid #E8DFEE;border-radius:18px;padding:12px 16px 14px;}.vb2-box h4{margin:0 0 6px;color:var(--vp);font-size:16.5px;}
+.vb2-affr{background:#F5EEF9;border-radius:12px;padding:6px 12px;margin:0 0 4px 30px;}.vb2-affr p{margin:3px 0;font-size:13.5px;font-style:italic;color:var(--vp);font-weight:700;}
+.vb2-hint{font-size:13px;color:#6a5a75;margin:4px 0 8px;}
+.vb2-today{background:#FFF6DA;border:2px solid #EBD28A;border-radius:14px;padding:10px 12px;margin-bottom:10px;}.vb2-today small{font-size:12px;font-weight:800;color:var(--vg);}.vb2-today b{display:block;font-size:15.5px;color:var(--vp);margin:2px 0 6px;}
+.vb2-all summary{cursor:pointer;font-weight:800;color:var(--vp);font-size:14px;margin-bottom:6px;}
+.vb2-dr{display:flex;gap:10px;padding:6px 0;border-top:1px solid #F3EDE2;}.vb2-dr>span{flex:none;width:26px;height:26px;border-radius:50%;background:#F3ECF6;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--vp);}
+.vb2-dr.ok>span{background:#1E7A3A;color:#fff;}.vb2-dr.now>span{background:var(--vg);color:#fff;}.vb2-dr>div{flex:1;min-width:0;}.vb2-dr b{font-size:13.5px;display:block;margin-bottom:3px;}
+.vb2-sign .vb2-signed{text-align:center;padding:8px 0;}.vb2-sig{display:block;font-family:'Dancing Script','Brush Script MT',cursive;font-size:34px;color:var(--vp);border-bottom:2px solid #E3D6C0;padding-bottom:4px;margin-bottom:4px;}
+.vb2-mini small{opacity:.85;}
+@media (max-width:900px){.vb2-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.vb2-cell.me{grid-column:1/-1;order:-1;}.vb2-wheel,.vb2-dgrid{grid-template-columns:1fr;}.vb2-path{grid-template-columns:repeat(4,minmax(0,1fr));}.vb2-col{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:600px){.vb2-grid,.vb2-foot,.vb2-rules,.vb2-2c,.vb2-woop{grid-template-columns:1fr;}.vb2-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}.vb2-wr{grid-template-columns:1fr auto;}.vb2-wl{grid-column:1/-1;}.vb2-bh{display:none;}.vb2-br{grid-template-columns:1fr 44px;}.vb2-br b{grid-column:1/-1;}.vb2-col{grid-template-columns:repeat(2,minmax(0,1fr));}.vb2-board{padding:16px 10px;}.vb2-wk button{width:34px;}}
+.vb2-vc{border:1.5px solid #E3D6C0;border-radius:12px;overflow:hidden;margin-bottom:6px;}.vb2-vc>div{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:10px;padding:7px 12px;font-size:13.5px;border-top:1px solid #F0E8D8;}.vb2-vc>div:nth-child(odd){background:#FBF6EC;}.vb2-vc>div.h{background:var(--vp);color:#fff;font-weight:800;font-size:12.5px;border:0;}
+.vb2-g3{margin-top:10px;background:#FBF6EC;border-radius:14px;padding:8px 12px 10px;}.vb2-g3>label{font-size:13.5px;font-weight:800;color:var(--vp);display:block;margin-bottom:4px;}
+.vb2-g3r{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}.vb2-g3r select{border:1.5px solid #E3D6C0;border-radius:10px;padding:6px;font:inherit;background:#fff;}.vb2-g3r input{width:auto;flex:0 0 160px;}
+.vb2-tmr{font-weight:800;color:#B0503F;margin-left:6px;}
+.vb2-wk em{font-style:normal;font-size:10px;color:#9a8fa5;}.vb2-wk .l3 em{color:#E8D9F0;}
 @media (max-width:900px){#cRep{grid-template-columns:minmax(0,1fr)!important;}}
 @media print{#tabbar,#toast-root{display:none!important;}.modal-box{border:none;max-height:none;}}
 .cl-pw{position:relative;}.cl-pw input{padding-right:52px;}.cl-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:12px;}.cl-eye[aria-pressed=true]{color:var(--rule);}
@@ -3640,28 +3764,6 @@ details[open]>summary .fold-ic{transform:rotate(180deg);}
 .mc-dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}.mc-dh>span{font-size:14px;color:var(--ink-soft);flex:1;}
 .mc-hint{margin:10px 2px 0;font-size:13px;color:var(--ink-soft);}
 @media (max-width:560px){.mc{padding:10px;}.mc-g{gap:3px;}.mc-d{min-height:56px;padding:4px;border-radius:9px;}.mc-d b{font-size:12.5px;}.mc-i,.mc-o{font-size:10px;}.mc-leg{display:none;}}
-
-/* Bảng mục tiêu gọn hơn: ảnh nhỏ, nội dung là chính */
-.vb-cols{columns:5 200px!important;column-gap:16px!important;}
-.vb-cols.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))!important;gap:0 16px!important;}
-.vb-card{padding:12px 12px 10px!important;margin:10px 0 18px!important;}
-.vb-card::after{content:'';display:table;clear:both;}
-.vb-pic{float:left;width:58px!important;height:58px;aspect-ratio:auto!important;margin:2px 10px 6px 0;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
-.vb-pic svg{width:100%;height:100%;}
-.vb-cat{font-size:11.5px!important;padding:2px 9px!important;margin:2px 0 4px!important;}
-.vb-card h3{font-size:16.5px!important;line-height:1.25!important;}
-.vb-card p{font-size:13.5px!important;line-height:1.4!important;}
-.vb-steps{clear:both;margin-top:8px!important;}
-.vb-steps label{font-size:13.5px!important;padding:4px 0!important;}
-.vb-steps input{width:18px!important;height:18px!important;}
-.vb-foot{clear:both;margin-top:8px!important;}
-.vb-tick{min-height:38px!important;font-size:13.5px!important;padding:5px 10px!important;}
-.vb-tick i{width:17px!important;height:17px!important;}
-.vb-more{margin:6px 0 -2px!important;}
-.vb-word{padding:16px 12px 14px!important;}
-.vb-word b{font-size:44px!important;}
-.vb-word h3{font-size:19px!important;margin-top:4px!important;}
-.vb-word .vb-pic{display:none;}
 
 .mbd>summary{margin-bottom:0!important;}.mbd[open]>summary{margin-bottom:8px!important;}
 .mb-st{flex:1;}.mb-st .panel-title{margin:0;}.mb-st small{font-size:13px;color:var(--ink-soft);font-weight:600;}
@@ -4758,7 +4860,7 @@ const PAGE_META = {
   agenda:['Lịch trình','Cuộc hẹn, cuộc họp, sự kiện: ghi giờ, nơi gặp, việc cần chuẩn bị và kết quả sau đó'],
   today:['Hôm nay','Việc trong ngày của các mục'],
   countdown:['Đếm ngược','Còn bao lâu nữa đến những ngày quan trọng'],
-  vision:['Mục tiêu năm','Vision board của bạn'],
+  vision:['Bảng tầm nhìn','Mục tiêu năm · Vision board'],
   gcal:['Google Calendar','Đưa việc, buổi dạy, giờ thuốc và lịch khám lên lịch Google'],
   review:['Nhìn lại','Những gì đã làm và đã ghi trong tuần'],
   diary:['Nhật ký','Ngày, thời tiết, tâm trạng và những điều đáng nhớ'],
@@ -8606,6 +8708,176 @@ function hmHint(){ const f=document.getElementById('moAdd'); if(!f) return; let 
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target.closest&&e.target.closest('#moAdd')) setTimeout(hmHint,0); }));
 /* nhắc khi sắp chạm 80% */
 { const _w=msWarns; msWarns=function(S){ const W=_w(S); S.by.forEach(([c,v])=>{ const lim=hmLim(c); if(lim&&v>=lim*.8&&v<=lim) W.push(['warn',MO_EMO[c]||'🏷️',`${c} sắp chạm hạn mức: đã dùng ${Math.round(v/lim*100)}%`,`Còn ${fmtMoney(lim-v)} trong hạn mức ${fmtMoney(lim)}.`]); }); return W; }; }
+/* ==== BẢNG TẦM NHÌN (Vision board) v2: bảng 3x3, hành trình 8 chặng, mỗi ngày, nhìn lại ==== */
+Object.assign(VB_CATS,{
+ love:['Tình yêu','#C2416B','#F8C6D4',VB_ART('#FBDDE5','<circle cx="58" cy="82" r="11" fill="#7A3F22"/><rect x="48" y="94" width="20" height="34" rx="10" fill="#5A2D6E"/><circle cx="142" cy="82" r="11" fill="#7A3F22"/><rect x="132" y="94" width="20" height="34" rx="10" fill="#2A7A74"/><path d="M100 112C66 88 70 52 88 52c7 0 11 5 12 10 1-5 5-10 12-10 18 0 22 36-12 60Z" fill="#E0566F"/>')],
+ peace:['Bình yên','#5B5BA8','#D4D4F2',VB_ART('#E9E8FA','<circle cx="100" cy="62" r="22" fill="#F4C64E"/><path d="M40 112h120" stroke="#6D6DB0" stroke-width="3"/><path d="M52 122h96" stroke="#6D6DB0" stroke-width="3"/><path d="M100 110c-14-10-16-26-0-40 16 14 14 30 0 40Z" fill="#F4A9C0"/><path d="M100 110c-22-2-34-14-34-28 18 0 30 12 34 28Z" fill="#F7BCCD"/><path d="M100 110c22-2 34-14 34-28-18 0-30 12-34 28Z" fill="#F7BCCD"/>')],
+});
+VB_CATS.work[0]='Sự nghiệp'; VB_CATS.family[0]='Gia đình, tổ ấm'; VB_CATS.study[0]='Học hỏi'; VB_CATS.travel[0]='Niềm vui, du lịch';
+const VB_GRID=['health','work','money','love','ME','family','study','travel','peace'];
+const VB_EX={health:['Đi bộ 30 phút, 5 ngày/tuần đến 30/6','Để có sức sống trọn vẹn với người mình thương','Xỏ giày lúc 6:00; ngủ trước 23:00','Tôi chăm sóc cơ thể mình mỗi ngày.'],
+ work:['Hoàn thành 12 truyện ngắn trong năm','Để câu chuyện của tôi chạm đến người đọc','Viết 500 chữ mỗi sáng','Tôi là người viết bền bỉ.'],
+ money:['Có quỹ dự phòng 3 tháng trước 31/12','Để an tâm và được tự do lựa chọn','Trích 10% ngay khi có thu nhập','Tôi quản lý tiền một cách tỉnh táo.'],
+ love:['Một buổi hẹn trọn vẹn mỗi tuần','Để yêu và được lắng nghe','Cất điện thoại khi trò chuyện','Tôi xứng đáng với tình yêu chân thành.'],
+ family:['Ăn cơm cùng gia đình 2 lần mỗi tháng','Để không lỡ những ngày còn bên nhau','Chọn ngày và ghi vào lịch','Tôi trân trọng người bên cạnh.'],
+ study:['Đọc 12 cuốn sách, học 1 kỹ năng mới','Để mở thêm những cánh cửa','Đọc 15 trang trước khi ngủ','Tôi học được điều mình chưa biết.'],
+ travel:['Một chuyến đi biển vào mùa hè','Để nghỉ ngơi và tìm cảm hứng','Để dành mỗi tuần một khoản nhỏ','Tôi được phép tận hưởng.'],
+ peace:['Thiền 10 phút mỗi tối trong 90 ngày','Để vững vàng trước thất vọng','Tắt màn hình, thở 4-2-6','Trong tôi có một nơi yên tĩnh.']};
+const VB_ME_ART=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#FCE7B0"/><g stroke="#F2C14E" stroke-width="5" stroke-linecap="round"><path d="M100 70 30 30M100 70l70-40M100 70 20 80M100 70l80 10M100 70l-40 60M100 70l40 60"/></g><circle cx="100" cy="70" r="34" fill="#FFF4D6"/><circle cx="100" cy="58" r="9" fill="#7A3F22"/><path d="M86 92c0-14 6-22 14-22s14 8 14 22Z" fill="#5A2D6E"/><path d="m88 74-14-16M112 74l14-16" stroke="#5A2D6E" stroke-width="7" stroke-linecap="round"/></svg>`;
+let vbFw=null, vbFwEnd=0; const vbFwLeft=()=>Math.max(1,Math.ceil((vbFwEnd-Date.now())/60000));
+let vbTab='board', vbDay=null, vbMon=null, vbOpenSt=null, vbTimer=null, vbMin=0;
+const vbJ=()=>{ const i=vInfo(true); i.j=i.j||{}; return i.j; };
+const vbGet=p=>p.split('.').reduce((o,k)=>o&&o[k],vInfo().j||{});
+function vbSet(p,v){ const ks=p.split('.'); let o=vbJ(); ks.slice(0,-1).forEach(k=>{ o[k]=o[k]&&typeof o[k]==='object'?o[k]:{}; o=o[k]; }); o[ks[ks.length-1]]=v; scheduleSave(); }
+const vbTa=(p,ph,rows=2)=>`<textarea class="vb2-ta" data-vj="${p}" rows="${rows}" placeholder="${escapeHtml(ph||'')}">${escapeHtml(vbGet(p)||'')}</textarea>`;
+const vbIn=(p,ph)=>`<input class="vb2-in" data-vj="${p}" value="${escapeHtml(vbGet(p)||'')}" placeholder="${escapeHtml(ph||'')}" autocomplete="off">`;
+const vbCk=(p,l,sub)=>`<label class="vb2-ck"><input type="checkbox" data-vjc="${p}"${vbGet(p)?' checked':''}><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span></label>`;
+const vbQ=(p,q,ph,rows=2)=>`<div class="vb2-q"><label>${q}</label>${vbTa(p,ph,rows)}</div>`;
+
+/* ---------- Bảng 3x3 ---------- */
+function vbCell(k,L){
+  if(k==='ME'){ const i=vInfo(); return `<article class="vb2-cell me"><div class="vb2-art">${VB_ME_ART}</div><div class="vb2-body"><h3>TÔI – Năm ${vYear}</h3><p class="vb2-goal">${escapeHtml(i.word||i.msg||'Bình tĩnh, can đảm, đang lớn lên mỗi ngày')}</p>${i.meWhy?`<p><b>Vì sao:</b> ${escapeHtml(i.meWhy)}</p>`:''}${i.meAct?`<p><b>Hành động:</b> ${escapeHtml(i.meAct)}</p>`:''}${i.meAff?`<p class="vb2-aff">“${escapeHtml(i.meAff)}”</p>`:''}${vImgOk(i.img)?'':''}<button class="vb2-ed" data-html2canvas-ignore data-action="v-word">${i.word||i.meWhy?'✏️ Sửa':'✏️ Viết về tôi năm nay'}</button></div></article>`; }
+  const c=VB_CATS[k], G=L.filter(g=>g.cat===k), g=G.find(x=>!x.done)||G[0], ex=VB_EX[k];
+  if(!g) return `<article class="vb2-cell ghost" style="--ac:${c[1]};--bg:${c[2]}"><div class="vb2-art">${c[3]}</div><div class="vb2-body"><h3>${c[0]}</h3><p class="vb2-ex">VD: ${escapeHtml(ex[0])}</p><button class="vb2-add" data-html2canvas-ignore data-action="v-add" data-cat="${k}">＋ Đặt mục tiêu</button></div></article>`;
+  const st=g.steps||[], sk=st.filter(s=>s.done).length, more=G.filter(x=>x!==g);
+  return `<article class="vb2-cell${g.done?' done':''}" style="--ac:${c[1]};--bg:${c[2]}"><div class="vb2-art">${vImgOk(g.img)?`<div class="vb2-img" style="background-image:url(${g.img})"></div>`:c[3]}${g.done?'<span class="vb2-ok">✓ Đã đạt</span>':''}</div><div class="vb2-body"><h3>${c[0]}</h3>
+   <p class="vb2-goal">${escapeHtml(g.text)}${g.dueD?` <small>đến ${fmtDate(g.dueD)}</small>`:g.due?` <small>tháng ${g.due}</small>`:''}</p>
+   ${g.why?`<p><b>Vì sao:</b> ${escapeHtml(g.why)}</p>`:''}${g.act?`<p><b>Hành động:</b> ${escapeHtml(g.act)}</p>`:''}${g.aff?`<p class="vb2-aff">“${escapeHtml(g.aff)}”</p>`:''}
+   ${st.length?`<div class="vb2-pr" title="Các bước nhỏ"><i><em style="width:${sk/st.length*100}%"></em></i><span>${sk}/${st.length} bước</span></div>`:''}
+   ${more.length?`<div class="vb2-more">${more.map(x=>`<button data-action="v-edit" data-id="${x.id}" class="${x.done?'ok':''}">${x.done?'✓':'•'} ${escapeHtml(x.text)}</button>`).join('')}</div>`:''}
+   <div class="vb2-act" data-html2canvas-ignore><button class="vb2-tk${g.done?' on':''}" data-action="v-tick" data-id="${g.id}">${g.done?'✓ Đã đạt':'○ Đánh dấu đạt'}</button><button class="vb2-ed" data-action="v-edit" data-id="${g.id}">✏️ Sửa</button><button class="vb2-ed" data-action="v-add" data-cat="${k}" title="Thêm mục tiêu khác cho ${c[0]}">＋</button></div></div></article>`;
+}
+function vbBoard(L){ const i=vInfo(), other=L.filter(g=>!VB_GRID.includes(g.cat));
+  return `<div class="vb2-board" id="vBoard"><header class="vb2-hd"><h2>BẢNG TẦM NHÌN ${vYear}</h2><p>Nhìn thấy điều mình muốn · Nhớ lý do · Bước đi mỗi ngày</p><div class="vb2-who"><span>Tên tôi: <b>${escapeHtml(i.name||'…………')}</b></span><span>Ngày bắt đầu: <b>${i.start?fmtDateFull(i.start):'…/…/'+vYear}</b></span><button class="vb2-ed" data-html2canvas-ignore data-action="vb-who">✏️</button></div></header>
+   <div class="vb2-grid">${VB_GRID.map(k=>vbCell(k,L)).join('')}</div>
+   ${other.length?`<div class="vb2-oth"><h4>Mục tiêu khác</h4>${other.map(g=>{ const c=VB_CATS[g.cat]||VB_CATS.self; return `<button data-action="v-edit" data-id="${g.id}" style="--ac:${c[1]}" class="${g.done?'ok':''}"><span>${c[0]}</span>${g.done?'✓ ':''}${escapeHtml(g.text)}</button>`; }).join('')}</div>`:''}
+   <div class="vb2-foot"><div><b>Mỗi ngày</b><p>Sáng: nhìn bảng, đọc lời khẳng định.<br>Trưa: chạm vật neo, nhớ lý do.<br>Tối: 3 điều biết ơn, 1 bước đã đi.</p></div><div><b>Nhớ lại khao khát</b><p>${escapeHtml(vbGet('c6.first')||'Ngày đầu tiên tôi muốn điều này, tôi đã cảm thấy gì? Nghe bài hát của ước mơ và trả lời.')}</p></div><div><b>Khi thất vọng</b><p>Được phép buồn. Giữ một bài học, đổi một cách làm, bước một bước nhỏ. Đây cũng là một đoạn của con đường.</p></div></div></div>`; }
+
+/* ---------- 8 chặng ---------- */
+const VB_AREAS8=[['health','Sức khỏe','Cơ thể tôi có đủ năng lượng?'],['work','Công việc','Tôi có thấy việc mình làm có nghĩa?'],['money','Tài chính','Tôi có an tâm về tiền bạc?'],['love','Tình yêu','Tôi có được yêu và biết yêu?'],['family','Gia đình, bạn bè','Ai ở bên tôi lúc khó khăn?'],['study','Phát triển bản thân','Tôi đang học điều gì?'],['travel','Niềm vui','Lần cuối tôi cười thật là khi nào?'],['peace','Đời sống tinh thần','Điều gì cho tôi bình yên?']];
+function vbRadar(){ const N=8, R=80, cx=110, cy=100, pt=(i,v)=>{ const a=-Math.PI/2+i*2*Math.PI/N, r=R*v/10; return [cx+r*Math.cos(a),cy+r*Math.sin(a)]; }, poly=k=>VB_AREAS8.map(([a],i)=>pt(i,Number(vbGet(`c1.${k}.${a}`))||0).join(',')).join(' ');
+  return `<svg viewBox="0 0 220 200" class="vb2-radar" role="img" aria-label="Bánh xe cuộc sống">${[2,4,6,8,10].map(v=>`<polygon points="${VB_AREAS8.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="#E6DCC8"/>`).join('')}${VB_AREAS8.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,10)[0]}" y2="${pt(i,10)[1]}" stroke="#E6DCC8"/>`).join('')}<polygon points="${poly('want')}" fill="rgba(168,132,44,.18)" stroke="#A8842C" stroke-width="2" stroke-dasharray="4 3"/><polygon points="${poly('now')}" fill="rgba(90,45,110,.25)" stroke="#5A2D6E" stroke-width="2"/>${VB_AREAS8.map(([,l],i)=>{ const [x,y]=pt(i,12.2); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${l.split(',')[0].replace('Phát triển bản thân','Bản thân').replace('Đời sống tinh thần','Tinh thần')}</text>`; }).join('')}</svg>`; }
+const VB_AFF=['Tôi xứng đáng được theo đuổi điều mình yêu.','Tôi đang trở thành người có thể đón nhận ước mơ này.','Mỗi bước nhỏ của tôi đều có giá trị.','Tôi được phép đi chậm, miễn là vẫn đi.','Tôi đón nhận sự giúp đỡ và biết mở lời.','Một lần chưa được không định nghĩa con người tôi.'];
+const VB_VIS=['Thở chậm, thả lỏng vai.','Thấy một ngày bình thường khi mục tiêu đã đạt.','Thấy chính mình đang làm việc để tới đó.','Gặp một trở ngại và thấy mình bình tĩnh xử lý.','Đặt tay lên ngực, chọn một việc sẽ làm hôm nay.'];
+const VB_ANCH=[['🎵','Bài hát','Chọn một bài chỉ nghe khi nghĩ về ước mơ.','Buổi sáng'],['🕯️','Mùi hương','Một loại trà, tinh dầu hay nến.','Khi làm việc vì mục tiêu'],['💎','Vật nhỏ','Vòng tay, viên đá, đồng xu.','Mỗi lần chạm vào, nhắc lại lý do'],['🖼️','Hình ảnh','Hình nền điện thoại là bảng của bạn.','Mỗi lần mở máy'],['⏰','Lời nhắn','Báo thức kèm câu: “Vì sao mình bắt đầu?”','12 giờ trưa']];
+const VB_STAGES=[
+ ['🌿','Lắng lòng và nhìn lại hiện tại','30 phút',['c1.grat','c1.drop']],
+ ['🎯','Gọi tên mong muốn','60 phút',['c2.draft','c2.g1.t','c2.g2.t','c2.g3.t']],
+ ['💭','Đào sâu lý do và cảm xúc','45 phút',['c3.w1','c3.w2','c3.w3','c3.w4','c3.w5','c3.see','c3.feel']],
+ ['🖼️','Làm bảng tầm nhìn','2–3 giờ',['c4.p1','c4.p2','c4.p3','c4.s1','c4.s2','c4.s3','c4.s4','c4.s5','c4.s6']],
+ ['✨','Lời khẳng định và hình dung','20 phút',['c5.own']],
+ ['🍃','Khơi gợi ký ức khao khát','Hằng ngày',['c6.first','c6.where','c6.feel','c6.promise']],
+ ['🚶','Từ tầm nhìn đến hành động','Hằng tuần',['c7.w','c7.o','c7.ob','c7.p']],
+ ['🪷','Thất vọng cũng là một phần của con đường','Khi cần',[]]];
+function vbStageFill(n){ const F=VB_STAGES[n][3]; if(!F.length) return (vbGet('c8.log')||[]).length?1:0; return F.filter(p=>{ const v=vbGet(p); return v&&String(v).trim(); }).length/F.length; }
+function vbStageBody(n){
+  if(n===0) return `<p class="vb2-lead">Tìm một góc yên tĩnh. Tắt thông báo. Đặt một ly nước bên cạnh. Hít vào 4 nhịp, giữ 2 nhịp, thở ra 6 nhịp, lặp lại 5 lần.</p>
+   <h5>Bánh xe cuộc sống: chấm điểm từ 1 đến 10</h5><div class="vb2-wheel"><div class="vb2-tbl"><div class="vb2-tr h"><span>Lĩnh vực</span><span>Hiện tại</span><span>Mong muốn</span></div>${VB_AREAS8.map(([a,l,q])=>`<div class="vb2-tr"><span><b>${l}</b><small>${q}</small></span>${['now','want'].map(k=>`<select data-vjs="c1.${k}.${a}" aria-label="${l} ${k==='now'?'hiện tại':'mong muốn'}"><option value="">–</option>${Array.from({length:10},(_,i)=>`<option${Number(vbGet(`c1.${k}.${a}`))===i+1?' selected':''}>${i+1}</option>`).join('')}</select>`).join('')}</div>`).join('')}</div><div class="vb2-rw">${vbRadar()}<p class="vb2-lg"><i class="a"></i>Hiện tại <i class="b"></i>Mong muốn</p>${(()=>{ const gap=VB_AREAS8.map(([a,l])=>[l,(Number(vbGet('c1.want.'+a))||0)-(Number(vbGet('c1.now.'+a))||0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3); return gap.length?`<p class="vb2-gap">💡 Khoảng cách lớn nhất: <b>${gap.map(g=>g[0]+' (+'+g[1]+')').join(', ')}</b>. Có thể bắt đầu đặt mục tiêu từ đây.</p>`:''; })()}</div></div>
+   ${vbQ('c1.grat','Ba điều tôi đang biết ơn:','1. …\n2. …\n3. …',3)}${vbQ('c1.drop','Điều tôi không muốn tiếp tục mang theo:','')}`;
+  if(n===1){ const G=[1,2,3], opt=k=>Object.entries(VB_CATS).map(([c,v])=>`<option value="${c}"${(vbGet(`c2.g${k}.cat`)||'self')===c?' selected':''}>${v[0]}</option>`).join('');
+   return `<h5>Viết tự do trong 15 phút</h5><p class="vb2-lead" style="margin-top:0">Hoàn thành câu: <b>“Nếu biết chắc mình không bị ai phán xét, tôi muốn…”</b>. Viết liên tục, không sửa.</p><div class="vb2-q"><label>Bản nháp của tôi: <span class="vb2-tmr" id="vbFw">${vbFw?`⏱ còn ${vbFwLeft()} phút`:''}</span></label>${vbTa('c2.draft','Nếu biết chắc mình không bị ai phán xét, tôi muốn…',7)}</div><button class="btn btn-secondary btn-sm" data-action="vb-fw">${vbFw?'⏹ Dừng hẹn giờ':'⏱ Hẹn giờ 15 phút'}</button>
+   <h5>Biến ước mơ mơ hồ thành mục tiêu rõ ràng</h5><div class="vb2-vc"><div class="h"><span>Mơ hồ</span><span>Rõ ràng</span></div>${[['Tôi muốn giàu.','Trước tháng 12, tôi có quỹ dự phòng bằng 3 tháng chi phí.'],['Tôi muốn khỏe.','Tôi đi bộ 30 phút, 5 ngày mỗi tuần trong 3 tháng.'],['Tôi muốn viết.','Tôi hoàn thành một truyện ngắn mỗi tháng và gửi đi.']].map(([a2,b2])=>`<div><span>${a2}</span><span>${b2}</span></div>`).join('')}</div>
+   ${G.map(k=>{ const v=(vbGet(`c2.g${k}.t`)||'').trim(), pinned=v&&vGoals(vYear).some(g=>g.text===v); return `<div class="vb2-g3"><label>Mục tiêu ${k} (và thời hạn):</label>${vbTa(`c2.g${k}.t`,k===1?'VD: Trước tháng 12, tôi có quỹ dự phòng bằng 3 tháng chi phí.':'',2)}<div class="vb2-g3r"><select data-vjs2="c2.g${k}.cat" aria-label="Lĩnh vực mục tiêu ${k}">${opt(k)}</select><input type="date" class="vb2-in" data-vj="c2.g${k}.d" value="${vbGet(`c2.g${k}.d`)||''}" aria-label="Thời hạn mục tiêu ${k}"><button class="vb2-pin${pinned?' on':''}" data-action="vb-pin" data-id="${k}"${pinned?' disabled':''}>${pinned?'✓ Đã ghim lên bảng':'📌 Ghim lên bảng'}</button></div></div>`; }).join('')}`; }
+  if(n===2) return `<p class="vb2-lead">Lý do càng sâu, bạn càng khó bỏ cuộc. Với mục tiêu quan trọng nhất, hãy hỏi “Vì sao điều đó quan trọng?” năm lần liên tiếp.</p><div class="vb2-q"><label>Mục tiêu tôi đang đào sâu:</label>${vbIn('c3.goal','')}</div>${[1,2,3,4,5].map(k=>vbQ('c3.w'+k,`Vì sao lần ${k}?`,'',1)).join('')}
+   <h5>Năm giác quan của ngày ước mơ thành thật</h5><div class="vb2-2c">${[['see','Tôi nhìn thấy…'],['hear','Tôi nghe thấy…'],['smell','Tôi ngửi thấy…'],['touch','Tôi chạm vào…'],['taste','Tôi nếm…'],['feel','Trong lồng ngực, tôi cảm thấy…']].map(([k,q])=>vbQ('c3.'+k,q,'',1)).join('')}</div>`;
+  if(n===3) return `<div class="vb2-2c"><div><h5>Chuẩn bị</h5>${vbCk('c4.p1','Một tấm bìa A2/A1, hoặc dùng bảng trên web này')}${vbCk('c4.p2','Ảnh của chính bạn lúc vui nhất, tạp chí cũ, ảnh tự chụp')}${vbCk('c4.p3','Kéo, hồ dán, bút màu, giấy ghi chú, một bài nhạc bạn yêu')}</div><div><h5>Các bước thực hiện</h5>${vbCk('c4.s1','Đặt ảnh của bạn ở chính giữa','bạn là người bước đi, không chỉ đứng ngắm')}${vbCk('c4.s2','Chọn cho mỗi mục tiêu 1–3 hình','giữ lại hình khiến tim bạn rung lên')}${vbCk('c4.s3','Thêm một hình về quá trình','bàn làm việc, đôi giày chạy, cuốn sổ tiết kiệm')}${vbCk('c4.s4','Viết dưới mỗi hình một câu ở thì hiện tại và một ngày mục tiêu')}${vbCk('c4.s5','Chừa khoảng trống cho điều đẹp đẽ bạn chưa nghĩ tới')}${vbCk('c4.s6','Treo ở nơi bạn thấy mỗi sáng; chụp lại làm hình nền điện thoại')}</div></div>
+   <h5>Gợi ý màu sắc (theo liên tưởng phổ biến)</h5><div class="vb2-col">${[['#F4C64E','Vàng','Ấm áp, lạc quan','Niềm vui, thành quả'],['#5FAE6E','Xanh lá','Sinh trưởng','Sức khỏe, tài chính'],['#4A86C8','Xanh dương','Bình tĩnh','Công việc, học tập'],['#E0566F','Hồng, đỏ','Yêu thương, nhiệt huyết','Tình yêu, đam mê'],['#7A4FA0','Tím','Chiều sâu','Đời sống tinh thần']].map(([c,a,b,d])=>`<div><i style="background:${c}"></i><b>${a}</b><span>${b}</span><small>${d}</small></div>`).join('')}</div><button class="btn btn-primary btn-sm" data-action="vb-tab" data-id="board">🖼️ Mở bảng tầm nhìn của tôi</button>`;
+  if(n===4){ const pick=vbGet('c5.pick')||[]; return `<p class="vb2-lead">Lời khẳng định hiệu quả nhất khi bạn thấy nó đáng tin. Nếu “Tôi đã thành công rực rỡ” nghe giả dối, hãy nói “Tôi đang học cách thành công, từng ngày một”.</p><h5>Những câu dành cho bạn <small>(chọn câu bạn muốn đọc mỗi sáng)</small></h5><div class="vb2-affs">${VB_AFF.map((a,i)=>`<button class="${pick.includes(i)?'on':''}" data-action="vb-aff" data-id="${i}">${pick.includes(i)?'♥':'♡'} ${a}</button>`).join('')}</div>${vbQ('c5.own','Câu của riêng tôi:','Mỗi dòng một câu',3)}
+   <h5>Bài hình dung 5 phút</h5><ol class="vb2-vis">${VB_VIS.map((v,i)=>`<li class="${vbTimer&&vbMin===i?'now':vbTimer&&vbMin>i?'ok':''}"><b>Phút ${i+1}:</b> ${v}</li>`).join('')}</ol><button class="btn btn-secondary btn-sm" data-action="vb-vis">${vbTimer?'⏹ Dừng':'▶ Bắt đầu 5 phút'}</button>`; }
+  if(n===5) return `<p class="vb2-lead">Khao khát rất dễ bị cuộc sống bận rộn phủ bụi. Hãy tạo những “chiếc neo” để đánh thức nó nhiều lần.</p><h5>Lá thư ký ức: khoảnh khắc mọi thứ bắt đầu</h5>${vbQ('c6.first','Lần đầu tôi biết mình muốn điều này là khi…','')}${vbQ('c6.where','Lúc đó tôi đang ở đâu, bên ai?','')}${vbQ('c6.feel','Cảm giác khi ấy là…','')}${vbQ('c6.promise','Điều tôi đã tự hứa với mình…','')}
+   <h5>Năm chiếc neo</h5><div class="vb2-anc">${VB_ANCH.map(([e,n2,h,w],i)=>`<div><span class="e">${e}</span><div><b>${n2}</b><small>${h} · <i>${w}</i></small>${vbIn('c6.a'+i,'Neo của tôi…')}</div></div>`).join('')}</div><button class="btn btn-secondary btn-sm" data-action="vb-tab" data-id="day">📅 Mở Nhịp mỗi ngày</button>`;
+  if(n===6){ const M=[['y','1 năm'],['q','3 tháng'],['m','1 tháng'],['w','Tuần này'],['d','Hôm nay']]; return `<p class="vb2-lead">Dùng phương pháp <b>WOOP</b> của nhà tâm lý học Gabriele Oettingen: Mong muốn, Kết quả, Trở ngại, Kế hoạch. Nghĩ về trở ngại giúp ước mơ có đường đi thực tế.</p><div class="vb2-woop">${[['w','W','Mong muốn của tôi'],['o','O','Kết quả đẹp nhất'],['ob','O','Trở ngại bên trong tôi'],['p','P','Nếu gặp trở ngại… thì tôi sẽ…']].map(([k,L2,q])=>`<div class="vb2-wo"><span>${L2}</span>${vbQ('c7.'+k,q,'',2)}</div>`).join('')}</div>
+   <h5>Chia nhỏ mục tiêu</h5><div class="vb2-brk"><div class="vb2-bh"><span>Mốc</span><span>Việc cụ thể</span><span>Hạn</span><span>Xong</span></div>${M.map(([k,l])=>`<div class="vb2-br${vbGet(`c7.b.${k}.ok`)?' ok':''}"><b>${l}</b>${vbIn(`c7.b.${k}.t`,'')}<input type="date" class="vb2-in" data-vj="c7.b.${k}.d" value="${vbGet(`c7.b.${k}.d`)||''}"><label class="vb2-x"><input type="checkbox" data-vjc="c7.b.${k}.ok"${vbGet(`c7.b.${k}.ok`)?' checked':''}><span>✓</span></label></div>`).join('')}</div>`; }
+  if(n===7){ const log=vbGet('c8.log')||[]; return `<blockquote class="vb2-quote">Thất vọng không có nghĩa là ước mơ đã từ chối bạn. Nó cho thấy bạn đã dám mong và dám thử.</blockquote><p>Có lúc bạn làm hết sức mà kết quả vẫn không đến. Đó không phải bằng chứng rằng bạn kém cỏi. Nhiều điều nằm ngoài tầm kiểm soát. Nhưng thất vọng thường mang theo thông tin: điều gì thật sự quan trọng, cách nào chưa hiệu quả, bạn cần thêm kỹ năng hay sự giúp đỡ nào.</p>
+   <div class="vb2-lotus"><b>🪷 Câu chuyện nhỏ: hạt sen</b><p>Một hạt sen nằm dưới bùn tối và tự hỏi vì sao mình không ở nơi có nắng. Nó không biết rằng chính lớp bùn ấy đang nuôi rễ. Mỗi ngày nó vươn thêm một chút, qua nước đục, rồi một sáng kia chạm vào ánh mặt trời.</p></div>
+   <h5>Nghi thức 5 bước khi thất vọng</h5><ol class="vb2-rit"><li><b>Cho phép mình buồn.</b> Khóc, nghỉ, không cần vội tích cực.</li><li><b>Gọi tên:</b> “Tôi đang thất vọng vì…”.</li><li><b>Tách bạch:</b> điều gì tôi kiểm soát được, điều gì không.</li><li><b>Rút bài học:</b> một điều giữ lại, một điều thay đổi.</li><li><b>Bước một bước nhỏ</b> trong vòng 48 giờ, khi đã đủ sức.</li></ol>
+   <form id="vbLog" class="vb2-logf">${vbQ('c8.tmp.what','Điều đã xảy ra:','')}${vbQ('c8.tmp.teach','Điều nó dạy tôi:','')}${vbQ('c8.tmp.door','Cánh cửa khác có thể mở:','')}<button type="button" class="btn btn-primary btn-sm" data-action="vb-log">Lưu lại lần này</button></form>
+   ${log.length?`<h5>Những lần tôi đã đi qua (${log.length})</h5>${log.slice().reverse().map((x,i)=>`<details class="vb2-lg2"><summary>${fmtDateFull(x.date)} · ${escapeHtml((x.what||'').slice(0,60))}</summary>${x.what?`<p><b>Điều đã xảy ra:</b> ${escapeHtml(x.what)}</p>`:''}${x.teach?`<p><b>Điều nó dạy tôi:</b> ${escapeHtml(x.teach)}</p>`:''}${x.door?`<p><b>Cánh cửa khác:</b> ${escapeHtml(x.door)}</p>`:''}<button class="ag-b" data-action="vb-logdel" data-id="${log.length-1-i}">Xoá</button></details>`).join('')}`:''}
+   <p class="vb2-care">Buông hay đổi một mục tiêu không còn phù hợp cũng là trưởng thành. Nếu nỗi buồn kéo dài nhiều tuần, ảnh hưởng đến ăn ngủ hay công việc, hãy tìm đến chuyên gia tâm lý hoặc người bạn tin cậy.</p>`; }
+}
+function vbRoad(){ const done=vbGet('done')||{};
+  return `<section class="vb2-intro"><h3>Lời mở đầu và cách dùng</h3><p><b>Manifest</b> ở đây nghĩa là: làm rõ điều mình muốn, giữ nó trước mắt, và hành động đều đặn vì nó. Bảng tầm nhìn không phải phép màu và không bảo đảm kết quả. Nó giúp bạn tập trung, nhận ra cơ hội và nhớ lý do để tiếp tục.</p><div class="vb2-rules"><div><b>Thành thật</b><span>chọn điều bạn muốn, không phải điều người khác mong bạn muốn.</span></div><div><b>Cụ thể</b><span>mong muốn càng rõ, bước đi càng dễ thấy.</span></div><div><b>Kiên nhẫn</b><span>hạt giống không lớn nhanh hơn vì bị đào lên xem mỗi ngày.</span></div></div></section>
+   <div class="vb2-path">${VB_STAGES.map(([e,t],n)=>`<button class="${done[n]?'ok':vbOpenSt===n?'on':''}" data-action="vb-st" data-id="${n}"><i>${done[n]?'✓':n+1}</i><span>${t}</span></button>`).join('')}</div>
+   ${VB_STAGES.map(([e,t,time],n)=>{ const f=vbStageFill(n), op=vbOpenSt===n; return `<section class="vb2-st${op?' open':''}${done[n]?' ok':''}" id="vbSt${n}"><button class="vb2-sth" data-action="vb-st" data-id="${n}" aria-expanded="${op}"><span class="e">${e}</span><span class="t"><small>Chặng ${n+1} · ${time}</small><b>${t}</b></span><span class="vb2-f">${done[n]?'✓ Xong':f?Math.round(f*100)+'%':''}</span><i class="fold-ic"></i></button>${op?`<div class="vb2-stb">${vbStageBody(n)}<div class="vb2-stf"><label class="vb2-ck big"><input type="checkbox" data-vjc="done.${n}"${done[n]?' checked':''}><span><b>Tôi đã xong chặng ${n+1}</b></span></label>${n<7?`<button class="btn btn-secondary btn-sm" data-action="vb-st" data-id="${n+1}">Chặng ${n+2} ›</button>`:''}</div></div>`:''}</section>`; }).join('')}`; }
+
+/* ---------- Mỗi ngày + 30 ngày ---------- */
+const VB_30=['Điều tôi muốn nhất lúc này?','Vì sao nó quan trọng?','Khi đạt được, ai sẽ vui cùng tôi?','Một ký ức làm tôi tin mình làm được.','Tôi ngưỡng mộ ai, vì điều gì?','Việc 10 phút tôi làm được hôm nay?','Tuần này cho tôi biết gì?','Tôi đang sợ điều gì?','Nếu bạn thân sợ như thế, tôi nói gì?','Thói quen nào đang giúp tôi?','Thói quen nào đang cản tôi?','Ai có thể chỉ đường cho tôi?','Tôi sẽ nhờ giúp điều gì?','Nhìn lại nửa chặng đường.','Một ngày lý tưởng trông thế nào?','Tôi biết ơn cơ thể mình vì gì?','Lần thất vọng nào đã dạy tôi nhiều?','Cánh cửa đóng nào từng dẫn tôi sang lối khác?','Điều gì tôi cần nói “không”?','Kỹ năng nào cần học thêm?','Nhìn lại tuần thứ ba.','Tôi đã thay đổi điều gì?','Mục tiêu này còn đúng là của tôi?','Thư gửi tôi của một năm trước.','Thư từ tôi của một năm sau.','Điều nhỏ nào đáng ăn mừng?','Tôi muốn trao đi điều gì?','Trở ngại kế tiếp và cách ứng phó.','Ba bước cho tháng tới.','Tôi tự hào nhất về điều gì?'];
+function vb30Idx(){ const s=vInfo().start; if(!s) return 0; const d=Math.floor((dObj(isoDate(new Date()))-dObj(s))/864e5)+1; return d>=1&&d<=30?d:0; }
+function vbDayTab(){ const t=isoDate(new Date()), d=vbDay||t, P='daily.'+d, i=vInfo(), n30=vb30Idx(), D=(i.j||{}).daily||{};
+  let streak=0; for(let k=0;k<400;k++){ const x=D[dShift(t,-k)]; if(x&&(x.m||x.n||x.e)) streak++; else if(k>0) break; }
+  const days=Array.from({length:7},(_,k)=>dShift(t,k-6)), done30=Object.values((i.j||{}).d30||{}).filter(v=>v&&v.trim()).length;
+  const affs=[...(vbGet('c5.pick')||[]).map(k=>VB_AFF[k]),...String(vbGet('c5.own')||'').split('\n').map(s=>s.trim()).filter(Boolean),...vGoals(vYear).filter(g=>g.aff).map(g=>g.aff)].slice(0,3);
+  return `<div class="vb2-dtop"><div class="vb2-dnav"><button class="at-arrow" data-action="vb-day" data-id="-1" aria-label="Ngày trước">‹</button><b>${d===t?'Hôm nay':attWeekday(d)}, ${fmtDateFull(d)}</b><button class="at-arrow" data-action="vb-day" data-id="1" aria-label="Ngày sau"${d>=t?' disabled':''}>›</button></div><div class="vb2-wk">${days.map(x=>{ const o=D[x]||{}, c=['m','n','e'].filter(k=>o[k]).length; return `<button data-action="vb-dayset" data-id="${x}" class="${x===d?'on':''} l${c}" title="${fmtDate(x)}: ${c}/3"><small>${['CN','T2','T3','T4','T5','T6','T7'][dObj(x).getDay()]}</small><em>${x.slice(8)}</em><i>${c===3?'★':c||''}</i></button>`; }).join('')}</div><span class="vb2-strk">🔥 ${streak} ngày liền</span></div>
+   <div class="vb2-dgrid"><section class="vb2-box"><h4>☀️ Nhịp mỗi ngày</h4>${vbCk(P+'.m','Sáng','Nhìn bảng 2 phút, đọc 3 lời khẳng định, viết một việc phải làm.')}${affs.length?`<div class="vb2-affr">${affs.map(a=>`<p>“${escapeHtml(a)}”</p>`).join('')}</div>`:`<p class="vb2-hint">Chưa có lời khẳng định. <button class="ag-b" data-action="vb-go" data-id="4">Chọn ở chặng 5 ›</button></p>`}<div class="vb2-q"><label>Việc phải làm hôm nay:</label>${vbIn(P+'.todo','')}</div>${vbCk(P+'.n','Trưa','Chạm vào vật neo, thở 3 nhịp, tự hỏi mình còn đi đúng hướng không.')}${vbCk(P+'.e','Tối','Ghi 3 điều biết ơn, 1 bước đã đi, 1 điều học được.')}
+     <div class="vb2-q"><label>3 điều biết ơn:</label>${vbIn(P+'.g1','1.')}${vbIn(P+'.g2','2.')}${vbIn(P+'.g3','3.')}</div><div class="vb2-2c">${vbQ(P+'.step','1 bước đã đi:','',1)}${vbQ(P+'.learn','1 điều học được:','',1)}</div></section>
+    <section class="vb2-box vb2-30"><h4>📖 Nhật ký 30 ngày đánh thức ước mơ</h4><p class="vb2-hint">${i.start?(n30?`Hôm nay là <b>ngày ${n30}</b> kể từ ${fmtDate(i.start)}.`:'Đã qua 30 ngày, bạn vẫn có thể viết tiếp.'):'Đặt <b>ngày bắt đầu</b> để web nhắc câu hỏi mỗi ngày.'} Đã viết ${done30}/30. <button class="ag-b" data-action="vb-who">${i.start?'Đổi ngày bắt đầu':'Đặt ngày bắt đầu'}</button></p>
+     ${n30?`<div class="vb2-today"><small>Câu hỏi hôm nay · Ngày ${n30}</small><b>${VB_30[n30-1]}</b>${vbTa('d30.'+n30,'Ghi chú của tôi…',3)}</div>`:''}
+     <details class="vb2-all"><summary>Xem cả 30 câu hỏi</summary>${VB_30.map((q,k)=>`<div class="vb2-dr${(vbGet('d30.'+(k+1))||'').trim()?' ok':''}${n30===k+1?' now':''}"><span>${k+1}</span><div><b>${q}</b>${vbTa('d30.'+(k+1),'',1)}</div></div>`).join('')}</details></section></div>`; }
+
+/* ---------- Nhìn lại ---------- */
+function vbReview(){ const m=vbMon||isoDate(new Date()).slice(0,7), P='month.'+m, s=vbGet('sign')||{}, L=vGoals(vYear), n=L.filter(g=>g.done).length;
+  const Q=[['prog','Điều gì đã tiến triển?'],['stuck','Điều gì mắc kẹt, vì sao?'],['swap','Hình nào cần thay trên bảng?'],['help','Tôi cần ai giúp?'],['cele','Tôi sẽ ăn mừng điều gì?']];
+  const filled=Object.keys((vInfo().j||{}).month||{}).filter(k=>Object.values(vbGet('month.'+k)||{}).some(v=>v&&String(v).trim())).sort();
+  return `<div class="vb2-dgrid"><section class="vb2-box"><h4>🔁 Kiểm tra hằng tháng</h4><div class="vb2-dnav"><button class="at-arrow" data-action="vb-mon" data-id="-1">‹</button><b>${moMName(m)}</b><button class="at-arrow" data-action="vb-mon" data-id="1">›</button></div>
+    <p class="vb2-hint">Năm ${vYear}: đã đạt <b>${n}/${L.length}</b> mục tiêu.${filled.length?` Đã nhìn lại: ${filled.map(k=>`<button class="ag-b" data-action="vb-monset" data-id="${k}">${k.slice(5)}/${k.slice(2,4)}</button>`).join(' ')}`:''}</p>${Q.map(([k,q])=>vbQ(`${P}.${k}`,q,'',2)).join('')}</section>
+   <section class="vb2-box vb2-sign"><h4>🤝 Lời cam kết</h4><blockquote class="vb2-quote">Tôi chọn tin vào khả năng lớn lên của mình. Tôi sẽ hành động khi có thể, nghỉ khi cần, và đứng dậy theo nhịp của riêng tôi. Ước mơ của tôi đáng được chăm sóc.</blockquote>
+    ${s.name?`<div class="vb2-signed"><span class="vb2-sig">${escapeHtml(s.name)}</span><small>Đã ký ngày ${fmtDateFull(s.date)}</small><button class="ag-b" data-action="vb-unsign">Ký lại</button></div>`:`<div class="vb2-q"><label>Chữ ký (gõ tên bạn):</label><input class="vb2-in" id="vbSignName" value="${escapeHtml(vInfo().name||'')}" autocomplete="off"></div><button class="btn btn-primary btn-sm" data-action="vb-sign">✍️ Ký cam kết</button>`}</section></div>`; }
+
+/* ---------- Trang chính ---------- */
+renderVision=function(){ const L=vGoals(vYear), n=L.filter(g=>g.done).length, i=vInfo(), road=Object.values(vbGet('done')||{}).filter(Boolean).length, t=isoDate(new Date()), dd=((i.j||{}).daily||{})[t]||{}, dc=['m','n','e'].filter(k=>dd[k]).length;
+  const tabs=[['board','🖼️','Bảng tầm nhìn',L.length?`${n}/${L.length} đạt`:''],['road','🧭','Hành trình 8 chặng',`${road}/8`],['day','☀️','Mỗi ngày',`${dc}/3 hôm nay`],['review','🔁','Nhìn lại','']];
+  return `<div class="vb2"><div class="vb2-top"><div class="vb-year"><button class="btn btn-secondary btn-sm" data-action="v-year" data-step="-1" aria-label="Năm trước">‹ ${vYear-1}</button><span>Năm ${vYear}</span><button class="btn btn-secondary btn-sm" data-action="v-year" data-step="1" aria-label="Năm sau">${vYear+1} ›</button></div>
+   <div class="vb2-prog">${L.length?`<span>Đã đạt <b>${n}/${L.length}</b> mục tiêu</span><i><em style="width:${n/L.length*100}%"></em></i>`:'<span>Bảng còn trống. Bắt đầu từ <b>Hành trình 8 chặng</b> hoặc đặt mục tiêu ngay trên bảng.</span>'}</div>
+   <div class="vb2-btns"><button class="btn btn-primary btn-sm" data-action="v-add">＋ Mục tiêu</button>${L.length&&vbTab==='board'?'<button class="btn btn-secondary btn-sm" data-action="v-image">⬇ Tải ảnh bảng</button>':''}</div></div>
+   <div class="vb2-tabs" role="tablist">${tabs.map(([k,e,l,s])=>`<button role="tab" aria-selected="${vbTab===k}" data-action="vb-tab" data-id="${k}"><span>${e}</span><b>${l}</b>${s?`<small>${s}</small>`:''}</button>`).join('')}</div>
+   ${vbTab==='road'?vbRoad():vbTab==='day'?vbDayTab():vbTab==='review'?vbReview():vbBoard(L)}</div>`; };
+
+vForm=function(g){ const c=VB_CATS[g.cat]||VB_CATS.self, ex=VB_EX[g.cat]||[];
+  return `<form id="modalForm" class="vb2-form"><div class="field"><label>Mục tiêu <small>(cụ thể, có con số nếu được)</small><input name="text" required maxlength="160" autocomplete="off" value="${escapeHtml(g.text||'')}" placeholder="${ex[0]?'VD: '+escapeHtml(ex[0]):''}"></label></div>
+  <div class="field-row"><div class="field"><label>Lĩnh vực<select name="cat">${Object.entries(VB_CATS).map(([k,c2])=>`<option value="${k}"${k===g.cat?' selected':''}>${c2[0]}</option>`).join('')}</select></label></div><div class="field"><label>Đạt trước ngày<input type="date" name="dueD" value="${g.dueD||''}"></label></div><div class="field"><label>Năm<input type="number" name="year" min="2000" max="2100" required value="${g.year}"></label></div></div>
+  <div class="field"><label>💜 Vì sao mình muốn điều này<textarea name="why" rows="2" maxlength="400" placeholder="${ex[1]?'VD: '+escapeHtml(ex[1]):''}">${escapeHtml(g.why||'')}</textarea></label></div>
+  <div class="field"><label>🚶 Hành động đều đặn<input name="act" maxlength="200" autocomplete="off" value="${escapeHtml(g.act||'')}" placeholder="${ex[2]?'VD: '+escapeHtml(ex[2]):''}"></label></div>
+  <div class="field"><label>✨ Lời khẳng định (thì hiện tại)<input name="aff" maxlength="200" autocomplete="off" value="${escapeHtml(g.aff||'')}" placeholder="${ex[3]?'VD: '+escapeHtml(ex[3]):''}"></label></div>
+  <div class="field"><label>Các bước nhỏ, mỗi dòng một bước<textarea name="steps" rows="3">${escapeHtml((g.steps||[]).map(s=>s.t).join('\n'))}</textarea></label></div>
+  <div class="field"><span class="c-lb">Hình truyền cảm hứng</span><div id="vPrev" class="vb-prev" ${vImgOk(g.img)?`style="background-image:url(${g.img})"`:'hidden'}></div><div class="c-act"><label class="btn btn-secondary btn-sm" style="position:relative;margin:0;">Chọn hình<input type="file" id="vFile" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;"></label><button type="button" class="btn btn-secondary btn-sm" data-action="v-noimg">Dùng hình vẽ sẵn</button></div><input type="hidden" name="img" id="vImg" value="${vImgOk(g.img)?g.img:''}"></div>
+  <div class="modal-foot" style="padding:0;">${g.id?`<button type="button" class="btn btn-danger" data-action="v-del" data-id="${g.id}">Xoá</button>`:''}<div style="flex:1;"></div><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">${g.id?'Lưu':'📌 Ghim lên bảng'}</button></div></form>`; };
+vOpen=function(g){ const isNew=!g.id;
+  openModal(isNew?'Đặt mục tiêu: '+((VB_CATS[g.cat]||VB_CATS.self)[0]):'Sửa mục tiêu',vForm(g),d=>{
+    if(!d.text.trim()){ toast('Hãy ghi mục tiêu'); return false; } const left=(g.steps||[]).slice();
+    const steps=d.steps.split('\n').map(x=>x.replace(/^\s*[-•*]\s+/,'').trim()).filter(Boolean).map(t=>{ const k=left.findIndex(s=>s.t===t); return k<0?{t,done:false}:left.splice(k,1)[0]; });
+    const o=isNew?{id:uid(),done:false,doneDate:''}:g; Object.assign(o,{text:d.text.trim(),cat:d.cat,dueD:d.dueD||'',due:d.dueD?String(Number(d.dueD.slice(5,7))):(g.due||''),year:Number(d.year)||vYear,why:(d.why||'').trim(),act:(d.act||'').trim(),aff:(d.aff||'').trim(),steps,img:vImgOk(d.img)?d.img:''});
+    if(isNew) state.dGoals.push(o); vYear=o.year; scheduleSave(); renderView(); toast(isNew?'Đã ghim lên bảng':'Đã lưu'); }); };
+visionMini=function(){ const L=vGoals(vYear), n=L.filter(g=>g.done).length, i=vInfo(), t=isoDate(new Date()), dd=((i.j||{}).daily||{})[t]||{}, n30=vb30Idx();
+  return `<button class="vb-mini vb2-mini" data-action="nav" data-view="vision">${feeIcon('target',30)}<span><b>Bảng tầm nhìn ${vYear}${i.word?': '+escapeHtml(i.word):''}</b><br>${L.length?`Đã đạt ${n}/${L.length} mục tiêu`:'Bảng còn trống, ghim mục tiêu đầu tiên.'} · Nhịp hôm nay: ${dd.m?'☀️✓':'☀️○'} ${dd.n?'🌤✓':'🌤○'} ${dd.e?'🌙✓':'🌙○'}${n30?`<br><small>Ngày ${n30}/30: ${VB_30[n30-1]}</small>`:''}</span>Mở bảng</button>`; };
+
+{ const _va=visionAction; visionAction=async function(a,id,t){
+  if(a==='v-word'){ const i=vInfo(); openModal('TÔI – Năm '+vYear,`<form id="modalForm"><div class="field"><label>Tôi của năm nay là người…<input name="word" maxlength="80" autocomplete="off" value="${escapeHtml(i.word||'')}" placeholder="Bình tĩnh, can đảm, đang lớn lên mỗi ngày"></label></div><div class="field"><label>💜 Vì sao<input name="meWhy" maxlength="200" value="${escapeHtml(i.meWhy||'')}" placeholder="Vì cuộc đời này là của tôi"></label></div><div class="field"><label>🚶 Hành động<input name="meAct" maxlength="200" value="${escapeHtml(i.meAct||'')}" placeholder="Nhìn bảng 2 phút mỗi sáng"></label></div><div class="field"><label>✨ Lời khẳng định<input name="meAff" maxlength="200" value="${escapeHtml(i.meAff||'')}" placeholder="Tôi đi chậm, nhưng tôi vẫn đi."></label></div><div class="field"><label>Lời nhắn cho mình<textarea name="msg" rows="2" maxlength="300">${escapeHtml(i.msg||'')}</textarea></label></div><div class="modal-foot" style="padding:0;"><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ Object.assign(vInfo(true),{word:d.word.trim(),meWhy:d.meWhy.trim(),meAct:d.meAct.trim(),meAff:d.meAff.trim(),msg:d.msg.trim()}); scheduleSave(); renderView(); }); return; }
+  if(a==='v-image'){ const el=document.getElementById('vBoard'); if(!el) return; if(typeof html2canvas==='undefined'){ toast('Chưa tải được phần tạo ảnh, kiểm tra mạng rồi thử lại'); return; } toast('Đang tạo ảnh...'); try{ const c=await html2canvas(el,{backgroundColor:'#F6EEDF',scale:2,useCORS:true}); const x=document.createElement('a'); x.download=`bang-tam-nhin-${vYear}.png`; x.href=c.toDataURL('image/png'); document.body.append(x); x.click(); x.remove(); }catch(e){ toast('Chưa tạo được ảnh, hãy chụp màn hình thay thế'); } return; }
+  return _va(a,id,t); }; }
+function vbAction(a,id,t){ const y=window.scrollY, keep=()=>{ renderView(); window.scrollTo(0,y); };
+  if(a==='vb-tab'){ vbTab=id; renderView(); window.scrollTo(0,0); return; }
+  if(a==='vb-go'){ vbTab='road'; vbOpenSt=Number(id); renderView(); setTimeout(()=>document.getElementById('vbSt'+id)?.scrollIntoView({block:'start'}),30); return; }
+  if(a==='vb-st'){ const n=Number(id); vbOpenSt=vbOpenSt===n&&t.classList.contains('vb2-sth')?null:n; renderView(); if(vbOpenSt!=null) setTimeout(()=>document.getElementById('vbSt'+n)?.scrollIntoView({block:'start',behavior:'smooth'}),30); return; }
+  if(a==='vb-who'){ const i=vInfo(); openModal('Thông tin bảng tầm nhìn',`<form id="modalForm"><div class="field"><label>Tên tôi<input name="name" maxlength="60" value="${escapeHtml(i.name||'')}" autocomplete="off"></label></div><div class="field"><label>Ngày tôi bắt đầu<input type="date" name="start" value="${i.start||isoDate(new Date())}"></label></div><p class="vb2-hint">Ngày bắt đầu dùng để đếm Nhật ký 30 ngày.</p><div class="modal-foot" style="padding:0;"><button type="button" class="btn btn-secondary" data-action="modal-close">Huỷ</button><button class="btn btn-primary">Lưu</button></div></form>`,d=>{ Object.assign(vInfo(true),{name:d.name.trim(),start:d.start||''}); scheduleSave(); renderView(); }); return; }
+  if(a==='vb-pin'){ const v=(vbGet(`c2.g${id}.t`)||'').trim(); if(!v){ toast('Hãy viết mục tiêu trước'); return; } const dd=vbGet(`c2.g${id}.d`)||''; state.dGoals.push({id:uid(),done:false,doneDate:'',text:v,cat:vbGet(`c2.g${id}.cat`)||'self',year:vYear,dueD:dd,due:dd?String(Number(dd.slice(5,7))):'',why:'',act:'',aff:'',steps:[],img:''}); scheduleSave(); keep(); toast('Đã ghim lên bảng, bấm Sửa trên bảng để thêm lý do'); return; }
+  if(a==='vb-fw'){ if(vbFw){ clearInterval(vbFw); vbFw=null; keep(); return; } vbFwEnd=Date.now()+15*60000; vbFw=setInterval(()=>{ const el=document.getElementById('vbFw'); if(Date.now()>=vbFwEnd){ clearInterval(vbFw); vbFw=null; toast('Hết 15 phút rồi. Đọc lại bản nháp và chọn 3 điều rõ ràng nhất nhé'); if(el) el.textContent=''; return; } if(el) el.textContent=`⏱ còn ${vbFwLeft()} phút`; },15000); keep(); return; }
+  if(a==='vb-aff'){ const P=vbGet('c5.pick')||[], k=Number(id); vbSet('c5.pick',P.includes(k)?P.filter(x=>x!==k):[...P,k]); keep(); return; }
+  if(a==='vb-vis'){ if(vbTimer){ clearInterval(vbTimer); vbTimer=null; keep(); return; } vbMin=0; vbTimer=setInterval(()=>{ vbMin++; if(vbMin>=5){ clearInterval(vbTimer); vbTimer=null; toast('Xong 5 phút. Hãy chọn một việc sẽ làm hôm nay 💜'); } if(currentView==='vision'&&vbTab==='road') keep(); },60000); keep(); return; }
+  if(a==='vb-log'){ const T=vbGet('c8.tmp')||{}; if(!Object.values(T).some(v=>v&&v.trim())){ toast('Hãy viết ít nhất một dòng'); return; } vbSet('c8.log',[...(vbGet('c8.log')||[]),{date:isoDate(new Date()),...T}]); vbSet('c8.tmp',{}); keep(); toast('Đã lưu. Bạn đã đi qua thêm một đoạn đường 🪷'); return; }
+  if(a==='vb-logdel'){ const L=(vbGet('c8.log')||[]).slice(); L.splice(Number(id),1); vbSet('c8.log',L); keep(); return; }
+  if(a==='vb-day'){ const t0=isoDate(new Date()); let d=dShift(vbDay||t0,Number(id)); if(d>t0) d=t0; vbDay=d; keep(); return; }
+  if(a==='vb-dayset'){ vbDay=id; keep(); return; }
+  if(a==='vb-mon'){ vbMon=moShiftM(vbMon||isoDate(new Date()).slice(0,7),Number(id)); keep(); return; }
+  if(a==='vb-monset'){ vbMon=id; keep(); return; }
+  if(a==='vb-sign'){ const nm=(document.getElementById('vbSignName')||{}).value||''; if(!nm.trim()){ toast('Hãy gõ tên để ký'); return; } vbSet('sign',{name:nm.trim(),date:isoDate(new Date())}); keep(); celebrate('star'); toast('Đã ký cam kết. Ước mơ của bạn đáng được chăm sóc 💜'); return; }
+  if(a==='vb-unsign'){ vbSet('sign',{}); keep(); return; }
+}
+document.addEventListener('input',e=>{ const t=e.target; if(t.matches&&t.matches('[data-vj]')) vbSet(t.dataset.vj,t.value); });
+document.addEventListener('change',e=>{ const t=e.target; if(!t.matches) return; const y=window.scrollY;
+  if(t.matches('[data-vjc]')){ vbSet(t.dataset.vjc,t.checked); renderView(); window.scrollTo(0,y); if(t.checked&&/^done\.\d$/.test(t.dataset.vjc)){ celebrate('star'); toast('Xong một chặng rồi! 🌟'); } if(t.checked&&/^daily\..*\.e$/.test(t.dataset.vjc)) toast('Một ngày nữa bước về phía ước mơ 💜'); }
+  if(t.matches('[data-vjs]')){ vbSet(t.dataset.vjs,t.value?Number(t.value):''); renderView(); window.scrollTo(0,y); }
+  if(t.matches('[data-vjs2]')) vbSet(t.dataset.vjs2,t.value);
+  if(t.matches('[data-vj]')&&/^c2\.g\d\.t$/.test(t.dataset.vj)){ renderView(); window.scrollTo(0,y); } });
 function renderHDay(){
   const M=hMedsOf(hDate), DM=M.filter(m=>hDue(m,hDate)), dn=DM.reduce((n,m)=>n+hGot(m,hDate).need,0), dg=DM.reduce((n,m)=>{ const g=hGot(m,hDate); return n+Math.min(g.got,g.need); },0), L=state.hLogs.filter(x=>x.date===hDate), E=state.hMeas.filter(x=>x.date===hDate), all=[...L.map(x=>[x.time,'log',x]),...E.map(x=>[x.time,'meas',x])].sort((a,b)=>(b[0]||'').localeCompare(a[0]||'')), v=hNext()[0], syms=[...new Set([...state.hLogs.map(x=>x.sym),...H_SYM])];
   return `${nhAsk()}<div class="day-nav"><button class="btn btn-secondary" data-action="h-day" data-step="-1">Hôm trước</button><input type="date" id="hDate" value="${hDate}" aria-label="Ngày"><button class="btn btn-secondary" data-action="h-day" data-step="1">Hôm sau</button></div>${H_NOTE}
@@ -11469,6 +11741,7 @@ async function handleModalClick(e){
   if(action==='note-del'){ closeModal(); state.notes=state.notes.filter(n=>n.id!==id); scheduleSave(); renderView(); toast('Đã xoá giấy nhớ'); return; }
   if(action==='h-stop'||action==='h-stopx'||action==='h-resume'){ if(action==='h-resume') closeModal(); healthAction(action,id,t); return; }
   if(action==='mx-tab'){ mxTab=t.getAttribute('data-tab'); state.settings.mxTab=mxTab; if(currentView!=='mtx'){ navigate('mtx'); } else renderView(); return; }
+  if(action.startsWith('vb-')){ vbAction(action,id,t); return; }
   if(action.startsWith('db-')){ dbAction(action,id,t); return; }
   if(action.startsWith('rd-')){ rdAction(action,id,t); return; }
   if(action.startsWith('bk-')){ bkAction(action,id,t); return; }
@@ -11536,6 +11809,7 @@ async function handleContentClick(e){
 
   if(action.startsWith('n-')){ cloudAction(action,id); return; }
   if(action==='mx-tab'){ mxTab=t.getAttribute('data-tab'); state.settings.mxTab=mxTab; if(currentView!=='mtx'){ navigate('mtx'); } else renderView(); return; }
+  if(action.startsWith('vb-')){ vbAction(action,id,t); return; }
   if(action.startsWith('db-')){ dbAction(action,id,t); return; }
   if(action.startsWith('rd-')){ rdAction(action,id,t); return; }
   if(action.startsWith('bk-')){ bkAction(action,id,t); return; }
